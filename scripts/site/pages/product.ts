@@ -247,12 +247,16 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<section class="sec" aria-labelledby="moreH">
-  <div class="wrap">
-    <h2 class="sec-h" id="moreH">Eight finishes. <em>Pick one.</em></h2>
-    <div class="cards fin-cards">${FINISHES.map((f) => `<a class="card-l fin-card" href="${r('/halowing-1200/')}?finish=${f.id}" data-pick="${f.id}" style="--cw:${f.w};--cx:${f.x};--ct:${f.t}"><span class="card-media"><img src="${r(img(f.id, 'hero', false).replace('.webp', '-cut.webp'))}" width="800" height="600" alt="HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></span><h3>${esc(f.name)}</h3><p>${esc(f.blades)}${f.blades !== f.body ? ` · ${esc(f.body)} body` : ''}</p></a>`).join('')}</div>
-    <p class="sec-p"><a class="text-link" href="${r('/finishes/')}">The finish guide</a> · <a class="text-link" href="${r('/compare/')}">Compare finishes</a></p>
+<!-- Eight finishes. Pick one: the home page's row, built and wired by src/shell/finrow.ts -->
+<section class="finishes lux" id="finishes" aria-labelledby="moreH">
+  <div class="wrap fin-head">
+    <h2 class="lux-h" id="moreH">Eight finishes. <em>Pick one.</em></h2>
+    <div class="fin-arrows">
+      <button class="round lite" id="rowPrev" type="button" aria-label="Scroll finishes left"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="round lite" id="rowNext" type="button" aria-label="Scroll finishes right"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
+  <div class="row" id="row" data-base="${r('/')}"></div>
 </section>
 
 <section class="sec support-strip" aria-label="Help with your fan">

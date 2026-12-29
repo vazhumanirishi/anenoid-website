@@ -183,6 +183,18 @@ function navTick(y: number) {
   else nav.style.setProperty('--navc', onWorld ? 'var(--x)' : onDeep ? 'var(--p)' : 'var(--d)');
   nav.classList.toggle('on-world', onWorld);
   nav.classList.toggle('is-away', !!under && under.matches('.footer'));
+  // once the page has moved, the bar takes a frosted ground in the colour of what is under it, so its
+  // words never sit on top of the page's own words
+  nav.classList.toggle('is-solid', y > 24);
+  if (under) {
+    let el: HTMLElement | null = under, bg = '';
+    while (el && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) { bg = getComputedStyle(el).backgroundColor; el = el.parentElement; }
+    if (bg && bg !== 'rgba(0, 0, 0, 0)') nav.style.setProperty('--navbg', bg);
+  }
+  // in-page bars that stick to the top (the product page's section tabs) sit under the bar while it shows
+  const shown = !nav.classList.contains('is-hidden') && !nav.classList.contains('is-away');
+  document.body.classList.toggle('nav-shown', shown);
+  document.documentElement.style.setProperty('--navh', `${nav.offsetHeight}px`);
   lastY = y;
 }
 

@@ -113,7 +113,6 @@ html.jr-js .jr-cat { display: none; }
   .jr-cat a { display: inline-block; padding: 6px 0; }
 }
 
-/* article titles in the same condensed capitals as every other page title */
-.art-head h1, .art-head .page-h { font-family: var(--giant); font-weight: 400; font-style: normal; font-variation-settings: normal;
-  text-transform: uppercase; font-size: clamp(52px, 6.4vw, 112px); line-height: .9; letter-spacing: .004em; max-width: 16ch; color: var(--ivory); }
-.art-head h1 em, .art-head .page-h em { font-style: normal; color: var(--champ); }
+/* long words (storage keys, file names, addresses) wrap instead of pushing the page sideways on small phones */
+.art-body, .prose, .short, .art-body > * { min-width: 0; overflow-wrap: break-word; }
+.prose code, .short code { overflow-wrap: anywhere; }

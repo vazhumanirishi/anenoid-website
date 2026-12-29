@@ -216,6 +216,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="alternate" type="application/rss+xml" title="Anenoid Journal" href="${abs('journal-feed.xml')}">
 <link rel="preload" href="${r('/fonts/fraunces-latin-full-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/onest-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/fonts/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
 ${ld}
 <script>(function(h){h.classList.add('js');try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches,p=sessionStorage.getItem('ab-pt');if(m)return;if(p){h.style.setProperty('--ptc',JSON.parse(p)[0]);h.classList.add('pt-in');}else if(h.dataset.page==='sub'&&!sessionStorage.getItem('ab-intro')){h.classList.add('pt-in');}}catch(e){}})(document.documentElement);</script>

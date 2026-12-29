@@ -7,6 +7,7 @@ import { initShell, link, reduce } from '../shell/shell';
 import { COMMERCE } from '../../site.config';
 import { FINISHES } from '../data';
 import { createStage } from './stage';
+import { mountFinRow } from '../shell/finrow';
 
 initShell();
 
@@ -79,6 +80,14 @@ $$<HTMLAnchorElement>('[data-pick]').forEach((a) => a.addEventListener('click', 
   window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   setTimeout(() => pick(a.dataset.pick!), reduce ? 0 : 700);
 }));
+{
+  const row = $<HTMLElement>('#row');
+  if (row) mountFinRow(row, $('#rowPrev'), $('#rowNext'), row.dataset.base ?? '', (i) => {
+    // as on the home page: the stage takes the finish, and the page returns to it
+    pick(FINISHES[i].id);
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+}
 {
   const q = new URLSearchParams(location.search).get('finish');
   if (q && DATA.some((d) => d.id === q)) setFinish(q, false);

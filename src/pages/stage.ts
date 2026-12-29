@@ -42,7 +42,8 @@ export function createStage(onSwap: (id: string) => void): Stage | null {
     const w = Math.max(...rows.map((r) => r.getBoundingClientRect().width));
     const H = stage.offsetHeight;
     const byW = (100 * innerWidth * (isPhone() ? 0.92 : 0.8)) / Math.max(1, w);
-    const byH = (H * (isPhone() ? 0.4 : 0.7)) / (0.84 * rows.length);
+    const top = parseFloat(getComputedStyle(giant).top) || 0;
+    const byH = ((H - top) * (isPhone() ? 0.42 : 0.66)) / (0.84 * rows.length);
     stage.style.setProperty('--gs', `${Math.min(byW, byH)}px`);
     requestAnimationFrame(() => { giantRef.style.top = `${giant.offsetTop + giant.offsetHeight - 4}px`; });
   }

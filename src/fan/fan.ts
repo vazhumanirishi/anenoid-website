@@ -12,6 +12,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { FanApi, FanOptions, FanState, FinishId } from './types';
 
 const TAU = Math.PI * 2;
@@ -300,6 +302,73 @@ function applyLook(m: THREE.MeshPhysicalMaterial, l: LiveLook, u: Shared, bump: 
   u.uBrush.value = l.brush;
 }
 
+/* ------------------------------------------------------------------ the CAD model (Muons Lab web export) */
+
+/**
+ * The HaloWing 1200 as modelled from the CAD (glTF 2.0, meshopt): Ceiling_cup, Downrod, Canopy_body, Uplight_lens,
+ * Hub, Blade_1..3, Light_kit_frame, Downlight_diffuser, Down_plate, Sensor_window. Built in millimetres with the
+ * origin at the hub and z up; here every part is baked into this file's frame: millimetres, y up, y = 0 the ceiling.
+ * The export carries no texture coordinates, so they are made here: around the shaft for the round parts, and
+ * along each blade (root to tip) so the walnut grain runs the length of the blade.
+ */
+type ModelParts = Record<string, THREE.BufferGeometry>;
+
+function floatAttr(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute) {
+  const out = new Float32Array(a.count * 3);
+  for (let i = 0; i < a.count; i++) { out[i * 3] = a.getX(i); out[i * 3 + 1] = a.getY(i); out[i * 3 + 2] = a.getZ(i); }
+  return new THREE.BufferAttribute(out, 3);
+}
+
+async function loadModel(url: string): Promise<ModelParts> {
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.loadAsync(url);
+  const top = gltf.scene;
+  top.scale.set(1, 1, 1); // the export scales millimetres to metres at its root; this scene works in millimetres
+  const fan = top.getObjectByName('Fan_MuonsLab');
+  if (fan) fan.scale.set(1, 1, 1);
+  top.updateMatrixWorld(true);
+  const parts: ModelParts = {};
+  top.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', floatAttr(m.geometry.attributes.position));
+    if (m.geometry.attributes.normal) g.setAttribute('normal', floatAttr(m.geometry.attributes.normal));
+    if (m.geometry.index) g.setIndex(m.geometry.index.clone());
+    g.applyMatrix4(m.matrixWorld);
+    parts[m.name] = g;
+  });
+  for (const k of ['Ceiling_cup', 'Downrod', 'Hub', 'Blade_1', 'Blade_2', 'Blade_3']) if (!parts[k]) throw new Error('model: missing ' + k);
+  // the ceiling cup's top face is the ceiling
+  parts.Ceiling_cup.computeBoundingBox();
+  const ceil = parts.Ceiling_cup.boundingBox!.max.y;
+  for (const [name, g] of Object.entries(parts)) {
+    g.translate(0, -ceil, 0);
+    const pos = g.attributes.position, n = pos.count, uv = new Float32Array(n * 2);
+    if (name.startsWith('Blade_')) {
+      // u from root (57 mm) to tip (600 mm); v across the blade, about its own centre line
+      g.computeBoundingBox();
+      const c = g.boundingBox!.getCenter(new THREE.Vector3());
+      const d = new THREE.Vector2(c.x, c.z).normalize(), pp = new THREE.Vector2(-d.y, d.x);
+      for (let i = 0; i < n; i++) {
+        const x = pos.getX(i), z = pos.getZ(i);
+        uv[i * 2] = (Math.hypot(x, z) - BLADE_R0) / (BLADE_R1 - BLADE_R0);
+        uv[i * 2 + 1] = 0.5 + (x * pp.x + z * pp.y) / 180;
+      }
+      g.userData.dir = d;
+    } else {
+      for (let i = 0; i < n; i++) {
+        uv[i * 2] = Math.atan2(pos.getZ(i), pos.getX(i)) / TAU + 0.5;
+        uv[i * 2 + 1] = -pos.getY(i) / 150;
+      }
+    }
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.computeBoundingBox(); g.computeBoundingSphere();
+  }
+  return parts;
+}
+
 /* ------------------------------------------------------------------ createFan */
 
 export function createFan(opts: FanOptions): FanApi {
@@ -478,12 +547,16 @@ export function createFan(opts: FanOptions): FanApi {
   const holders = [0, 1, 2].map((k) => { const h = new THREE.Group(); h.rotation.y = (k * TAU) / 3; gBlades.add(h); return h; });
 
   let disposed = false;
-  const bladeUrl = new URL('./blade.bin', import.meta.url).href;
-  const ready = fetch(bladeUrl).then((r) => {
-    if (!r.ok) throw new Error('blade.bin ' + r.status);
-    return r.arrayBuffer();
-  }).then((buf) => {
-    if (disposed) return;
+  /** True once the CAD model has replaced the hand-built parts. */
+  let model = false;
+  const bladeDirs: THREE.Vector2[] = [];
+  const matLensUp = new THREE.MeshPhysicalMaterial({ color: 0xf3f1ec, roughness: 0.32, metalness: 0, sheen: 0.3, emissive: 0x000000 });
+  const matLensLo = matLensUp.clone();
+  // light positions of the model, filled in when it arrives (the hand-built values until then)
+  const L8 = { upY: -353.5, upR: 60, loY: LO_Y, loR: 60.6, loBottom: -414.6 };
+
+  /** The hand-built fan: the CAD blade from blade.bin and the turned parts above. The fallback if the model fails. */
+  function buildProcedural(buf: ArrayBuffer) {
     bladeGeo = bladeGeometry(buf);
     holders.forEach((h) => { const m = new THREE.Mesh(bladeGeo!, matBlade); h.add(m); bladeMeshes.push(m); });
     ghostMats.forEach((gm) => {
@@ -494,6 +567,74 @@ export function createFan(opts: FanOptions): FanApi {
       }
       asm.add(g); ghosts.push(g);
     });
+  }
+
+  /** The CAD model: every part takes the finish materials, the lenses light up, the rotor spins. */
+  function buildModel(parts: ModelParts) {
+    const keep = new Set<THREE.Object3D>([haloLoBand, haloLoDisk, haloUpBand, haloUpDisk]);
+    for (const g of [gCanopy, gRod, gMotor, gUpper, gLower]) for (const c of [...g.children]) if (!keep.has(c)) g.remove(c);
+    gBlades.position.y = 0;
+    for (const h of holders) gBlades.remove(h);
+    const add = (group: THREE.Group, name: string, mat: THREE.Material) => {
+      const g = parts[name];
+      if (!g) return null;
+      const m = new THREE.Mesh(g, mat); group.add(m); return m;
+    };
+    add(gCanopy, 'Ceiling_cup', matBody);
+    add(gRod, 'Downrod', matBody);
+    add(gMotor, 'Canopy_body', matBody);
+    add(gUpper, 'Uplight_lens', matLensUp);
+    add(gBlades, 'Hub', matBody);
+    for (const k of [1, 2, 3]) {
+      const m = add(gBlades, `Blade_${k}`, matBlade)!;
+      bladeMeshes.push(m); bladeDirs.push(m.geometry.userData.dir as THREE.Vector2);
+    }
+    add(gLower, 'Light_kit_frame', matBody);
+    add(gLower, 'Down_plate', matBody);
+    add(gLower, 'Downlight_diffuser', matLensLo);
+    // the film's glow close-up reads the sensor window as a hole in the light, so the film leaves it out
+    if (!opts.studio) add(gLower, 'Sensor_window', matSensor);
+    ghostMats.forEach((gm) => {
+      const g = new THREE.Group(); g.visible = false;
+      for (const k of [1, 2, 3]) { const m = new THREE.Mesh(parts[`Blade_${k}`], gm); m.renderOrder = 1; g.add(m); }
+      asm.add(g); ghosts.push(g);
+    });
+
+    // where the lights are: the uplight lens on the motor top, the diffuser under the light kit
+    const box = (n: string) => (parts[n] ? parts[n].boundingBox! : null);
+    const up = box('Uplight_lens'), lo = box('Downlight_diffuser'), kit = box('Light_kit_frame') ?? lo;
+    if (up) { L8.upY = up.max.y; L8.upR = (up.max.x - up.min.x) / 2; }
+    if (lo) { L8.loY = (lo.min.y + lo.max.y) / 2; L8.loR = (lo.max.x - lo.min.x) / 2; }
+    if (kit) L8.loBottom = kit.min.y;
+    const fit = (m: THREE.Mesh, y0: number, r0: number, y: number, r: number) => { m.position.y = y - y0; m.scale.set(r / r0, 1, r / r0); };
+    fit(haloUpBand, -353.5, 62.5, L8.upY - 2, L8.upR + 1.5);
+    fit(haloUpDisk, -351.8, 60, L8.upY, L8.upR);
+    fit(haloLoBand, LO_Y, 62, L8.loY, L8.loR + 1.5);
+    fit(haloLoDisk, -414.6, 60, L8.loBottom - 0.5, L8.loR);
+    upLight.position.y = L8.upY + 15;
+    lowLight.position.y = L8.loBottom - 55;
+
+    // label anchors at the edge of each part, halfway down it
+    const edge = (n: string, fy = 0.5) => { const b = box(n)!; return new THREE.Vector3(b.max.x, b.min.y + (b.max.y - b.min.y) * fy, 0); };
+    for (const a of anchorDefs) {
+      if (a[0] === 'canopy') a[2] = edge('Ceiling_cup');
+      if (a[0] === 'rod') a[2] = edge('Downrod');
+      if (a[0] === 'motor') a[2] = edge('Canopy_body');
+      if (a[0] === 'upper' && up) a[2] = edge('Uplight_lens');
+      if (a[0] === 'lower' && lo) a[2] = edge('Downlight_diffuser');
+      if (a[0] === 'blade') { const g = parts.Blade_1, d = g.userData.dir as THREE.Vector2; a[1] = bladeMeshes[0]; a[2] = new THREE.Vector3(d.x * 420, g.boundingBox!.max.y, d.y * 420); }
+    }
+    model = true;
+  }
+
+  const modelUrl = new URL('./halowing-1200.glb', import.meta.url).href;
+  const bladeUrl = new URL('./blade.bin', import.meta.url).href;
+  const ready = loadModel(modelUrl).then((parts) => { if (!disposed) buildModel(parts); }).catch((err) => {
+    console.warn('[fan] model unavailable, using the built-in fan', err);
+    return fetch(bladeUrl).then((r) => {
+      if (!r.ok) throw new Error('blade.bin ' + r.status);
+      return r.arrayBuffer();
+    }).then((buf) => { if (!disposed) buildProcedural(buf); });
   });
 
   // label anchors (local to each moving part)
@@ -601,11 +742,18 @@ export function createFan(opts: FanOptions): FanApi {
     gRod.position.y = 75 * ss(0.05, 0.75, e);
     gUpper.position.y = -105 * ss(0.25, 1, e);
     gLower.position.y = -195 * ss(0.2, 1, e);
-    for (const m of bladeMeshes) { m.position.z = BLADE_IN - 300 * eB; m.position.y = -26 * eB; }
+    if (model) {
+      // the model: the uplight lens lifts off the motor top, the light kit drops, each blade slides out along itself
+      gUpper.position.y = 70 * ss(0.25, 1, e);
+      gLower.position.y = -150 * ss(0.2, 1, e);
+      bladeMeshes.forEach((m, i) => { const d = bladeDirs[i]; m.position.set(d.x * 300 * eB, -26 * eB, d.y * 300 * eB); });
+    } else {
+      for (const m of bladeMeshes) { m.position.z = BLADE_IN - 300 * eB; m.position.y = -26 * eB; }
+    }
     ghosts.forEach((g, i) => {
       g.visible = Math.abs(step) > 0.05 && e < 0.02;
       g.rotation.y = bladeAngle + (step * (i + 1)) / ghosts.length;
-      g.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.position.z = BLADE_IN; });
+      if (!model) g.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.position.z = BLADE_IN; });
     });
 
     // light: room light scales with day, rings with light / upper
@@ -655,7 +803,17 @@ export function createFan(opts: FanOptions): FanApi {
     // crisp LEDs only: small points, no soft bloom around the rings
     // the soft glow belongs to the night scene only; by day the LEDs are small crisp points
     const nightGlow = ss(0.75, 1, night);
-    pm(ptsLo, lo * (0.6 + 0.4 * nightGlow), 6 + 18 * nightGlow); pm(ptsUp, up * (0.6 + 0.4 * nightGlow), 6 + 18 * nightGlow);
+    if (model) {
+      // the opal lenses glow evenly in the light's colour; the LED dots belong to the hand-built fan only
+      ptsLo.visible = ptsUp.visible = false;
+      const lens = (m: THREE.MeshPhysicalMaterial, b: number) => {
+        m.emissive.copy(ledColor).lerp(white, 0.2 * b).multiplyScalar(b * (0.9 + 1.8 * night));
+        m.color.setScalar(0.62 + 0.3 * day).convertSRGBToLinear();
+      };
+      lens(matLensUp, up); lens(matLensLo, lo);
+    } else {
+      pm(ptsLo, lo * (0.6 + 0.4 * nightGlow), 6 + 18 * nightGlow); pm(ptsUp, up * (0.6 + 0.4 * nightGlow), 6 + 18 * nightGlow);
+    }
     const hm = (m: THREE.Mesh, b: number, k: number) => {
       (m.material as THREE.MeshBasicMaterial).color.copy(ledColor).multiplyScalar(b * k);
       m.visible = b > 0.002 && k > 0.002;
@@ -719,7 +877,7 @@ export function createFan(opts: FanOptions): FanApi {
       document.removeEventListener('visibilitychange', onVis);
       ro.disconnect();
       const textures = new Set<THREE.Texture>([wood, grainBody, grainBlade, dot]);
-      const mats = new Set<THREE.Material>([matBlade, matBody, matCover, matPcb, matSensor, ledMatLo, ledMatUp, ...ghostMats]);
+      const mats = new Set<THREE.Material>([matBlade, matBody, matCover, matPcb, matSensor, matLensUp, matLensLo, ledMatLo, ledMatUp, ...ghostMats]);
       const geos = new Set<THREE.BufferGeometry>();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
