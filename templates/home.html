@@ -1,23 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AirBlades HaloWing 1200 · Ceiling fan with two rings of light</title>
-<meta name="description" content="HaloWing 1200 by AirBlades: a 1200 mm ceiling fan with a BLDC motor, two rings of coloured light and eight finishes.">
-<meta name="theme-color" content="#c4613a">
-<meta property="og:title" content="AirBlades HaloWing 1200">
-<meta property="og:description" content="A ceiling fan with two rings of coloured light, in eight finishes.">
-<meta property="og:image" content="img/cover.webp">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
+<!-- Home page body. Generated into index.html by scripts/site/pages/home.ts -->
+<!--PRE-->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-word"><span class="wm-air">Air</span><span class="wm-blades">Blades</span></div>
   <i class="intro-line"></i>
@@ -27,15 +9,8 @@
 <canvas class="fan-canvas" id="fan" aria-hidden="true"></canvas>
 <img class="fan-fallback" id="fanFallback" src="img/fan-hang.webp" alt="" aria-hidden="true">
 
-<header class="nav" id="nav">
-  <a class="wm" href="#top" aria-label="AirBlades, back to top"><span class="wm-air">Air</span><span class="wm-blades">Blades</span></a>
-  <nav aria-label="Sections">
-    <a href="#finishes">Finishes</a><a href="#light">Light</a><a href="#control">The app</a><a href="#miro">Miro</a>
-  </nav>
-  <a class="list-pill" href="#register" id="listPill">Shortlist <b id="listCount">0</b></a>
-</header>
+<!--/PRE-->
 
-<main id="main">
 
   <!-- 1 · Hero: one finish at a time, its name set huge behind the fan -->
   <section class="hero" id="top" aria-labelledby="heroTitle">
@@ -45,16 +20,16 @@
       <div class="giant-ref" id="giantRef"></div>
       <div class="giant" id="giant"></div>
     </div>
-    <h1 class="sr-only" id="heroTitle">AirBlades HaloWing 1200 ceiling fan</h1>
+    <h1 class="sr-only" id="heroTitle">HaloWing 1200 by AirBlades: a 1200 mm BLDC ceiling fan with two rings of light, in eight finishes</h1>
     <button class="side side-l" id="sidePrev" type="button"></button>
     <button class="side side-r" id="sideNext" type="button"></button>
 
     <div class="who" aria-live="polite">
-      <div class="who-top"><span class="who-sub" id="whoSub"></span></div>
-      <h2 class="who-name" id="whoName"></h2>
-      <p class="who-line" id="whoLine"></p>
+      <div class="who-top"><span class="who-sub" id="whoSub"><b>All black</b>Matte, end to end</span></div>
+      <h2 class="who-name" id="whoName">Midnight Black</h2>
+      <p class="who-line" id="whoLine">One quiet colour from ceiling to blade tip.</p>
       <div class="who-act">
-        <button class="pill" type="button" id="heroAdd"><span class="pill-t">Add to shortlist</span><span class="pill-tag" id="heroTag"></span></button>
+        <button class="pill" type="button" id="heroAdd" data-add="midnight"><span class="pill-t">Reserve this finish</span><span class="pill-tag" id="heroTag">Midnight</span></button>
         <a class="round sm" href="#detail" aria-label="See this finish in detail"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
     </div>
@@ -72,8 +47,8 @@
     <div class="burst" aria-hidden="true"></div>
     <div class="wrap detail-grid">
       <div class="det-text">
-        <h2 class="det-name" id="detName"></h2>
-        <p class="det-copy" id="detCopy"></p>
+        <h2 class="det-name" id="detName">Midnight</h2>
+        <p class="det-copy" id="detCopy">Black from the canopy to the very tip of each blade, in a soft matte that takes the light without shining.</p>
         <div class="det-specs">
           <p class="det-sub">HaloWing 1200 · Everything you need to know, and nothing you don't.</p>
           <dl class="det-spec">
@@ -86,6 +61,7 @@
             <div><dt>Light</dt><dd>Two rings, 36 and 15 LEDs</dd></div>
             <div><dt>Control</dt><dd>Remote included, app to follow</dd></div>
           </dl>
+          <p class="det-links"><a class="det-btn" href="halowing-1200/" data-finish-link="halowing-1200/">See HaloWing 1200</a><a class="det-more" href="halowing-1200/#specs">Full specifications</a></p>
         </div>
       </div>
     </div>
@@ -169,14 +145,16 @@
       <div class="lux-head">
         <h2 class="lux-h" id="regTitle">Be the first <em>to know.</em></h2>
         <p class="lux-p">Tell us the finish you love. When HaloWing 1200 is ready, we'll write to you first, with prices and dates.</p>
+        <!--JOURNAL-->
       </div>
-      <form class="form" id="form" novalidate>
-        <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-        <label><span>Phone or email</span><input name="contact" autocomplete="email" required></label>
+      <form class="form" id="form" data-form="interest" data-subject="HaloWing 1200: register interest" data-thanks="Thank you. We'll write to you first, with prices and dates." novalidate>
+        <label><span>Your name</span><input name="name" autocomplete="name" required data-req="Please tell us your name."><em class="err" data-err="name"></em></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required data-req="We'll write to you here."><em class="err" data-err="email"></em></label>
         <label><span>City</span><input name="city" autocomplete="address-level2"></label>
         <label><span>Favourite finish</span><select name="finish" id="finishSelect"></select></label>
+        <label class="reg-check"><input type="checkbox" name="consent" value="yes" required data-req="Please agree so we can write to you."><span>Write to me about HaloWing 1200. I have read the <a href="legal/privacy/">privacy notice</a>.</span><em class="err" data-err="consent"></em></label>
         <button class="lux-btn" type="submit">Register my interest</button>
-        <p class="form-note" id="formNote">This opens an email in your own mail app. Nothing is stored on this website.</p>
+        <p class="form-note" id="formNote" data-note>Or <a href="halowing-1200/" data-finish-link="halowing-1200/">reserve your finish</a> now: it's free and commits you to nothing.</p>
       </form>
     </div>
   </section>
@@ -192,28 +170,4 @@
     <div class="row" id="row"></div>
   </section>
 
-  <!-- 5 · The special moment: two rings of light -->
-</main>
-
-<footer class="footer lux" id="footer">
-  <div class="wrap foot-head">
-    <p class="foot-tag">The art of moving air.</p>
-    <div class="foot-acts">
-      <a class="foot-cta magnetic" href="#register"><span>Register interest</span></a>
-      <a class="foot-top magnetic" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-    </div>
-  </div>
-  <a class="foot-field" href="#top" aria-label="AirBlades, back to the top" id="footField"></a>
-  <div class="wrap">
-    <div class="foot-cols">
-      <nav aria-label="Footer"><p class="foot-k">Explore</p><a href="#finishes">Finishes</a><a href="#light">Light</a><a href="#control">The app</a><a href="#miro">Miro</a></nav>
-      <div><p class="foot-k">Company</p><p class="foot-muted">Address, phone and email to come.</p></div>
-      <div><p class="foot-k">Buying</p><p class="foot-muted">Prices, warranty and certification marks to come.</p></div>
-    </div>
-    <div class="foot-line"><span>© 2026 AirBlades. Pictures are computer images of the 3D design; choose your finish from a physical sample.</span><span>HaloWing 1200</span></div>
-  </div>
-</footer>
-
-<script type="module" src="/src/main.ts"></script>
-</body>
-</html>
+  

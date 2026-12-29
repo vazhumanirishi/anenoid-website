@@ -1,11 +1,16 @@
 import './styles.css';
+import './shell/shell.css';
+import './shell/content.css';
+import './home.css';
+import { initShell } from './shell/shell';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { CONTACT_EMAIL, FINISHES, lightsFor, type Finish, type Light } from './data';
+import { FINISHES, lightsFor, type Finish, type Light } from './data';
 import type { FanApi, FanState } from './fan/types';
 
 gsap.registerPlugin(ScrollTrigger);
+initShell();
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,7 +74,6 @@ addEventListener('pagehide', () => sessionStorage.setItem('ab-scroll', String(Ma
 let lightSel = 0; // ring colour chosen with the dots
 let lastHue = -1;
 let LIGHTS: Light[] = lightsFor(FINISHES[cur].id); // the three ring colours of the active finish
-const shortlist = new Set<string>();
 const giant = $('#giant');
 
 function setWorld(f: Finish) {
@@ -160,8 +164,11 @@ function fillFinish(i: number) {
   $('#lbCanopy').textContent = f.body;
   $('#lbRod').textContent = `${f.body}, to match`;
   $('#lbBlade').textContent = f.blades;
-  $<HTMLSelectElement>('#finishSelect').value = f.id;
-  syncShortlist();
+  const sel = document.querySelector<HTMLSelectElement>('#finishSelect');
+  if (sel) sel.value = f.id;
+  // the hero button and the reserve links follow the finish on screen
+  $('#heroAdd').dataset.add = f.id;
+  document.querySelectorAll<HTMLAnchorElement>('[data-finish-link]').forEach((a) => { a.href = `${a.dataset.finishLink}?finish=${f.id}`; });
 }
 
 /* The wipe: the new world arrives from the side, contour lines running along its edge. */
@@ -243,30 +250,6 @@ function buildLights() {
 let lightBoost = 0; // kept for the hero light maths; no picker now
 
 
-/* ------------------------------------------------------------ shortlist */
-
-const listPill = $('#listPill');
-function syncShortlist() {
-  const id = FINISHES[cur].id;
-  const inList = shortlist.has(id);
-  for (const b of [$('#heroAdd')]) {
-    b.classList.toggle('is-in', inList);
-    $('.pill-t', b).textContent = inList ? 'On your shortlist' : 'Add to shortlist';
-    b.setAttribute('aria-pressed', String(inList));
-  }
-  $('#listCount').textContent = String(shortlist.size);
-  listPill.classList.toggle('has', shortlist.size > 0);
-  listPill.setAttribute('aria-label', `Shortlist, ${shortlist.size} finish${shortlist.size === 1 ? '' : 'es'}: register interest`);
-}
-function toggleShortlist() {
-  const id = FINISHES[cur].id;
-  if (shortlist.has(id)) shortlist.delete(id); else shortlist.add(id);
-  syncShortlist();
-  listPill.classList.add('bump');
-  setTimeout(() => listPill.classList.remove('bump'), 350);
-}
-$('#heroAdd').addEventListener('click', toggleShortlist);
-
 /* ------------------------------------------------------------ finish cards */
 
 (() => {
@@ -308,7 +291,10 @@ $('#heroAdd').addEventListener('click', toggleShortlist);
   if (!reduce) gsap.from('.card', { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: '.row', start: 'top 85%' } });
 })();
 
-$<HTMLSelectElement>('#finishSelect').innerHTML = FINISHES.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
+{
+  const sel = document.querySelector<HTMLSelectElement>('#finishSelect');
+  if (sel) sel.innerHTML = FINISHES.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
+}
 
 /* ------------------------------------------------------------ opening */
 
@@ -593,60 +579,6 @@ ScrollTrigger.matchMedia({
     tl.to(aw, { className: 'wd in', duration: 0.01, stagger: 0.08 }, '<');
   };
   ScrollTrigger.create({ trigger: '.miro', start: 'top 70%', once: true, onEnter: () => play(0) });
-})();
-
-/* ------------------------------------------------------------ footer: the logo field and magnetic buttons */
-
-(() => {
-  const field = $('#footField');
-  // the logo itself: a light "Air" and an italic "Blades", one letter at a time so each can lean
-  const word = (w: string, cls: string) => w.split('').map((c) => `<span class="fl ${cls}" aria-hidden="true">${c}</span>`).join('');
-  field.innerHTML = `${word('Air', 'wm-air')}${word('Blades', 'wm-blades')}`;
-  const letters = $$<HTMLElement>('.fl', field);
-  if (reduce) return;
-  // each letter rises and turns towards the pointer, more the closer it is
-  field.addEventListener('pointermove', (e) => {
-    for (const l of letters) {
-      const r = l.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      const k = Math.max(0, 1 - Math.abs(dx) * 4.5);
-      l.style.setProperty('--ly', `${(-k * r.height * 0.12).toFixed(1)}px`);
-      l.style.setProperty('--lr', `${(dx * 40 * k).toFixed(1)}deg`);
-      l.style.setProperty('--lx', `${(-dy * 14 * k).toFixed(1)}deg`);
-    }
-  });
-  field.addEventListener('pointerleave', () => letters.forEach((l) => { l.style.removeProperty('--ly'); l.style.removeProperty('--lr'); l.style.removeProperty('--lx'); }));
-  // buttons lean towards the pointer when it comes near
-  for (const b of $$<HTMLElement>('.magnetic')) {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.3).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1)}px)`;
-    });
-    b.addEventListener('pointerleave', () => (b.style.transform = ''));
-  }
-})();
-
-/* ------------------------------------------------------------ register */
-
-(() => {
-  const form = $<HTMLFormElement>('#form');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    let ok = true;
-    for (const n of ['name', 'contact']) {
-      const el = form.elements.namedItem(n) as HTMLInputElement;
-      const bad = !String(fd.get(n) || '').trim();
-      el.setAttribute('aria-invalid', String(bad));
-      if (bad && ok) el.focus();
-      ok = ok && !bad;
-    }
-    if (!ok) { $('#formNote').textContent = 'Please add your name and a phone number or email.'; return; }
-    const finish = FINISHES.find((f) => f.id === fd.get('finish'))?.name ?? '';
-    const body = [`Name: ${fd.get('name')}`, `Phone or email: ${fd.get('contact')}`, `City: ${fd.get('city') || '-'}`, `Favourite finish: ${finish}`, `Shortlist: ${[...shortlist].map((id) => FINISHES.find((f) => f.id === id)!.name).join(', ') || '-'}`].join('\n');
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('HaloWing 1200: register interest')}&body=${encodeURIComponent(body)}`;
-    $('#formNote').textContent = 'Your mail app should open with your details filled in. Send it to finish.';
-  });
 })();
 
 /* ------------------------------------------------------------ start */

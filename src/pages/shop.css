@@ -1,0 +1,36 @@
+/* Bag, checkout and thank-you: calm, focused, no motion beyond the essentials. */
+.shop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: clamp(40px, 6vw, 100px); align-items: start; padding: 30px 0 clamp(80px, 12vh, 140px); }
+.shop-h { font-size: clamp(44px, 5vw, 76px); margin-bottom: 30px; }
+.shop-side { position: sticky; top: 100px; display: grid; gap: 18px; }
+.shop-card { padding: 26px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); display: grid; gap: 16px; }
+.shop-assure { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: var(--faint); padding: 0 6px; }
+.shop-assure a { color: inherit; }
+.lines.big .line { grid-template-columns: 80px 1fr auto; padding: 26px 0; }
+.lines.big .line-swatch { width: 80px; height: 80px; }
+.lines.big .line-main b { font-size: 22px; }
+.line.ro { grid-template-columns: 46px 1fr auto; padding: 12px 0; }
+.line.ro .line-swatch { width: 46px; height: 46px; }
+.co-form { display: grid; gap: 36px; margin-top: 30px; }
+.co-form fieldset { border: 0; display: grid; gap: 22px; }
+.co-k { font: 500 11.5px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--champ); }
+.co-consent { display: grid; gap: 14px; }
+.co-btn { min-height: 58px; font-size: 16px; }
+.opt { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--faint); }
+.co-help a { color: var(--champ); }
+.thanks { padding: clamp(40px, 10vh, 120px) 0 clamp(80px, 14vh, 160px); max-width: 900px; }
+.thanks .page-lede b { color: var(--ivory); font-weight: 500; }
+.next { list-style: none; counter-reset: n; margin-top: 50px; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.next li { counter-increment: n; background: var(--ink); padding: 24px 26px 24px 74px; position: relative; display: grid; gap: 4px; }
+.next li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 26px; top: 24px; font: 300 22px/1 var(--serif); color: var(--champ); }
+.next b { font: 300 21px/1.2 var(--serif); color: var(--ivory); }
+.next span { font-size: 15px; color: var(--soft); }
+.thanks-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+@media (max-width: 980px) {
+  .shop { grid-template-columns: 1fr; }
+  .shop-side { position: static; order: -1; }
+  body.shop-page .shop-side { order: 0; }
+}
+@media (max-width: 620px) {
+  .lines.big .line { grid-template-columns: 56px 1fr; }
+  .lines.big .line-swatch { width: 56px; height: 56px; }
+}

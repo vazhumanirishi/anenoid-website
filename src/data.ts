@@ -39,6 +39,12 @@ export const FINISHES: Finish[] = [
   { id: 'ink', name: 'Ink Blue & Champagne', rows: ['Ink Blue', '& Champagne'], g: '#fcecb0', word: 'Ink Blue', line: 'Navy blades lifted by a pale metal body.', blades: 'Ink blue, matte', body: 'Champagne metallic, satin', goes: 'White and pale grey walls, denim, sand', desc: 'Ink-blue matte blades, lifted by a body of pale champagne metal. Classic and assured. For white and pale grey walls, denim and sand.', w: '#f1c84a', t: '#1f3a7a', x: '#172a5a', d: '#172a5a', p: '#fbf4dc', a: '#1f3a7a', deg: 135, sub: ['Ink blue', 'Champagne body'] },
 ];
 
+/** Real material colours for swatches: [blades, body]. */
+export const SWATCHES: Record<string, [string, string]> = {
+  midnight: ['#1d1d20', '#1d1d20'], chalk: ['#ebe8e1', '#ebe8e1'], walnut: ['#7b4a29', '#18181a'], espresso: ['#3e2518', '#c39a5c'],
+  olive: ['#4b522f', '#a88a52'], champagne: ['#d6c09c', '#d6c09c'], graphite: ['#4b4e54', '#4b4e54'], ink: ['#1e2b4c', '#d5bf96'],
+};
+
 export type Light = { name: string; hex: string; rgb: readonly number[] };
 const L = (name: string, hex: string): Light => ({ name, hex, rgb: [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) });
 

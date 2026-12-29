@@ -1,0 +1,303 @@
+/** Discover: /finishes/, /light/, /design/, /the-app/, /compare/. */
+import { layout, rel, abs, esc } from '../html';
+import type { Built } from '../types';
+import { FINISHES, lightsFor } from '../../../src/data';
+import { img, SWATCH } from './product';
+
+const ENTRY = '/src/pages/discover.ts';
+const UPDATED = '2026-12-29';
+const finishUrl = (id: string) => `/halowing-1200/?finish=${id}`;
+const dots = (id: string) => lightsFor(id).map((l) => `<li><i style="--c:${l.hex}" aria-hidden="true"></i>${esc(l.name)}</li>`).join('');
+const two = (f: (typeof FINISHES)[number]) => (f.blades !== f.body ? `${esc(f.blades)} blades · ${esc(f.body)} body` : `${esc(f.blades)} throughout`);
+const faqHtml = (items: [string, string][], group: string) =>
+  `<div class="faq">${items.map(([q, a], i) => `<details data-group="${group}"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
+const faqLd = (items: [string, string][]) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const webPage = (path: string, name: string, description: string) => ({ '@type': 'WebPage', '@id': abs(path), url: abs(path), name, description, inLanguage: 'en-IN', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', name: 'AirBlades', url: abs('/') } });
+
+/* ------------------------------------------------------------------ /finishes/ */
+function finishes(): Built {
+  const path = '/finishes/';
+  const r = (p: string) => rel(path, p);
+  const title = 'Eight finishes for HaloWing 1200, and the rooms they suit';
+  const description = 'HaloWing 1200 comes in eight finishes, each one colour or pairing from canopy to blade tip. See every finish, its light colours and the rooms it suits.';
+  const index = `<nav class="fin-index" aria-label="The eight finishes"><div class="wrap fin-index-in">${FINISHES.map((f) => `<a href="#${f.id}" style="--sw:${SWATCH[f.id]};--sd:${f.d}" title="${esc(f.name)}"><span class="fi-dot" aria-hidden="true"></span><span class="fi-n">${esc(f.word)}</span></a>`).join('')}</div></nav>`;
+  const rows = FINISHES.map((f, i) => `
+  <section class="fin-row${i % 2 ? ' flip' : ''}" id="${f.id}" aria-labelledby="fin-${f.id}" style="--fw:${f.w};--fd:${f.d};--fg:${f.g}">
+    <div class="wrap fin-row-in">
+      <figure class="fin-pic" data-reveal>
+        <img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="(max-width: 980px) 100vw, 58vw" width="1600" height="1200" alt="HaloWing 1200 ceiling fan in ${esc(f.name)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>
+        <span class="fin-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      </figure>
+      <div class="fin-txt" data-reveal>
+        <p class="eyebrow">${two(f)}</p>
+        <h2 class="sec-h" id="fin-${f.id}">${esc(f.name)}</h2>
+        <p class="fin-line">${esc(f.line)}</p>
+        <p class="sec-p">${esc(f.desc)}</p>
+        <dl class="fin-dl">
+          <div><dt>Goes with</dt><dd>${esc(f.goes)}</dd></div>
+          <div><dt>Light colours</dt><dd><ul class="ldots">${dots(f.id)}</ul></dd></div>
+        </dl>
+        <div class="fin-acts">
+          <button class="btn" type="button" data-add="${f.id}">Reserve in ${esc(f.name)}</button>
+          <a class="text-link" href="${r(finishUrl(f.id))}">See it on the product page</a>
+        </div>
+      </div>
+    </div>
+  </section>`).join('');
+  const body = `
+<header class="page-head wrap">
+  <p class="eyebrow">The finishes</p>
+  <h1 class="page-h">Eight finishes. <em>Pick one.</em></h1>
+  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three ring colours chosen to suit it. Pictures are computer renders; see a physical sample before you choose.</p>
+</header>
+${index}
+<div class="fin-rows">${rows}</div>
+<section class="sec">
+  <div class="wrap split">
+    <div><h2 class="sec-h">Still <em>deciding?</em></h2><p class="sec-p">Set two finishes side by side, or read our guide to choosing a finish for your walls, floors and furniture.</p></div>
+    <div class="cta-row"><a class="btn" href="${r('/compare/')}">Compare finishes</a><a class="btn ghost" href="${r('/journal/choosing-a-fan-finish/')}">Read the finish guide</a></div>
+  </div>
+</section>`;
+  const list = { '@type': 'ItemList', name: 'HaloWing 1200 finishes', numberOfItems: FINISHES.length, itemListElement: FINISHES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: `HaloWing 1200, ${f.name}`, url: abs(finishUrl(f.id)), image: abs(img(f.id, 'hero')) })) };
+  return {
+    path, title, description, llm: 'Discover', lastmod: UPDATED, images: FINISHES.map((f) => img(f.id, 'hero')),
+    markdown: `# ${title}\n\n${FINISHES.map((f) => `## ${f.name}\n${f.line} ${f.desc}\n- Blades: ${f.blades}\n- Body: ${f.body}\n- Goes with: ${f.goes}\n- Light colours: ${lightsFor(f.id).map((l) => l.name).join(', ')}`).join('\n\n')}`,
+    html: layout({ path, title, description, body, crumbs: [{ name: 'Finishes', path }], entry: ENTRY, schema: [webPage(path, title, description), list], ogImage: 'img/og/halowing-1200-walnut.jpg' }),
+  };
+}
+
+/* ------------------------------------------------------------------ /light/ */
+function light(): Built {
+  const path = '/light/';
+  const r = (p: string) => rel(path, p);
+  const title = 'Two rings of light: how HaloWing 1200 lights a room';
+  const description = 'HaloWing 1200 has two LED rings: 36 LEDs below the blades light the room, 15 above wash the ceiling. Warm white, plus three colours chosen for each finish.';
+  const f0 = FINISHES[0];
+  const lights0 = lightsFor(f0.id);
+  const body = `
+<header class="page-head wrap">
+  <p class="eyebrow">Light</p>
+  <h1 class="page-h">Two rings of <em>soft light.</em></h1>
+  <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. Warm white always comes first, with three more colours chosen to suit each finish.</p>
+</header>
+<section class="glow-stage" aria-labelledby="tryH">
+  <div class="wrap split">
+    <figure class="glow-pic" id="glowPic" style="--tint:${lights0[0].hex}">
+      <img id="glowImg" src="${r(img(f0.id, 'glow'))}" width="1200" height="1200" alt="The lower ring of HaloWing 1200 in ${esc(f0.name)}, glowing" fetchpriority="high">
+      <span class="glow-tint" aria-hidden="true"></span>
+    </figure>
+    <div>
+      <h2 class="sec-h" id="tryH">Try the <em>colours.</em></h2>
+      <p class="sec-p">Choose a finish, then a ring colour, to get a feel for the evening light. The colour on screen is a guide; real light looks softer.</p>
+      <div class="glow-ctl">
+        <label class="field"><span>Finish</span><select id="glowFinish">${FINISHES.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
+        <div class="glow-sw" id="glowSw" role="radiogroup" aria-label="Ring colour">${lights0.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 0}" style="--c:${l.hex}" data-hex="${l.hex}"><i aria-hidden="true"></i>${esc(l.name)}</button>`).join('')}</div>
+      </div>
+      <script type="application/json" id="lightData">${JSON.stringify(Object.fromEntries(FINISHES.map((f) => [f.id, { name: f.name, img: r(img(f.id, 'glow')), lights: lightsFor(f.id).map((l) => [l.name, l.hex]) }]))).replace(/</g, '\\u003c')}</script>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="facts" data-reveal>
+      <div><b>36 LEDs</b><span>The lower ring: light for the room</span></div>
+      <div><b>15 LEDs</b><span>The upper ring: a wash across the ceiling</span></div>
+      <div><b>4 colours</b><span>Warm white, plus three chosen for your finish</span></div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="allH">
+  <div class="wrap">
+    <p class="eyebrow">Every finish</p>
+    <h2 class="sec-h" id="allH">The same light, <em>eight moods.</em></h2>
+    <ul class="glow-grid">${FINISHES.map((f) => `<li data-reveal><a href="${r(finishUrl(f.id))}"><img src="${r(img(f.id, 'glow', true))}" width="600" height="600" alt="HaloWing 1200 in ${esc(f.name)}, lower ring glowing" loading="lazy" decoding="async"><b>${esc(f.name)}</b><ul class="ldots">${dots(f.id)}</ul></a></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div><h2 class="sec-h">Choosing a fan <em>with a light.</em></h2><p class="sec-p">What makes a light you will enjoy at night: where it falls, how warm it is, and how it sits with your lamps.</p></div>
+    <div class="cta-row"><a class="btn" href="${r('/journal/ceiling-fan-with-light-guide/')}">Read the guide</a><a class="btn ghost" href="${r('/halowing-1200/')}">Reserve HaloWing 1200</a></div>
+  </div>
+</section>`;
+  return {
+    path, title, description, llm: 'Discover', lastmod: UPDATED, images: FINISHES.map((f) => img(f.id, 'glow')),
+    markdown: `# ${title}\n\nHaloWing 1200 has two rings of LEDs: a lower ring of 36 LEDs that lights the room, and an upper ring of 15 LEDs that washes the ceiling. Warm white comes first, plus three colours per finish:\n\n${FINISHES.map((f) => `- ${f.name}: ${lightsFor(f.id).map((l) => l.name).join(', ')}`).join('\n')}`,
+    html: layout({ path, title, description, body, crumbs: [{ name: 'Light', path }], entry: ENTRY, schema: [webPage(path, title, description)] }),
+  };
+}
+
+/* ------------------------------------------------------------------ /design/ */
+function design(): Built {
+  const path = '/design/';
+  const r = (p: string) => rel(path, p);
+  const title = 'The design of HaloWing 1200: made to be looked at';
+  const description = 'HaloWing 1200, part by part: a slim canopy, a 300 mm rod, a body that hides its BLDC motor, two rings of light and three sculpted 1200 mm blades.';
+  const f = FINISHES.find((x) => x.id === 'walnut')!;
+  const parts: [string, string, string, string][] = [
+    ['canopy', 'Ceiling canopy', 'A slim, rounded canopy that sits close to the ceiling, finished like the body.', 'canopy'],
+    ['rod', 'Down rod', 'A 300 mm rod: it keeps the blades well clear of the ceiling, so air can move.', 'canopy'],
+    ['body', 'The body', 'It holds the brushless DC motor out of sight, and both rings of light.', 'motor'],
+    ['rings', 'Two rings of light', '36 LEDs below for the room, 15 above for the ceiling.', 'glow'],
+    ['blades', 'Three blades', 'Sculpted and balanced, sweeping 1200 mm from tip to tip.', 'under'],
+  ];
+  const body = `
+<header class="page-head wrap">
+  <p class="eyebrow">Design</p>
+  <h1 class="page-h">Made to be <em>looked at.</em></h1>
+  <p class="page-lede">A ceiling fan hangs in the middle of a room, so HaloWing 1200 was drawn to be seen from every angle. The motor is hidden within the body, every part shares one finish from the canopy to the blade tips, and two thin rings of light give it form at night.</p>
+</header>
+<section class="design-hero">
+  <figure class="wrap"><img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="100vw" width="1600" height="1200" alt="HaloWing 1200 in ${esc(f.name)}, seen from the side" fetchpriority="high"></figure>
+</section>
+<section class="sec" aria-labelledby="partsH">
+  <div class="wrap">
+    <p class="eyebrow">Part by part</p>
+    <h2 class="sec-h" id="partsH">Nothing <em>left plain.</em></h2>
+    <ol class="parts">${parts.map(([id, n, t, v], i) => `<li data-reveal id="${id}"><figure><img src="${r(img(f.id, v, true))}" width="${v === 'under' ? 800 : 600}" height="600" alt="${esc(n)} of HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></figure><span class="part-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
+  </div>
+</section>
+<section class="sec" aria-labelledby="dimH">
+  <div class="wrap split top">
+    <div data-reveal><p class="eyebrow">Proportion</p><h2 class="sec-h" id="dimH">Sized for <em>Indian rooms.</em></h2>
+      <p class="sec-p">The 1200 mm sweep is the most common size for bedrooms and living rooms. With its 300 mm rod, HaloWing 1200 reaches 414 mm below the ceiling.</p>
+      <p class="sec-p"><a class="text-link" href="${r('/halowing-1200/#specs')}">Full specifications</a> · <a class="text-link" href="${r('/journal/ceiling-fan-size-by-room/')}">What size fan for your room?</a></p></div>
+    <div class="facts" data-reveal>
+      <div><b>1200 mm</b><span>Blade sweep, three blades</span></div>
+      <div><b>414 mm</b><span>Ceiling to lowest point</span></div>
+      <div><b>300 mm</b><span>Down rod</span></div>
+      <div><b>8</b><span>Finishes, each one colour or pairing throughout</span></div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div><h2 class="sec-h">An honest <em>picture.</em></h2><p class="sec-p">The images on this site are computer renders of the final 3D design, lit as a studio would light the real fan. Finishes on screen vary with your display; before you choose, see a physical sample.</p></div>
+    <div class="cta-row"><a class="btn" href="${r('/finishes/')}">See the finishes</a><a class="btn ghost" href="${r('/halowing-1200/')}">Reserve HaloWing 1200</a></div>
+  </div>
+</section>`;
+  return {
+    path, title, description, llm: 'Discover', lastmod: UPDATED, images: [img(f.id, 'hero'), img(f.id, 'motor'), img(f.id, 'canopy')],
+    markdown: `# ${title}\n\n${parts.map(([, n, t]) => `- ${n}: ${t}`).join('\n')}\n\nDimensions: 1200 mm sweep, 414 mm ceiling to lowest point, 300 mm down rod. Images are computer renders of the final design.`,
+    html: layout({ path, title, description, body, crumbs: [{ name: 'Design', path }], entry: ENTRY, schema: [webPage(path, title, description)], ogImage: 'img/og/halowing-1200-walnut.jpg' }),
+  };
+}
+
+/* ------------------------------------------------------------------ /the-app/ */
+function theApp(): Built {
+  const path = '/the-app/';
+  const r = (p: string) => rel(path, p);
+  const title = 'The AirBlades app and Miro: control for HaloWing 1200';
+  const description = 'Every HaloWing 1200 comes with a remote. The AirBlades app is coming: speed, light, Good Night and Pet Mode, plus Miro, a voice that responds to how you feel.';
+  const areas: [string, string, string, string][] = [
+    ['fan', 'Speed', 'From a whisper of air to a full breeze, with Breeze, Boost and Auto, and Summer and Winter modes.', 'The app’s fan screen: a speed dial with Breeze, Boost and Auto modes'],
+    ['light', 'Light', 'Brightness and colour for both rings, and a scene for every hour of the evening.', 'The app’s light screen: ring brightness and colour scenes'],
+    ['goodnight', 'Good Night', 'The fan slows as you drift off, then rests until morning.', 'The app’s Good Night screen: the fan slowing overnight'],
+    ['pet', 'Pet Mode', 'Gentle air for the ones who stay home, with a warning when the room gets too warm.', 'The app’s Pet Mode screen: a gentle top speed and a heat warning'],
+  ];
+  const faq: [string, string][] = [
+    ['Do I need the app to use HaloWing 1200?', 'No. Every fan comes with its own remote for speed and light. The app adds more when it arrives; it is not required.'],
+    ['When will the app be available?', 'The AirBlades app is coming soon. We will announce the date, and the phones it supports, before it is released.'],
+    ['What is Miro?', 'Miro is the voice that will live inside the AirBlades app. Ask for a speed or a colour, or simply tell it how you feel, and the air and the light respond. It is coming with the app.'],
+    ['How will the app connect to my fan?', 'We will publish how the app connects, what it needs from your home network and how it handles your data before release, alongside its privacy notice.'],
+  ];
+  const body = `
+<header class="page-head wrap">
+  <p class="eyebrow">The app <span class="pending">Coming</span></p>
+  <h1 class="page-h">Your fan, <em>in your hand.</em></h1>
+  <p class="page-lede">Every HaloWing 1200 comes with its own remote today. The AirBlades app is coming: speed and light in your hand, a fan that slows as you fall asleep, gentle air for pets, and Miro, a voice that listens for how you feel. These are real screens from the app in development.</p>
+</header>
+<section class="app-rail" aria-label="Screens from the AirBlades app">
+  <div class="wrap app-grid">${areas.map(([k, n, t, alt], i) => `
+    <article class="app-card" data-reveal>
+      <div class="app-phone"><img src="${r(`/img/app/${k}.webp`)}" width="368" height="796" alt="${esc(alt)}"${i < 2 ? '' : ' loading="lazy"'} decoding="async"></div>
+      <h2>${esc(n)}</h2><p>${esc(t)}</p>
+    </article>`).join('')}
+  </div>
+</section>
+<section class="sec miro-sec" aria-labelledby="miroH">
+  <div class="wrap split">
+    <div class="miro-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div data-reveal>
+      <p class="eyebrow">Miro <span class="pending">Coming</span></p>
+      <h2 class="sec-h" id="miroH">Just say <em>how you feel.</em></h2>
+      <p class="sec-p">Meet Miro, the voice that will live inside the AirBlades app. Ask for a speed or a colour, or simply tell it about your day (“it’s stuffy in here”, “time to sleep”) and the air and the light respond.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="remH">
+  <div class="wrap split">
+    <div data-reveal><p class="eyebrow">Included today</p><h2 class="sec-h" id="remH">A remote <em>in every box.</em></h2>
+      <p class="sec-p">You don’t have to wait for anything. Each HaloWing 1200 ships with its own remote to set the speed and the light.</p>
+      <p class="sec-p"><a class="text-link" href="${r('/support/app-and-remote/')}">The remote and the app, in detail</a> · <a class="text-link" href="${r('/journal/smart-ceiling-fans-app-voice/')}">What smart fans are really good for</a></p></div>
+    <div>${faqHtml(faq, 'app')}</div>
+  </div>
+</section>`;
+  const app = { '@type': 'SoftwareApplication', name: 'AirBlades app', applicationCategory: 'LifestyleApplication', description: 'Companion app for the HaloWing 1200 ceiling fan (coming): speed, light, Good Night, Pet Mode and Miro voice control.', publisher: { '@type': 'Organization', name: 'AirBlades' }, screenshot: areas.map(([k]) => abs(`/img/app/${k}.webp`)) };
+  return {
+    path, title, description, llm: 'Discover', lastmod: UPDATED, images: areas.map(([k]) => `/img/app/${k}.webp`),
+    markdown: `# ${title}\n\nA remote is included with every fan. The AirBlades app (coming):\n${areas.map(([, n, t]) => `- ${n}: ${t}`).join('\n')}\n- Miro: a voice inside the app that responds to how you feel (coming).\n\n${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`,
+    html: layout({ path, title, description, body, crumbs: [{ name: 'The app', path }], entry: ENTRY, schema: [webPage(path, title, description), app, faqLd(faq)] }),
+  };
+}
+
+/* ------------------------------------------------------------------ /compare/ */
+function compare(): Built {
+  const path = '/compare/';
+  const r = (p: string) => rel(path, p);
+  const title = 'Compare HaloWing 1200 finishes side by side';
+  const description = 'Compare all eight HaloWing 1200 finishes: blade and body colours, light colours and the rooms each suits. Pick two to see them side by side.';
+  const rows: [string, (f: (typeof FINISHES)[number]) => string][] = [
+    ['Blades', (f) => esc(f.blades)],
+    ['Body', (f) => esc(f.body)],
+    ['Character', (f) => esc(f.line)],
+    ['Light colours', (f) => `<ul class="ldots">${dots(f.id)}</ul>`],
+    ['Goes with', (f) => esc(f.goes)],
+  ];
+  const rooms: [string, string, string[]][] = [
+    ['Grey, concrete and steel', 'Cool, precise rooms', ['graphite', 'midnight']],
+    ['Pale painted ceilings', 'Let the fan almost disappear by day', ['chalk', 'champagne']],
+    ['Timber, leather, warm woods', 'Warmth that matches the furniture', ['walnut', 'espresso']],
+    ['Plants, cane, terracotta', 'Natural textures and green', ['olive', 'walnut']],
+    ['White walls, denim, sand', 'Classic and assured', ['ink', 'midnight']],
+  ];
+  const name = (id: string) => FINISHES.find((f) => f.id === id)!.name;
+  const body = `
+<header class="page-head wrap">
+  <p class="eyebrow">Compare</p>
+  <h1 class="page-h">Compare the <em>finishes.</em></h1>
+  <p class="page-lede">Every HaloWing 1200 is the same fan: a 1200 mm BLDC fan with two rings of light and a remote. Only the finish changes, and with it the three ring colours. Here are all eight side by side.</p>
+</header>
+<section class="cmp-wrap wrap" aria-label="Finish comparison">
+  <div class="cmp-pick" id="cmpPick" hidden>
+    <label class="field"><span>First finish</span><select data-col="0">${FINISHES.map((f, i) => `<option value="${i}"${i === 0 ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>
+    <label class="field"><span>Second finish</span><select data-col="1">${FINISHES.map((f, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>
+  </div>
+  <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways">
+    <table class="cmp" id="cmp">
+      <caption class="sr-only">The eight HaloWing 1200 finishes compared</caption>
+      <thead><tr><td></td>${FINISHES.map((f) => `<th scope="col"><a href="${r(finishUrl(f.id))}"><img src="${r(img(f.id, 'hero', true))}" width="800" height="600" alt="" loading="lazy" decoding="async"><span>${esc(f.name)}</span></a></th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([k, fn]) => `<tr><th scope="row">${k}</th>${FINISHES.map((f) => `<td>${fn(f)}</td>`).join('')}</tr>`).join('')}
+        <tr><th scope="row"><span class="sr-only">Reserve</span></th>${FINISHES.map((f) => `<td><button class="btn sm" type="button" data-add="${f.id}">Reserve</button></td>`).join('')}</tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">The same in every finish: 1200 mm sweep, brushless DC motor, two rings of light (36 + 15 LEDs), 414 mm ceiling to lowest point, 300 mm down rod, remote included. <a class="text-link" href="${r('/halowing-1200/#specs')}">Full specifications</a></p>
+</section>
+<section class="sec" aria-labelledby="roomH">
+  <div class="wrap">
+    <p class="eyebrow">A quick guide</p>
+    <h2 class="sec-h" id="roomH">Which finish <em>for which room?</em></h2>
+    <div class="cards rooms">${rooms.map(([t, s, ids]) => `<div class="card-l" data-reveal><h3>${esc(t)}</h3><p>${esc(s)}</p><p class="room-picks">${ids.map((id) => `<a class="text-link" href="${r(`/finishes/#${id}`)}">${esc(name(id))}</a>`).join(' · ')}</p></div>`).join('')}</div>
+    <p class="sec-p"><a class="text-link" href="${r('/journal/choosing-a-fan-finish/')}">The full guide to choosing a finish</a></p>
+  </div>
+</section>`;
+  return {
+    path, title, description, llm: 'Discover', lastmod: UPDATED,
+    markdown: `# ${title}\n\n| Finish | Blades | Body | Light colours | Goes with |\n|---|---|---|---|---|\n${FINISHES.map((f) => `| ${f.name} | ${f.blades} | ${f.body} | ${lightsFor(f.id).map((l) => l.name).join(', ')} | ${f.goes} |`).join('\n')}\n\n## Which finish for which room\n${rooms.map(([t, s, ids]) => `- ${t} (${s}): ${ids.map(name).join(', ')}`).join('\n')}`,
+    html: layout({ path, title, description, body, crumbs: [{ name: 'Compare', path }], entry: ENTRY, schema: [webPage(path, title, description)] }),
+  };
+}
+
+export function discoverPages(): Built[] {
+  return [finishes(), light(), design(), theApp(), compare()];
+}
