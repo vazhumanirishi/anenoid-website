@@ -39,7 +39,7 @@ function policyPage(slug: string, doc: Doc): Built {
   const summary: string[] = Array.isArray(d.summary) ? d.summary : [];
   const others = POLICIES.filter(([s]) => s !== slug);
   const body = `
-<header class="page-head wrap">
+<header class="page-head doc wrap">
   <p class="eyebrow">Policies</p>
   <h1 class="page-h">${esc(d.title)}</h1>
   <p class="page-lede">${esc(d.description)}</p>

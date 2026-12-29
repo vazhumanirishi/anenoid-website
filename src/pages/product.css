@@ -1,26 +1,26 @@
 /* The product page: a sticky gallery beside the buy box, then the story, specs and declarations. */
 .pdp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, .75fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding: 26px 0 clamp(70px, 10vh, 120px); }
 .gal { position: sticky; top: 92px; display: grid; gap: 14px; }
-.gal-main { position: relative; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; background: #14110e; outline: none; }
+.gal-main { position: relative; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; background: var(--w); outline: none; }
 .gal-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s var(--out); }
 .gal-slide.on { opacity: 1; }
 .gal-slide img { width: 100%; height: 100%; object-fit: cover; }
 .gal-count { position: absolute; left: 20px; bottom: 18px; font-size: 13px; color: var(--soft); letter-spacing: .06em; }
 .gal-count b { color: var(--ivory); font-weight: 500; }
-.gal-arrow { position: absolute; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ivory); background: rgba(15,13,11,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(243,236,225,.14); transition: background-color .3s, color .3s; }
+.gal-arrow { position: absolute; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: color-mix(in oklab, var(--d) 45%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.22); transition: background-color .3s, color .3s; }
 .gal-arrow:hover { background: var(--ivory); color: var(--ink); }
 .gal-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .gal-arrow.prev { right: 64px; } .gal-arrow.prev svg { transform: scaleX(-1); }
 .gal-arrow.next { right: 12px; }
 .gal-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.gal-th { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #14110e; opacity: .55; outline-offset: 2px; box-shadow: inset 0 0 0 1px var(--line); transition: opacity .3s, box-shadow .3s; }
+.gal-th { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--w); opacity: .55; outline-offset: 2px; box-shadow: inset 0 0 0 1px var(--line); transition: opacity .3s, box-shadow .3s; }
 .gal-th img { width: 100%; height: 100%; object-fit: cover; }
 .gal-th:hover { opacity: .85; }
 .gal-th.on { opacity: 1; box-shadow: 0 0 0 1.5px var(--champ); }
 .gal-note { font-size: 12.5px; color: var(--faint); }
 
 .buy { display: grid; gap: 22px; padding-top: 8px; }
-.buy-h { font: 300 clamp(48px, 5.4vw, 84px)/.98 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.025em; margin-top: -8px; }
+.buy-h { font: 400 clamp(64px, 7.4vw, 118px)/.88 var(--giant); text-transform: uppercase; letter-spacing: -.005em; margin-top: 2px; color: var(--w); transition: color .6s; }
 .buy-promise { font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 40ch; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .price b { font: 300 30px/1.1 var(--serif); color: var(--ivory); }
@@ -67,12 +67,12 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
 .sec[id] { scroll-margin-top: 60px; }
 
 /* pictures in the story */
-.pic { margin: 0; border-radius: 26px; overflow: hidden; background: #14110e; aspect-ratio: 4 / 3; }
+.pic { margin: 0; border-radius: 26px; overflow: hidden; background: var(--w); aspect-ratio: 4 / 3; }
 .pic.sq { aspect-ratio: 1; }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
 .trio { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .trio figure { margin: 0; display: grid; gap: 16px; align-content: start; }
-.trio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; background: #14110e; }
+.trio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; background: var(--w); }
 
 .trio figcaption { display: grid; gap: 4px; }
 .trio figcaption b { font: 300 22px/1.2 var(--serif); color: var(--ivory); }
@@ -92,13 +92,13 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
 .dims text { fill: var(--soft); font: 400 12px var(--sans); text-anchor: middle; }
 .dims text.l { text-anchor: start; } .dims text.r { text-anchor: end; }
 .phones { display: flex; justify-content: center; gap: 22px; }
-.phones img { width: min(220px, 40%); border-radius: 30px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(243,236,225,.1); }
+.phones img { width: min(220px, 40%); border-radius: 30px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px var(--line); }
 .phones img:last-child { margin-top: 60px; }
 
 /* other finishes */
 .fin-cards { margin: 44px 0 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .fin-card { position: relative; display: grid; gap: 14px; text-decoration: none; color: var(--ivory); }
-.fin-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #14110e; box-shadow: inset 0 0 0 1px var(--line); transition: transform 1s var(--out), filter .6s; }
+.fin-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--w); box-shadow: inset 0 0 0 1px var(--line); transition: transform 1s var(--out), filter .6s; }
 .fin-card:hover img { transform: translateY(-3px); filter: brightness(1.12); }
 .fin-card span { display: grid; gap: 2px; padding: 0 4px; }
 .fin-card b { font: 300 22px/1.15 var(--serif); }
@@ -112,7 +112,7 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
 .strip span { font-size: 13.5px; color: var(--faint); }
 
 /* sticky buy bar */
-.sticky-buy { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; background: color-mix(in oklab, #16130f 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
+.sticky-buy { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; background: color-mix(in oklab, var(--p) 90%, transparent); box-shadow: 0 -18px 40px -30px color-mix(in oklab, var(--d) 40%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
   transform: translateY(110%); transition: transform .55s var(--out); }
 .sticky-buy.on { transform: none; }
 .sb-in { display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px; align-items: center; padding: 12px 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); }

@@ -140,6 +140,13 @@ function footer(o: PageOpts): string {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
+/** Pages that open with a page head get it on a band of the finish colour, as the home page opens (crumbs inside). */
+function withBand(crumbs: string, body: string): string {
+  const m = body.match(/^\s*(<(header|section) class="page-head[^"]*"[^>]*>[\s\S]*?<\/\2>)/);
+  if (!m) return crumbs + body;
+  return `<div class="band">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
+}
+
 export function breadcrumbs(o: PageOpts): string {
   if (!o.crumbs?.length) return '';
   const all = [{ name: 'Home', path: '/' }, ...o.crumbs];
@@ -200,8 +207,7 @@ ${ld}
 ${o.beforeHeader ?? ''}
 ${header(o)}
 <main id="main"${o.bodyClass?.includes('home') ? '' : ' class="sub-main"'}>
-${breadcrumbs(o)}
-${o.body}
+${withBand(breadcrumbs(o), o.body)}
 </main>
 ${footer(o)}
 <script type="module" src="${o.entry ?? '/src/shell/entry.ts'}"></script>

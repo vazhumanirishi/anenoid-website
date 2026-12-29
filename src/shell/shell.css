@@ -1,23 +1,24 @@
 /* =====================================================================================
- * The shared shell and the inner pages. One quiet world: near-black ground, ivory type, a champagne accent.
- * Display face: Fraunces (light, italic for emphasis). Text face: Onest. Nothing else on inner pages.
+ * The shared shell and the inner pages, in the home page's world: each finish is a colour world
+ * (Midnight Black by default: blue). Pages open on a band of the world colour with the giant Anton
+ * letters; below, the pale tint with deep ink and Fraunces headings, as the home page's lower half.
  * ===================================================================================== */
 
-/* The inner pages' world (the home page sets these per finish from main.ts) */
+/* The inner pages' world (the home page sets these per finish from main.ts; the product page per swatch) */
 body.sub {
-  --w: #c9a876; --t: #f3ead9; --x: #14110d; --d: #0f0d0b; --p: #f3ece1; --a: #b28c55; --g: #f3ead9;
-  --ink: #0f0d0b; --ivory: #f3ece1; --champ: #d2b27f; --line: rgba(243, 236, 225, .12);
-  --glint: #e3c999; --deep: #0b0a08;
-  --soft: rgba(243, 236, 225, .74); --faint: rgba(243, 236, 225, .52);
-  --panel: #171411; --panel-2: #1e1a16;
-  background: var(--ink); color: var(--ivory);
+  --w: #2f5bd8; --t: #d4e0ff; --x: #ffffff; --d: #11235c; --p: #ecf1fc; --a: #2f5bd8; --g: #c9d6ff;
+  --ink: var(--p); --ivory: var(--d); --champ: var(--a); --line: color-mix(in oklab, var(--d) 13%, transparent);
+  --glint: color-mix(in oklab, var(--w), #fff 28%); --deep: color-mix(in oklab, var(--d), #000 48%);
+  --soft: color-mix(in oklab, var(--d) 74%, transparent); --faint: color-mix(in oklab, var(--d) 56%, transparent);
+  --panel: color-mix(in oklab, var(--p), #fff 62%); --panel-2: color-mix(in oklab, var(--p), var(--d) 5%);
+  background: var(--ink); color: var(--ivory); transition: background-color .6s;
 }
-html:has(body.sub) { background: #0f0d0b; color: #f3ece1; }
+html:has(body.sub) { background: #ecf1fc; color: #11235c; }
 body.locked { overflow: hidden; }
 [hidden] { display: none !important; }
 
 /* ------------------------------------------------------------------ buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 99px; background: var(--champ); color: #15110c;
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 99px; background: var(--champ); color: #fff;
   font: 500 15px/1 var(--sans); letter-spacing: .01em; text-decoration: none; border: 1px solid transparent; cursor: pointer;
   transition: transform .45s var(--out), background-color .35s, box-shadow .5s var(--out), color .3s, border-color .3s; }
 .btn:hover { transform: translateY(-2px); background: color-mix(in oklab, var(--champ), #fff 16%); box-shadow: 0 18px 44px -18px color-mix(in oklab, var(--champ) 70%, transparent); }
@@ -45,12 +46,12 @@ body.locked { overflow: hidden; }
 .nav-acts { justify-self: end; display: flex; align-items: center; gap: 6px; }
 .nav-buy { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid color-mix(in oklab, currentColor 38%, transparent); font: 500 13.5px/1 var(--sans); text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }
 .nav-buy:hover { background: currentColor; }
-.nav-buy:hover { color: var(--navbg, #15110c); }
+.nav-buy:hover { color: var(--w); }
 body.sub .nav-buy:hover { color: var(--ink); }
 .bag-btn, .menu-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background-color .3s; }
 .bag-btn:hover, .menu-btn:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
 .bag-btn svg, .menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.bag-count { position: absolute; top: 5px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--champ); color: #15110c; font: 600 10.5px/18px var(--sans); text-align: center; transform: scale(0); transition: transform .5s var(--out); }
+.bag-count { position: absolute; top: 5px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--w); color: var(--x); font: 600 10.5px/18px var(--sans); text-align: center; transform: scale(0); transition: transform .5s var(--out); }
 .bag-count.has { transform: scale(1); }
 .menu-btn { display: none; }
 body.sub .nav { color: var(--ivory); transition: transform .6s var(--out), background-color .4s, backdrop-filter .4s, box-shadow .4s; }
@@ -58,7 +59,7 @@ body.sub .nav.is-solid { background: color-mix(in oklab, var(--ink) 82%, transpa
 body.menu-open .nav { transform: none !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--ivory); }
 
 /* mobile menu: a full screen of large serif links */
-.menu { position: fixed; inset: 0; z-index: 65; background: #0f0d0b; color: #f3ece1; opacity: 0; transition: opacity .45s var(--out); }
+.menu { position: fixed; inset: 0; z-index: 65; background: var(--w); color: var(--x); opacity: 0; transition: opacity .45s var(--out); }
 .menu.on { opacity: 1; }
 .menu-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--pad) 34px; overflow-y: auto; }
 .menu nav { display: grid; gap: 6px; }
@@ -67,56 +68,56 @@ body.menu-open .nav { transform: none !important; background: transparent !impor
 .menu.on nav a { opacity: 1; transform: none; }
 .menu-foot { display: grid; gap: 18px; margin-top: 40px; }
 .menu-foot .btn { width: 100%; }
-.menu-small { font-size: 14px; color: rgba(243, 236, 225, .7); }
+.menu-small { font-size: 14px; color: color-mix(in oklab, var(--x) 72%, transparent); }
 .menu-small a { text-decoration: none; }
 
 /* ------------------------------------------------------------------ bag drawer */
 .bag { position: fixed; inset: 0; z-index: 90; }
 .bag-scrim { position: absolute; inset: 0; background: rgba(8, 7, 6, .6); opacity: 0; transition: opacity .5s var(--out); }
-.bag-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); display: flex; flex-direction: column; background: #16130f; color: #f3ece1;
+.bag-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); display: flex; flex-direction: column; background: var(--d); color: var(--p);
   transform: translateX(100%); transition: transform .6s var(--out); box-shadow: -30px 0 80px -30px rgba(0,0,0,.7); }
 .bag.on .bag-scrim { opacity: 1; }
 .bag.on .bag-panel { transform: none; }
-.bag-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 22px 18px 28px; border-bottom: 1px solid rgba(243,236,225,.1); }
+.bag-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 22px 18px 28px; border-bottom: 1px solid color-mix(in oklab, var(--p) 12%, transparent); }
 .bag-head h2 { font: 300 30px/1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.01em; }
 .bag-body { flex: 1; overflow-y: auto; padding: 8px 28px; }
-.bag-foot { padding: 18px 28px 26px; border-top: 1px solid rgba(243,236,225,.1); display: grid; gap: 12px; }
+.bag-foot { padding: 18px 28px 26px; border-top: 1px solid color-mix(in oklab, var(--p) 12%, transparent); display: grid; gap: 12px; }
 .bag-foot:empty { display: none; }
-.bag-more { text-align: center; font-size: 14px; color: rgba(243,236,225,.74); }
-.bag-note { font-size: 12.5px; line-height: 1.55; color: rgba(243,236,225,.6); text-align: center; }
-.bag-empty { display: grid; gap: 14px; justify-items: start; padding: 40px 0; color: rgba(243,236,225,.74); }
-.bag-empty-h { font: 300 26px/1.2 var(--serif); color: #f3ece1; }
+.bag-more { text-align: center; font-size: 14px; color: color-mix(in oklab, var(--p) 76%, transparent); }
+.bag-note { font-size: 12.5px; line-height: 1.55; color: color-mix(in oklab, var(--p) 64%, transparent); text-align: center; }
+.bag-empty { display: grid; gap: 14px; justify-items: start; padding: 40px 0; color: color-mix(in oklab, var(--p) 76%, transparent); }
+.bag-empty-h { font: 300 26px/1.2 var(--serif); color: var(--p); }
 .lines { list-style: none; }
-.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid rgba(243,236,225,.08); }
+.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid color-mix(in oklab, var(--p) 12%, transparent); }
 .line-swatch { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.26), transparent 48%), linear-gradient(135deg, var(--sw) 0 50%, var(--sb, var(--sw)) 50% 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 .line-main { display: grid; gap: 3px; }
 .line-main b { font: 400 17px/1.2 var(--serif); }
-.line-main > span { font-size: 13.5px; color: rgba(243,236,225,.7); }
+.line-main > span { font-size: 13.5px; color: color-mix(in oklab, var(--p) 72%, transparent); }
 .line-side { display: grid; justify-items: end; gap: 10px; }
 .line-price { font-size: 14.5px; white-space: nowrap; }
-.line-rm { font-size: 12.5px; color: rgba(243,236,225,.6); text-decoration: underline; text-underline-offset: 3px; }
-.line-rm:hover { color: #f3ece1; }
-.qty { display: inline-flex; align-items: center; margin-top: 10px; border: 1px solid rgba(243,236,225,.2); border-radius: 99px; width: fit-content; }
+.line-rm { font-size: 12.5px; color: color-mix(in oklab, var(--p) 64%, transparent); text-decoration: underline; text-underline-offset: 3px; }
+.line-rm:hover { color: var(--p); }
+.qty { display: inline-flex; align-items: center; margin-top: 10px; border: 1px solid color-mix(in oklab, var(--p) 24%, transparent); border-radius: 99px; width: fit-content; }
 .qty button { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; }
 .qty button:disabled { opacity: .3; cursor: default; }
 .qty svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.7; fill: none; }
 .qty output { min-width: 24px; text-align: center; font-size: 14.5px; }
 .sum { display: grid; gap: 8px; font-size: 14.5px; }
 .sum div { display: flex; justify-content: space-between; gap: 12px; }
-.sum dt { color: rgba(243,236,225,.7); }
-.sum .total { padding-top: 10px; border-top: 1px solid rgba(243,236,225,.12); font-size: 17px; }
+.sum dt { color: color-mix(in oklab, var(--p) 72%, transparent); }
+.sum .total { padding-top: 10px; border-top: 1px solid color-mix(in oklab, var(--p) 16%, transparent); font-size: 17px; }
 
 /* ------------------------------------------------------------------ toast and cookie */
 .toast { position: fixed; z-index: 95; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; max-width: min(92vw, 520px);
-  padding: 14px 22px; border-radius: 14px; background: #f3ece1; color: #15110c; font-size: 14.5px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); transition: transform .5s var(--out), opacity .4s; }
+  padding: 14px 22px; border-radius: 14px; background: var(--d); color: var(--p); font-size: 14.5px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); transition: transform .5s var(--out), opacity .4s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-.cookie { position: fixed; z-index: 85; left: var(--pad); right: var(--pad); bottom: var(--pad); max-width: 560px; padding: 22px; border-radius: 18px; background: #1b1814; color: #f3ece1;
-  box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(243,236,225,.08); display: grid; gap: 16px; font-size: 14px; line-height: 1.6;
+.cookie { position: fixed; z-index: 85; left: var(--pad); right: var(--pad); bottom: var(--pad); max-width: 560px; padding: 22px; border-radius: 18px; background: var(--d); color: var(--p);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), 0 0 0 1px color-mix(in oklab, var(--p) 12%, transparent); display: grid; gap: 16px; font-size: 14px; line-height: 1.6;
   opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .5s var(--out); }
 .cookie.on { opacity: 1; transform: none; }
 .cookie a { color: var(--champ, #d2b27f); }
 .cookie-acts { display: flex; gap: 10px; flex-wrap: wrap; }
-.cookie .btn.ghost { color: #f3ece1; }
+.cookie .btn.ghost { color: var(--p); }
 
 /* ------------------------------------------------------------------ footer additions */
 .foot-news { display: grid; grid-template-columns: 1fr minmax(280px, 460px); gap: 30px 60px; align-items: end; padding: 0 0 46px; }
@@ -135,7 +136,7 @@ body.menu-open .nav { transform: none !important; background: transparent !impor
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot-legal a, .foot-legal button { color: inherit; text-decoration: none; font: inherit; padding: 0; }
 .foot-legal a:hover, .foot-legal button:hover { color: var(--ivory); }
-body.sub .footer.lux { --ink: #0b0a08; --ivory: #f3ece1; --champ: #e3c999; --glint: #e3c999; background: #0b0a08; border-top: 1px solid var(--line); }
+body.sub .footer.lux { --ink: var(--d); --ivory: var(--p); --champ: var(--glint); --line: color-mix(in oklab, var(--p) 13%, transparent); background: var(--d); }
 
 /* ------------------------------------------------------------------ inner pages: rhythm and type */
 .sub-main { padding-top: 92px; }
@@ -269,3 +270,31 @@ a.card-l:hover .card-media img { transform: scale(1.03); }
   .line-side { grid-column: 2; justify-items: start; grid-auto-flow: column; justify-content: space-between; align-items: center; }
   .foot-cols nav a, .foot-legal a, .foot-legal button { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* the drawer, toast and cookie panel sit on the deep shade: their own buttons use the world's glint */
+.bag-panel .btn, .cookie .btn:not(.ghost) { background: var(--glint); color: var(--d); }
+.bag-panel .qty { border-color: color-mix(in oklab, var(--p) 24%, transparent); }
+.bag-panel a { color: inherit; }
+
+/* ------------------------------------------------------------------ the world band at the top of a page */
+.sub-main:has(> .band) { padding-top: 0; }
+.band { background: var(--w); color: var(--x); padding: 92px 0 0; transition: background-color .6s; }
+.band .crumbs ol { color: color-mix(in oklab, var(--x) 70%, transparent); }
+.band .crumbs a:hover { color: var(--x); }
+.band .page-head { padding: clamp(44px, 8vh, 96px) 0 clamp(56px, 10vh, 120px); }
+.band .eyebrow { color: color-mix(in oklab, var(--x) 80%, transparent); }
+.band .page-h { font: 400 clamp(64px, 9.4vw, 156px)/.9 var(--giant); text-transform: uppercase; letter-spacing: -.005em; color: var(--t); max-width: 13ch; }
+.band .page-h em { font-style: normal; color: var(--x); }
+.band .page-lede { color: color-mix(in oklab, var(--x) 86%, transparent); }
+.band .page-lede a, .band .page-head a:not(.btn) { color: var(--x); }
+.band .btn { background: var(--x); color: var(--w); }
+.band .btn.ghost { background: transparent; color: var(--x); border-color: color-mix(in oklab, var(--x) 40%, transparent); }
+.band .btn.ghost:hover { background: var(--x); color: var(--w); }
+.band + * { border-top: 0; }
+body.sub:has(.band) .nav:not(.is-solid) { color: var(--x); }
+body.sub:has(.band) .nav:not(.is-solid) .nav-buy:hover { color: var(--w); }
+body.sub .nav.is-solid { color: var(--d); }
+.band .page-head.doc .page-h { font-size: clamp(52px, 6.4vw, 104px); max-width: 16ch; }
+.band .byline { color: color-mix(in oklab, var(--x) 72%, transparent); }
+.band + .wrap.article, .band + .article { padding-top: clamp(40px, 7vh, 80px); }
+.band + .jr-lead { padding-top: clamp(40px, 6vh, 72px); }

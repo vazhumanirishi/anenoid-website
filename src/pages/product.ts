@@ -5,6 +5,7 @@ import '../shell/content.css';
 import './product.css';
 import { initShell, link, reduce } from '../shell/shell';
 import { COMMERCE } from '../../site.config';
+import { FINISHES } from '../data';
 
 initShell();
 
@@ -41,6 +42,10 @@ function setFinish(id: string, push = true) {
   const f = DATA.find((d) => d.id === id) ?? DATA[0];
   const radio = $<HTMLInputElement>(`input[name="finish"][value="${f.id}"]`);
   if (radio) radio.checked = true;
+  // the page takes on the finish's own colour world, as the home page does
+  const w = FINISHES.find((x) => x.id === f.id);
+  if (w) for (const k of ['w', 't', 'x', 'd', 'p', 'a', 'g'] as const) document.body.style.setProperty(`--${k}`, w[k]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', w?.w ?? '#2f5bd8');
   $('#swName').textContent = f.name;
   $('#swLine').textContent = f.line;
   $('#lightDots').innerHTML = f.lights.map(([n, c]) => `<i style="--c:${c}" title="${n}"></i>`).join('');
