@@ -48,6 +48,10 @@ export interface FanApi {
   /** Screen positions (CSS px, relative to the canvas) of labelled parts, for drawing label lines in the exploded view. */
   anchors(): Record<'canopy' | 'rod' | 'motor' | 'blade' | 'lower' | 'upper', { x: number; y: number }>;
   dispose(): void;
+  /** Film use only: render one frame now, advancing time by exactly dt seconds (stop the loop first with setActive(false)). */
+  step(dt: number): void;
+  /** Film use only: turn the studio's back lights around the fan (degrees). */
+  studioTurn(deg: number): void;
 }
 
 export interface FanOptions {
@@ -57,6 +61,8 @@ export interface FanOptions {
   maxDpr: number;
   /** True when the user asked for reduced motion: no idle drift, spin eases instantly. */
   reduceMotion: boolean;
+  /** Film use only: hard studio light on a black void (state.day scales it). */
+  studio?: boolean | 'rim';
   /** Called once the first frame has rendered. */
   onReady?: () => void;
 }

@@ -337,7 +337,10 @@ export function createFan(opts: FanOptions): FanApi {
   const rim = new THREE.DirectionalLight(0xf2f5ff, 1); rim.position.set(900, 500, -700);
   const lowLight = new THREE.PointLight(0xffffff, 0, 0, 2); lowLight.position.set(0, -470, 0);
   const upLight = new THREE.PointLight(0xffffff, 0, 0, 2); upLight.position.set(0, -345, 0);
-  scene.add(hemi, key, rim);
+  const topLight = new THREE.DirectionalLight(0xfff1dc, 0); topLight.position.set(-200, 2000, 300);
+  scene.add(hemi, key, rim, topLight);
+  let fixedDt: number | null = null;
+  let studioDeg = 0;
 
   // textures
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -418,7 +421,8 @@ export function createFan(opts: FanOptions): FanApi {
     const cover = new THREE.CylinderGeometry(60.2, 60.2, 9.4, 96, 1, true); cover.translate(0, LO_Y, 0);
     const m = new THREE.Mesh(cover, matCover); m.renderOrder = 1; gLower.add(m);
     const sensor = new THREE.CircleGeometry(4.2, 32); sensor.rotateX(Math.PI / 2); sensor.translate(0, -414.15, 41);
-    gLower.add(new THREE.Mesh(sensor, matSensor));
+    // the film's glow close-up reads the sensor window as a hole in the light, so the film leaves it out
+    if (!opts.studio) gLower.add(new THREE.Mesh(sensor, matSensor));
   }
 
   // LEDs: instanced emissive chips (one draw per ring)
@@ -558,7 +562,7 @@ export function createFan(opts: FanOptions): FanApi {
 
   function frame() {
     const now = performance.now();
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
+    const dt = fixedDt ?? (last ? Math.min(0.1, (now - last) / 1000) : 1 / 60);
     last = now;
     t += dt;
     resize();
@@ -612,6 +616,25 @@ export function createFan(opts: FanOptions): FanApi {
     rim.intensity = 0.06 + 1.1 * day;
     scene.environmentIntensity = 0.05 + 0.95 * day;
     renderer.toneMappingExposure = 0.85 + 0.2 * day;
+    if (opts.studio === 'rim') {
+      // film, for a matte black finish: two strip lights behind trace its edges, a soft low key keeps the form
+      hemi.intensity = 0.06 * day;
+      key.intensity = 0.9 * day; key.position.set(-900, -200, 1300);
+      // the two back lights travel around the fan as the film asks, so highlights glide over the black
+      const a = studioDeg * DEG, ca = Math.cos(a), sa = Math.sin(a);
+      rim.intensity = 8 * day; rim.position.set(1500 * ca + 1200 * sa, 500, -1200 * ca + 1500 * sa);
+      topLight.intensity = 5 * day; topLight.position.set(-1500 * ca - 1100 * sa, 900, -1100 * ca + 1500 * sa);
+      scene.environmentIntensity = 0.55 * day + 0.03;
+      renderer.toneMappingExposure = 1.1;
+    } else if (opts.studio) {
+      // film: a black void, one hard key from the upper left, a strong rim from behind, a top light for the metal
+      hemi.intensity = 0.02 * day;
+      key.intensity = 3.4 * day; key.position.set(-1300, 700, 900);
+      rim.intensity = 5.5 * day; rim.position.set(1200, 300, -1400);
+      topLight.intensity = 2.6 * day;
+      scene.environmentIntensity = 0.32 * day + 0.02;
+      renderer.toneMappingExposure = 1.05;
+    }
 
     ledColor.setRGB(clamp(state.r, 0, 1), clamp(state.g, 0, 1), clamp(state.b, 0, 1), THREE.SRGBColorSpace);
     const lo = clamp(state.light, 0, 1), up = clamp(state.upper, 0, 1);
@@ -676,6 +699,8 @@ export function createFan(opts: FanOptions): FanApi {
     setFinish,
     pointer(x: number, y: number) { leanGoal.x = clamp(x, -1, 1); leanGoal.y = clamp(y, -1, 1); },
     setActive(on: boolean) { active = on; updateLoop(); },
+    studioTurn(deg: number) { studioDeg = deg; },
+    step(dt: number) { fixedDt = dt; try { frame(); } finally { fixedDt = null; } },
     anchors() {
       if (w && h) placeCamera();
       root.updateMatrixWorld(true);

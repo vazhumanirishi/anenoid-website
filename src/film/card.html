@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AirBlades film card</title>
+<style>
+@font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces-latin-full-normal.woff2) format('woff2'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces-latin-full-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: 'Onest'; src: url(/fonts/onest-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+html, body { margin: 0; height: 100%; }
+body { --t: 0; --bg: #000; --ink: #f8efe4; --sub: #e0ae78; background: var(--bg); display: grid; place-items: center; align-content: center; gap: 34px; overflow: hidden; }
+.word { font: 300 200px/1 'Fraunces', serif; font-variation-settings: 'opsz' 144; color: var(--ink); letter-spacing: calc((1 - var(--a)) * .32em - .01em); opacity: var(--a); filter: blur(calc((1 - var(--a)) * 10px)); }
+.word i { font-weight: 400; }
+.line { width: calc(var(--l) * 280px); height: 1.5px; background: var(--sub); margin-inline: auto; }
+.sub { font: 400 26px/1 'Onest', sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--sub); opacity: var(--s); }
+.tag { font: italic 300 40px/1 'Fraunces', serif; color: var(--sub); opacity: var(--s); }
+</style></head>
+<body><div class="word">Air<i>Blades</i></div><div class="line"></div><div class="sub" id="sub">HaloWing 1200</div></body>
+</html>
