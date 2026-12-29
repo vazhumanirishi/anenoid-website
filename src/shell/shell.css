@@ -48,15 +48,16 @@ body.locked { overflow: hidden; }
 .nav-buy:hover { background: currentColor; }
 .nav-buy:hover { color: var(--w); }
 body.sub .nav-buy:hover { color: var(--ink); }
+body.sub .nav.on-world .nav-buy:hover { color: var(--w); }
 .bag-btn, .menu-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background-color .3s; }
 .bag-btn:hover, .menu-btn:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
 .bag-btn svg, .menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .bag-count { position: absolute; top: 5px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--w); color: var(--x); font: 600 10.5px/18px var(--sans); text-align: center; transform: scale(0); transition: transform .5s var(--out); }
 .bag-count.has { transform: scale(1); }
 .menu-btn { display: none; }
-body.sub .nav { color: var(--ivory); transition: transform .6s var(--out), background-color .4s, backdrop-filter .4s, box-shadow .4s; }
+body.sub .nav { color: var(--navc, var(--d)); transition: transform .6s var(--out), color .4s, opacity .4s; }
 body.sub .nav.is-solid { background: color-mix(in oklab, var(--ink) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--line); }
-body.menu-open .nav { transform: none !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--ivory); }
+body.menu-open .nav { transform: none !important; opacity: 1 !important; pointer-events: auto !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--x) !important; }
 
 /* mobile menu: a full screen of large serif links */
 .menu { position: fixed; inset: 0; z-index: 65; background: var(--w); color: var(--x); opacity: 0; transition: opacity .45s var(--out); }
@@ -158,9 +159,6 @@ body.sub .footer.lux { --ink: var(--d); --ivory: var(--p); --champ: var(--glint)
 .split.top { align-items: start; }
 .muted { color: var(--soft); }
 .small { font-size: 13.5px; line-height: 1.6; color: var(--faint); }
-[data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--out), transform 1.2s var(--out); }
-[data-reveal].in { opacity: 1; transform: none; }
-html:not(.js) [data-reveal] { opacity: 1; transform: none; }
 
 /* answer-first summary box ("In short") */
 .short { margin: 34px 0; padding: 26px 28px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
@@ -291,10 +289,27 @@ a.card-l:hover .card-media img { transform: scale(1.03); }
 .band .btn.ghost { background: transparent; color: var(--x); border-color: color-mix(in oklab, var(--x) 40%, transparent); }
 .band .btn.ghost:hover { background: var(--x); color: var(--w); }
 .band + * { border-top: 0; }
-body.sub:has(.band) .nav:not(.is-solid) { color: var(--x); }
-body.sub:has(.band) .nav:not(.is-solid) .nav-buy:hover { color: var(--w); }
-body.sub .nav.is-solid { color: var(--d); }
 .band .page-head.doc .page-h { font-size: clamp(52px, 6.4vw, 104px); max-width: 16ch; }
 .band .byline { color: color-mix(in oklab, var(--x) 72%, transparent); }
 .band + .wrap.article, .band + .article { padding-top: clamp(40px, 7vh, 80px); }
 .band + .jr-lead { padding-top: clamp(40px, 6vh, 72px); }
+
+/* ------------------------------------------------------------ motion: the wipe between pages, the cover before it */
+.pt { position: fixed; z-index: 96; top: 0; bottom: 0; left: 0; width: 136vw; pointer-events: auto; will-change: transform; }
+.pt svg { display: block; width: 100%; height: 100%; }
+html.pt-in body::before { content: ''; position: fixed; inset: 0; z-index: 95; background: var(--ptc, var(--w)); }
+.intro { z-index: 97; }
+
+/* the band's title: the home page's giant extruded letters, leaning with the pointer */
+.band .page-head { perspective: 1500px; perspective-origin: 30% 0%; }
+.band .page-h { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-origin: 30% 60%; color: var(--t); }
+.page-h .gw { --g: var(--t); --ex: color-mix(in oklab, var(--g), var(--d) 38%); --ex2: color-mix(in oklab, var(--g), var(--d) 58%);
+  display: inline-flex; white-space: nowrap; transform-style: preserve-3d; }
+.page-h .gw.em { --g: var(--x); }
+.page-h .ch { position: relative; display: inline-block; transform-style: preserve-3d; transform-origin: 50% 80%; }
+.page-h .ch .f { position: relative; display: block; color: var(--g);
+  background: linear-gradient(170deg, color-mix(in oklab, var(--g), #fff 30%) 0%, var(--g) 45%, color-mix(in oklab, var(--g), var(--d) 10%) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.page-h .ch .b { position: absolute; inset: 0; color: var(--ex); transform: translateZ(calc(var(--i) * -0.0045em)); }
+.page-h .ch .b.last { color: var(--ex2); text-shadow: 0 .06em .1em rgba(0,0,0,.25); }
+@media (prefers-reduced-motion: reduce) { .band .page-h { transform: none; } }

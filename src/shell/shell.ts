@@ -2,6 +2,7 @@
  * Behaviour shared by every page: the header (hide on scroll down), the mobile menu, the bag drawer,
  * add-to-bag buttons, forms with no server of our own, cookie choices, toasts and the footer's logo field.
  */
+import { initMotion } from './motion';
 import { COMMERCE, COMPANY, FORMS, ANALYTICS } from '../../site.config';
 import { bag, finishOf, priceOf, inr, total, live } from './store';
 import { SWATCHES } from '../data';
@@ -32,22 +33,6 @@ function trap(panel: HTMLElement, e: KeyboardEvent) {
   const first = f[0], last = f[f.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-}
-
-/* ---------------------------------------------------------------- header */
-function initHeader() {
-  const nav = $('#nav');
-  if (!nav || nav.classList.contains('nav-world')) return; // the home page drives its own header
-  let lastY = scrollY;
-  const tick = () => {
-    const y = scrollY;
-    nav.classList.toggle('is-solid', y > 12);
-    nav.classList.toggle('is-hidden', y > 160 && y > lastY + 4 && !document.body.classList.contains('locked'));
-    if (y < lastY - 4) nav.classList.remove('is-hidden');
-    lastY = y;
-  };
-  addEventListener('scroll', tick, { passive: true });
-  tick();
 }
 
 /* ---------------------------------------------------------------- mobile menu */
@@ -303,10 +288,7 @@ function initFooter() {
 
 /* ---------------------------------------------------------------- reveal: text rises in once, on sub pages */
 function initReveal() {
-  const els = $$('[data-reveal]');
-  if (reduce || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  els.forEach((e) => io.observe(e));
+  $$('[data-reveal]').forEach((e) => e.classList.add('in'));
 }
 
 /* ---------------------------------------------------------------- accordions keep one answer open at a time per group */
@@ -330,7 +312,7 @@ function initTop() {
 }
 
 export function initShell() {
-  initHeader();
+  initMotion();
   initMenu();
   initBag();
   initForms();

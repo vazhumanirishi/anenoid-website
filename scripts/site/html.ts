@@ -142,6 +142,8 @@ function footer(o: PageOpts): string {
 
 /** Pages that open with a page head get it on a band of the finish colour, as the home page opens (crumbs inside). */
 function withBand(crumbs: string, body: string): string {
+  const st = body.match(/^\s*(<section class="hero pstage"[\s\S]*?<\/section>)/);
+  if (st) return st[1] + crumbs + body.slice(st[0].length);
   const m = body.match(/^\s*(<(header|section) class="page-head[^"]*"[^>]*>[\s\S]*?<\/\2>)/);
   if (!m) return crumbs + body;
   return `<div class="band">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
@@ -169,7 +171,7 @@ export function layout(o: PageOpts): string {
     : '';
   const r = (p: string) => rel(o.path, p);
   return `<!doctype html>
-<html lang="${SITE.lang}" data-path="${o.path}" data-root="${r('/')}">
+<html lang="${SITE.lang}" data-path="${o.path}" data-root="${r('/')}" data-page="${o.bodyClass?.includes('home') ? 'home' : 'sub'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -200,7 +202,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="preload" href="${r('/fonts/onest-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
 ${ld}
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(h){h.classList.add('js');try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches,p=sessionStorage.getItem('ab-pt');if(m)return;if(p){h.style.setProperty('--ptc',JSON.parse(p)[0]);h.classList.add('pt-in');}else if(h.dataset.page==='sub'&&!sessionStorage.getItem('ab-intro')){h.classList.add('pt-in');}}catch(e){}})(document.documentElement);</script>
 </head>
 <body class="${o.bodyClass ?? 'sub'}">
 <a class="skip" href="#main">Skip to content</a>

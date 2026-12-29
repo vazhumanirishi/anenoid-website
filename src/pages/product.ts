@@ -6,6 +6,7 @@ import './product.css';
 import { initShell, link, reduce } from '../shell/shell';
 import { COMMERCE } from '../../site.config';
 import { FINISHES } from '../data';
+import { createStage } from './stage';
 
 initShell();
 
@@ -70,11 +71,13 @@ function setFinish(id: string, push = true) {
     history.replaceState(null, '', u);
   }
 }
-$$<HTMLInputElement>('input[name="finish"]').forEach((r) => r.addEventListener('change', () => setFinish(r.value)));
+const stage = createStage((id) => setFinish(id));
+const pick = (id: string) => (stage ? stage.go(id) : setFinish(id));
+$$<HTMLInputElement>('input[name="finish"]').forEach((r) => r.addEventListener('change', () => pick(r.value)));
 $$<HTMLAnchorElement>('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
-  setFinish(a.dataset.pick!);
-  scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => pick(a.dataset.pick!), reduce ? 0 : 700);
 }));
 {
   const q = new URLSearchParams(location.search).get('finish');

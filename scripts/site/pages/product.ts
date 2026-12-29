@@ -77,7 +77,35 @@ export function productPages(): Built[] {
     ['Help when you need it', 'Installation and care guides, and real people behind our inbox.'],
   ];
 
-  const body = `
+
+  const stage = `
+<section class="hero pstage" id="stage" aria-label="HaloWing 1200 in eight finishes">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="wipe" id="wipe"></div>
+    <div class="floor"></div>
+    <div class="giant-ref" id="giantRef"></div>
+    <div class="giant" id="giant"></div>
+  </div>
+  <canvas class="stage-canvas" id="fan" aria-hidden="true"></canvas>
+  <img class="stage-fallback" src="${r('/img/fan-hang.webp')}" alt="" aria-hidden="true">
+  <button class="side side-l" id="sidePrev" type="button"></button>
+  <button class="side side-r" id="sideNext" type="button"></button>
+  <div class="who" aria-live="polite">
+    <div class="who-top"><span class="who-sub" id="whoSub"><b>${esc(f0.sub[0])}</b>${esc(f0.sub[1])}</span></div>
+    <p class="who-name" id="whoName">${esc(f0.name)}</p>
+    <p class="who-line" id="whoLine">${esc(f0.line)}</p>
+    <div class="who-act">
+      <button class="pill" type="button" id="heroAdd" data-add="${f0.id}"><span class="pill-t">${priced ? 'Add to bag' : 'Reserve this finish'}</span><span class="pill-tag" id="heroTag">${esc(f0.word)}</span></button>
+      <a class="round sm" href="#buy" aria-label="Choose your finish and reserve"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </div>
+  <div class="ruler">
+    <button class="round" id="prev" type="button" aria-label="Previous finish"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="ticks" id="ticks" role="group" aria-label="Finish number"><span class="flag" id="flag"></span></div>
+    <button class="round" id="next" type="button" aria-label="Next finish"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>`;
+  const body = `${stage}
 <section class="pdp wrap" aria-labelledby="pdpTitle">
   ${gallery}
   <div class="buy" id="buy">

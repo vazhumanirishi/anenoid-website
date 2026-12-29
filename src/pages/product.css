@@ -142,3 +142,11 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
   .fin-cards { gap: 10px; }
   .fin-card b { font-size: 18px; }
 }
+
+/* the stage: the home page's first screen, on the product page */
+.sub-main:has(> .pstage) { padding-top: 0; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.stage-fallback { position: absolute; z-index: 3; left: 50%; top: 58%; width: min(70vw, 980px); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .6s; }
+.pstage.no-fan .stage-fallback { opacity: 1; }
+.pstage + .crumbs { padding-top: 26px; }
+.pstage .pill { cursor: pointer; }
