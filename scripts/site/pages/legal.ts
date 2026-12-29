@@ -43,7 +43,7 @@ function policyPage(slug: string, doc: Doc): Built {
   <p class="eyebrow">Policies</p>
   <h1 class="page-h">${esc(d.title)}</h1>
   <p class="page-lede">${esc(d.description)}</p>
-  <p class="byline"><span>Last updated <time datetime="${updated}">${human(updated)}</time></span><span>${esc(d.title)} · AirBlades</span></p>
+  <p class="byline"><span>Last updated <time datetime="${updated}">${human(updated)}</time></span><span>${esc(d.title)} · Anenoid</span></p>
 </header>
 <div class="wrap article">
   <article>
@@ -71,7 +71,7 @@ export function legalPages(): Built[] {
   const path = '/legal/';
   const r = (p: string) => rel(path, p);
   const latest = docs.map(([, d]) => iso(d.data.updated)).sort().pop() ?? new Date().toISOString().slice(0, 10);
-  const description = 'Every AirBlades policy in one place: privacy, terms of sale, shipping, returns and refunds, warranty, cookies and grievance redressal.';
+  const description = 'Every Anenoid policy in one place: privacy, terms of sale, shipping, returns and refunds, warranty, cookies and grievance redressal.';
   const body = `
 <header class="page-head wrap">
   <p class="eyebrow">Policies</p>
@@ -80,14 +80,14 @@ export function legalPages(): Built[] {
 </header>
 <section class="wrap" style="padding-bottom:120px">
   <div class="cards">
-    ${docs.map(([s, d]) => `<a class="card-l" href="${r(`/legal/${s}/`)}"><h2 style="font:300 26px/1.15 var(--serif)">${esc(d.data.title)}</h2><p>${esc(d.data.description)}</p><span class="go">Read ${ICON.arrow}</span></a>`).join('\n    ')}
+    ${docs.map(([s, d]) => `<a class="card-l" href="${r(`/legal/${s}/`)}"><h2>${esc(d.data.title)}</h2><p>${esc(d.data.description)}</p><span class="go">Read ${ICON.arrow}</span></a>`).join('\n    ')}
   </div>
 </section>
 ${questions(path)}`;
   pages.unshift({
     path, title: 'Policies', description, lastmod: latest, llm: 'Policies',
     html: layout({ path, title: 'Policies', description, body, crumbs: [{ name: 'Policies', path }],
-      schema: [{ '@type': 'CollectionPage', '@id': abs(path), url: abs(path), name: 'AirBlades policies', description, dateModified: latest, hasPart: docs.map(([s, d]) => ({ '@type': 'WebPage', name: d.data.title, url: abs(`/legal/${s}/`) })) }] }),
+      schema: [{ '@type': 'CollectionPage', '@id': abs(path), url: abs(path), name: 'Anenoid policies', description, dateModified: latest, hasPart: docs.map(([s, d]) => ({ '@type': 'WebPage', name: d.data.title, url: abs(`/legal/${s}/`) })) }] }),
   });
   return pages;
 }

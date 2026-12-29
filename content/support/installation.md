@@ -3,7 +3,7 @@ title: "Installing HaloWing 1200: installation and safety guide"
 slug: "installation"
 description: "How HaloWing 1200 should be installed safely: a qualified electrician, power off at the MCB, a sound ceiling hook, 300 mm down rod and clearances."
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 ---
 
 # Installation and safety guide
@@ -32,7 +32,7 @@ HaloWing 1200 must be installed by a qualified electrician, with the power switc
 
 A qualified, licensed electrician. A ceiling fan combines mains electricity, significant weight overhead and moving blades. Incorrect installation can cause electric shock, fire, or a falling fan. Do not attempt to install it yourself unless you are qualified to do so.
 
-<!-- CLIENT: confirm whether AirBlades offers or arranges installation, and whether self-installation affects the warranty -->
+<!-- CLIENT: confirm whether Anenoid offers or arranges installation, and whether self-installation affects the warranty -->
 
 ## Step 1: Switch off the power
 
@@ -93,4 +93,4 @@ A very slight movement can be normal. A visible wobble, knock or tick is not. Sw
 
 ## Getting help
 
-If you have questions before or after installation, write to hello@airblades.example. <!-- CLIENT: confirm support email, phone and hours (IST) --> For cleaning and maintenance, see the [care guide](/support/care/). For the remote and app, see [app and remote](/support/app-and-remote/).
+If you have questions before or after installation, write to hello@anenoid.example. <!-- CLIENT: confirm support email, phone and hours (IST) --> For cleaning and maintenance, see the [care guide](/support/care/). For the remote and app, see [app and remote](/support/app-and-remote/).

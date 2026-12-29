@@ -4,7 +4,7 @@ slug: "ceiling-fan-with-light-guide"
 description: "Choose a light fan by how the light falls: soft, glare-free, warm in the evening and lit upward as well as down. A guide to getting it right."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Buying guides"
 readingTime: "6 min"
 primaryQuery: "ceiling fan with light"
@@ -16,7 +16,7 @@ faq:
   - q: "What colour of light is best for a bedroom?"
     a: "Warm white is the usual choice for evenings, because it feels calmer than cool white. Coloured light is best kept for mood and occasions."
   - q: "Can I use the fan and the light separately?"
-    a: "On most light fans, yes. In the AirBlades app, which is coming, Speed and Light are separate controls, so you can set the air and the light independently."
+    a: "On most light fans, yes. In the Anenoid app, which is coming, Speed and Light are separate controls, so you can set the air and the light independently."
 related:
   - "sleep-better-with-a-ceiling-fan"
   - "choosing-a-fan-finish"
@@ -75,7 +75,7 @@ Coloured light has its place, but a small one. A soft colour can set a mood for 
 
 Separately from the fan, and with dimming. You will often want air without light, on a hot night, and light without air, on a cool evening. A fan that only lights when it turns, or turns when it lights, will annoy you quickly.
 
-HaloWing 1200 comes with its own remote. The AirBlades app, coming soon, will add brightness, colour and scenes for both rings. Scenes are useful for repeating a setting you like, such as a dim, warm light for the last hour before bed.
+HaloWing 1200 comes with its own remote. The Anenoid app, coming soon, will add brightness, colour and scenes for both rings. Scenes are useful for repeating a setting you like, such as a dim, warm light for the last hour before bed.
 
 ## Does the finish change how the light looks?
 
@@ -97,4 +97,4 @@ They can, if the light sits above the blades or the main light source is close t
 Warm white is the usual choice for evenings, because it feels calmer than cool white. Coloured light is best kept for mood and occasions.
 
 **Can I use the fan and the light separately?**
-On most light fans, yes. In the AirBlades app, which is coming, Speed and Light are separate controls, so you can set the air and the light independently.
+On most light fans, yes. In the Anenoid app, which is coming, Speed and Light are separate controls, so you can set the air and the light independently.

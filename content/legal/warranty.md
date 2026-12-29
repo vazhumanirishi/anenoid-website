@@ -1,6 +1,6 @@
 ---
 title: Warranty
-description: What the HaloWing 1200 warranty from AirBlades covers, for how long, what it excludes and how to make a claim.
+description: What the HaloWing 1200 warranty from Anenoid covers, for how long, what it excludes and how to make a claim.
 updated: 2026-12-29
 summary:
   - "Warranty length, in years: fan {{warrantyYears}}, brushless DC motor {{motorWarrantyYears}}. We will publish both before sales open."

@@ -107,7 +107,7 @@ function arrive(): Promise<void> {
     const el = document.createElement('div');
     el.className = 'intro is-on';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="intro-word"><span class="wm-air">Air</span><span class="wm-blades">Blades</span></div><i class="intro-line"></i>';
+    el.innerHTML = '<div class="intro-word"><span class="wm-name">Anenoid</span></div><i class="intro-line"></i>';
     document.body.appendChild(el);
     html.classList.remove('pt-in');
     return new Promise((done) => {
@@ -129,6 +129,7 @@ function arrive(): Promise<void> {
 export function extrude(el: HTMLElement, layers = isPhone() ? 6 : 12): HTMLElement[] {
   if (el.dataset.extruded) return $$('.ch', el);
   el.dataset.extruded = '1';
+  el.classList.add('xh');
   el.setAttribute('aria-label', el.textContent!.replace(/\s+/g, ' ').trim());
   const chars: HTMLElement[] = [];
   const build = (text: string, em: boolean) => {
@@ -175,30 +176,27 @@ function navTick(y: number) {
   const locked = document.body.classList.contains('locked') || document.body.classList.contains('menu-open');
   nav.classList.toggle('is-hidden', !locked && y > innerHeight * 0.5 && y > lastY + 2);
   if (y < lastY - 2) nav.classList.remove('is-hidden');
-  const under = [...document.querySelectorAll<HTMLElement>('.band, .hero, main > section, main > div, footer')].find((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
-  const onWorld = !!under && under.matches('.band, .hero');
-  nav.style.setProperty('--navc', onWorld ? 'var(--x)' : 'var(--d)');
+  const under = [...document.querySelectorAll<HTMLElement>('.band, .hero, .world, .deep, main > section, main > div, footer')].reverse().find((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+  const onWorld = !!under && under.matches('.band, .hero, .world');
+  const onDeep = !!under && under.matches('.deep');
+  if (under?.matches('.world:not(.band):not(.hero)')) nav.style.setProperty('--navc', getComputedStyle(under).color);
+  else nav.style.setProperty('--navc', onWorld ? 'var(--x)' : onDeep ? 'var(--p)' : 'var(--d)');
   nav.classList.toggle('on-world', onWorld);
   nav.classList.toggle('is-away', !!under && under.matches('.footer'));
   lastY = y;
 }
 
-/* ------------------------------------------------------------ blocks rise in as they arrive */
-const RISE = [
-  '[data-reveal]', '.sec .eyebrow', '.sec .sec-h', '.sec .sec-p', '.cards > *', '.pic', '.trio figure', '.fin-pic', '.fin-text',
-  '.facts > *', '.spec-t', '.faq', '.jr-lead > *', '.jr-grid > *', '.parts figure', '.app-grid > *', '.cmp-wrap', '.short', '.prose > h2',
-  '.fin-card', '.split > *', '.co-grid > *', '.thanks-steps', '.err-links',
-].join(',');
-function initRise(skip: Set<Element>) {
-  const insideAnother = (e: Element) => { for (let p = e.parentElement; p; p = p.parentElement) if (p.matches(RISE)) return true; return false; };
-  const els = [...new Set($$(RISE))].filter((e) => !skip.has(e) && !e.closest('.band, .hero, .footer, .bag, .menu') && !insideAnother(e));
-  if (reduce) { els.forEach((e) => e.classList.add('in')); return; }
-  gsap.set(els, { y: 70, opacity: 0 });
-  ScrollTrigger.batch(els, {
-    start: 'top 92%',
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.06, overwrite: true, onComplete() { batch.forEach((b) => b.classList.add('in')); } }),
-  });
+/* ------------------------------------------------------------ cards: the world spreads from where the pointer came in */
+export function initCards() {
+  const at = (e: PointerEvent) => {
+    const c = (e.target as HTMLElement).closest<HTMLElement>('.card-l');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+    c.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+  };
+  document.addEventListener('pointerover', at, { passive: true });
+  document.addEventListener('pointerout', at, { passive: true });
 }
 
 /* ------------------------------------------------------------ start */
@@ -231,7 +229,20 @@ export function initMotion(opts: MotionOpts = {}) {
     navTick(lenis ? lenis.scroll : scrollY);
   });
 
-  initRise(new Set());
+  initCards();
+  // the closing chapter's name: extruded, rising in as it arrives
+  for (const el of $$<HTMLElement>('.closer-giant')) {
+    const ch = extrude(el);
+    if (reduce) continue;
+    if (!('IntersectionObserver' in window)) continue;
+    gsap.set(ch, { opacity: 0 });
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      gsap.fromTo(ch, { yPercent: 30, rotateX: -80, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: 0.05 });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(el);
+  }
   arrive().then(() => {
     riseIn(chars, 0.045);
     if (!reduce) gsap.to(fade, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.35 });

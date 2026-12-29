@@ -4,7 +4,7 @@ slug: "choosing-a-fan-finish"
 description: "Pick a fan finish by your ceiling colour, your room's materials and the light you live in. A guide using the eight HaloWing 1200 finishes."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Design"
 readingTime: "7 min"
 primaryQuery: "how to choose ceiling fan colour"

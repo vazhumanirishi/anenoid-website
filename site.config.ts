@@ -1,5 +1,5 @@
 /**
- * AirBlades website: the one file the business edits before and after launch.
+ * Anenoid website: the one file the business edits before and after launch.
  *
  * Everything marked CLIENT is not known yet. While a value is null the site says so honestly
  * ("to be announced") or hides the line; it never invents a price, a rating or a certificate.
@@ -7,15 +7,15 @@
  */
 
 export const SITE = {
-  name: 'AirBlades',
+  name: 'Anenoid',
   product: 'HaloWing 1200',
   tagline: 'The art of moving air.',
   /** The public address, with the trailing slash. Change when a custom domain is connected. */
   url: 'https://hariramhb.github.io/airblades-website/',
   locale: 'en-IN',
   lang: 'en',
-  /** Used in titles: "Page · AirBlades". */
-  titleSuffix: 'AirBlades',
+  /** Used in titles: "Page · Anenoid". */
+  titleSuffix: 'Anenoid',
   themeColor: '#0d0b0a',
   /** Default share image, relative to the site root. */
   ogImage: 'img/og/default.jpg',
@@ -23,12 +23,12 @@ export const SITE = {
 
 /** The seller's details. Indian e-commerce rules require these on the site before taking orders. */
 export const COMPANY = {
-  brand: 'AirBlades',
+  brand: 'Anenoid',
   legalName: null as string | null, // CLIENT: registered company name
   address: null as string | null, // CLIENT: registered office address (shown on the legal and contact pages)
   gstin: null as string | null, // CLIENT
   cin: null as string | null, // CLIENT: if a company
-  email: 'hello@airblades.example', // CLIENT: replace with the real inbox (.example never delivers)
+  email: 'hello@anenoid.example', // CLIENT: replace with the real inbox (.example never delivers)
   phone: null as string | null, // CLIENT: consumer care number
   hours: null as string | null, // CLIENT: e.g. "Mon to Sat, 10:00 to 19:00 IST"
   countryOfOrigin: null as string | null, // CLIENT: e.g. "India"
@@ -61,7 +61,7 @@ export const COMMERCE = {
    */
   provider: 'shopify' as 'shopify' | 'razorpay-page' | 'none',
   shopify: {
-    storeDomain: null as string | null, // e.g. "airblades.myshopify.com"
+    storeDomain: null as string | null, // e.g. "anenoid.myshopify.com"
     storefrontToken: null as string | null, // the public Storefront API access token (safe in the browser)
     apiVersion: '2026-10',
     /** Shopify variant id (numeric) per finish id. */

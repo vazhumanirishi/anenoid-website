@@ -3,7 +3,7 @@ title: "Caring for HaloWing 1200"
 slug: "care"
 description: "How to clean and care for HaloWing 1200: safe cleaning, each finish, the two rings of light, the remote, and what to do about wobble or noise."
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 ---
 
 # Caring for HaloWing 1200
@@ -64,7 +64,7 @@ A very slight movement can be normal. If you notice a growing wobble, a tick or 
 1. Switch off and clean all three blades evenly. Uneven dust is a common cause.
 2. Check the canopy sits snug against the ceiling.
 3. If the problem continues, do not bend blades or tighten anything near the motor. Switch off at the MCB and ask a qualified electrician to inspect the ceiling fixing, down rod and blade mountings.
-4. Contact us at hello@airblades.example. <!-- CLIENT: confirm service contact -->
+4. Contact us at hello@anenoid.example. <!-- CLIENT: confirm service contact -->
 
 If you notice a burning smell, sparking or smoke, switch off at the MCB immediately and do not use the fan until it has been checked.
 

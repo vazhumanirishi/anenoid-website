@@ -1,6 +1,6 @@
 ---
 title: Terms of sale and use
-description: The terms on which AirBlades offers HaloWing 1200 through this website, how reservations and orders work, pricing, cancellation, liability and governing law.
+description: The terms on which Anenoid offers HaloWing 1200 through this website, how reservations and orders work, pricing, cancellation, liability and governing law.
 updated: 2026-12-29
 summary:
   - While sales are not yet open, a reservation is a request, not a purchase. No money is taken and you can withdraw at any time.
@@ -8,7 +8,7 @@ summary:
   - Your rights as a consumer under Indian law are never reduced by these terms.
 ---
 
-These terms apply when you use this website or reserve or buy a HaloWing 1200 ceiling fan from {{legalName}} ("AirBlades", "we", "us"). Please read them with our [shipping](/legal/shipping/), [returns and refunds](/legal/returns/), [warranty](/legal/warranty/) and [privacy](/legal/privacy/) pages, which form part of them.
+These terms apply when you use this website or reserve or buy a HaloWing 1200 ceiling fan from {{legalName}} ("Anenoid", "we", "us"). Please read them with our [shipping](/legal/shipping/), [returns and refunds](/legal/returns/), [warranty](/legal/warranty/) and [privacy](/legal/privacy/) pages, which form part of them.
 
 <!-- CLIENT: lawyer to review. Fill entity type, CIN/LLPIN, GSTIN and the court city. -->
 
@@ -58,7 +58,7 @@ Nothing in these terms limits liability that cannot be limited by law, including
 
 ## Using this website
 
-- The site's design, text, 3D models and images belong to AirBlades. You may share links and screenshots for personal, non-commercial use; please don't copy or reuse them otherwise.
+- The site's design, text, 3D models and images belong to Anenoid. You may share links and screenshots for personal, non-commercial use; please don't copy or reuse them otherwise.
 - Don't misuse the site: no attempts to break it, overload it or collect data from it automatically for commercial purposes.
 - Links to other websites are for convenience; we are not responsible for their content.
 

@@ -16,16 +16,16 @@ export function homePages(): Built[] {
   body = body.replace('<!--JOURNAL-->', latest.length ? `<div class="reg-journal"><p class="foot-k">From the journal</p>${latest.map((a) => `<a href="journal/${a.slug}/">${esc(a.title)}</a>`).join('')}</div>` : '');
 
   const org = {
-    '@type': 'Organization', '@id': abs('/#org'), name: COMPANY.legalName ?? 'AirBlades', alternateName: 'AirBlades', url: SITE.url,
+    '@type': 'Organization', '@id': abs('/#org'), name: COMPANY.legalName ?? 'Anenoid', alternateName: 'Anenoid', url: SITE.url,
     logo: { '@type': 'ImageObject', url: abs('img/icon-512.png'), width: 512, height: 512 }, email: COMPANY.email,
     ...(COMPANY.phone ? { telephone: COMPANY.phone } : {}),
     ...(COMPANY.address ? { address: { '@type': 'PostalAddress', streetAddress: COMPANY.address, addressCountry: 'IN' } } : {}),
     sameAs: Object.values(COMPANY.social).filter(Boolean),
     slogan: SITE.tagline,
   };
-  const site = { '@type': 'WebSite', '@id': abs('/#website'), name: 'AirBlades', url: SITE.url, inLanguage: 'en-IN', publisher: { '@id': abs('/#org') } };
-  const title = 'AirBlades HaloWing 1200 · Designer BLDC ceiling fan with light';
-  const description = 'HaloWing 1200 by AirBlades: a 1200 mm BLDC ceiling fan with two rings of soft LED light and eight finishes, from Midnight Black to Walnut. Reserve yours.';
+  const site = { '@type': 'WebSite', '@id': abs('/#website'), name: 'Anenoid', url: SITE.url, inLanguage: 'en-IN', publisher: { '@id': abs('/#org') } };
+  const title = 'Anenoid HaloWing 1200 · Designer BLDC ceiling fan with light';
+  const description = 'HaloWing 1200 by Anenoid: a 1200 mm BLDC ceiling fan with two rings of soft LED light and eight finishes, from Midnight Black to Walnut. Reserve yours.';
   return [{
     path: '/', title, description, llm: 'Product', lastmod: '2026-12-29',
     images: FINISHES.map((f) => `img/products/halowing-1200-${f.id}-hero.webp`),

@@ -41,7 +41,7 @@ export function shopPages(): Built[] {
         <label class="field full"><span>Anything we should know <i class="opt">(optional)</i></span><textarea name="notes" rows="3" placeholder="Ceiling height, false ceiling, a date you need it by…"></textarea></label>
       </div></fieldset>
       <div class="co-consent">
-        <label class="check"><input type="checkbox" name="consent" value="yes" required data-req="Please agree so we can contact you about your reservation."><span>I agree that AirBlades may use these details to manage my reservation, as set out in the <a href="${r('/legal/privacy/')}">privacy notice</a>. <em class="err" data-err="consent"></em></span></label>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required data-req="Please agree so we can contact you about your reservation."><span>I agree that Anenoid may use these details to manage my reservation, as set out in the <a href="${r('/legal/privacy/')}">privacy notice</a>. <em class="err" data-err="consent"></em></span></label>
         <label class="check"><input type="checkbox" name="letters" value="yes"><span>Send me occasional letters about launches and new finishes. (Optional; unsubscribe any time.)</span></label>
       </div>
       <button class="btn wide co-btn" type="submit">${live ? 'Continue to secure payment' : 'Reserve my HaloWing'}</button>

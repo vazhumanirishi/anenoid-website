@@ -4,7 +4,7 @@ slug: "ceiling-fan-summer-winter-mode"
 description: "In summer a fan pushes air down to cool you. In winter it turns the other way, slowly, to bring warm air down from the ceiling without a draught."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Living with your fan"
 readingTime: "5 min"
 primaryQuery: "ceiling fan summer winter mode direction"
@@ -16,7 +16,7 @@ faq:
   - q: "What speed should I use in winter mode?"
     a: "Low. The aim is to stir warm air gently down the walls, not to create a breeze."
   - q: "How do I switch HaloWing 1200 between modes?"
-    a: "Summer and Winter modes are part of the Speed controls in the AirBlades app, which is coming. We will confirm all the ways to switch modes in the product manual."
+    a: "Summer and Winter modes are part of the Speed controls in the Anenoid app, which is coming. We will confirm all the ways to switch modes in the product manual."
 related:
   - "sleep-better-with-a-ceiling-fan"
   - "smart-ceiling-fans-app-voice"
@@ -32,7 +32,7 @@ In summer mode, a ceiling fan turns so that it pushes air down onto you, creatin
 > - **Winter:** air drawn up, warm air moved down the walls. Low speed only.
 > - **Why it works:** warm air rises and collects near the ceiling.
 > - **Useful in India:** northern winters, hill towns, rooms with heaters.
-> - HaloWing 1200: Summer and Winter modes are part of the coming AirBlades app's Speed controls.
+> - HaloWing 1200: Summer and Winter modes are part of the coming Anenoid app's Speed controls.
 
 ## How does summer mode cool you?
 
@@ -71,7 +71,7 @@ If you use a room heater, a fan on low in winter mode helps spread its warmth th
 
 ## How do modes work on HaloWing 1200?
 
-[HaloWing 1200](/halowing-1200/) uses a BLDC motor, so its direction and speed are set electronically. In the AirBlades app, which is coming, the Speed controls include Summer and Winter modes, as well as Breeze, Boost and Auto settings. That makes changing season a clear, deliberate choice rather than a hidden switch.
+[HaloWing 1200](/halowing-1200/) uses a BLDC motor, so its direction and speed are set electronically. In the Anenoid app, which is coming, the Speed controls include Summer and Winter modes, as well as Breeze, Boost and Auto settings. That makes changing season a clear, deliberate choice rather than a hidden switch.
 
 HaloWing 1200 comes with its own remote for everyday use. We will confirm in the product manual every way to change modes. You can read more about the app in our guide to [smart ceiling fans](/journal/smart-ceiling-fans-app-voice/).
 
@@ -91,4 +91,4 @@ In North Indian winters, hill towns and rooms with heaters, yes. In places that 
 Low. The aim is to stir warm air gently down the walls, not to create a breeze.
 
 **How do I switch HaloWing 1200 between modes?**
-Summer and Winter modes are part of the Speed controls in the AirBlades app, which is coming. We will confirm all the ways to switch modes in the product manual.
+Summer and Winter modes are part of the Speed controls in the Anenoid app, which is coming. We will confirm all the ways to switch modes in the product manual.

@@ -3,17 +3,17 @@ title: "HaloWing 1200: frequently asked questions"
 slug: "faq"
 description: "Answers about HaloWing 1200: the fan, its two rings of light, the remote and coming app, ordering, installation, care and warranty."
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 ---
 
 # Frequently asked questions
 
-Clear answers about HaloWing 1200. Where a detail is not yet confirmed, we say so plainly, and we will update this page before sales open. If your question is not here, write to us at hello@airblades.example.<!-- CLIENT: confirm support email -->
+Clear answers about HaloWing 1200. Where a detail is not yet confirmed, we say so plainly, and we will update this page before sales open. If your question is not here, write to us at hello@anenoid.example.<!-- CLIENT: confirm support email -->
 
 ## Product
 
 **What is HaloWing 1200?**
-HaloWing 1200 is a designer ceiling fan by AirBlades. It has a 1200 mm sweep, three sculpted blades, a brushless DC (BLDC) motor hidden within the body, and two rings of LED light.
+HaloWing 1200 is a designer ceiling fan by Anenoid. It has a 1200 mm sweep, three sculpted blades, a brushless DC (BLDC) motor hidden within the body, and two rings of LED light.
 
 **What size is HaloWing 1200?**
 The blade sweep is 1200 mm, the standard size for most Indian bedrooms and living rooms of roughly 9 to 15 square metres. It measures 414 mm from the ceiling to its lowest point, with a 300 mm down rod.
@@ -45,7 +45,7 @@ Two rings of LED light: a lower ring of 36 LEDs that lights the room, and an upp
 Warm white, plus two further colours chosen to suit each finish, three in all. For example, Midnight Black offers warm white, Moonlight and Ice white; Walnut & Black offers warm white, Amber and Ember.
 
 **Can I dim the light?**
-Brightness for both rings is part of the Light controls in the AirBlades app, which is coming. We will confirm in the manual which light controls the remote offers. <!-- CLIENT: confirm remote light controls (dimming, colour) -->
+Brightness for both rings is part of the Light controls in the Anenoid app, which is coming. We will confirm in the manual which light controls the remote offers. <!-- CLIENT: confirm remote light controls (dimming, colour) -->
 
 ## App and remote
 
@@ -53,10 +53,10 @@ Brightness for both rings is part of the Light controls in the AirBlades app, wh
 Yes. Every HaloWing 1200 comes with its own remote.
 
 **Is there an app?**
-The AirBlades app is coming. It is planned to include Speed (with Summer and Winter modes, and Breeze, Boost and Auto), Light (brightness, colour and scenes), Good Night and Pet Mode. The fan works fully with its remote in the meantime. See [app and remote](/support/app-and-remote/).
+The Anenoid app is coming. It is planned to include Speed (with Summer and Winter modes, and Breeze, Boost and Auto), Light (brightness, colour and scenes), Good Night and Pet Mode. The fan works fully with its remote in the meantime. See [app and remote](/support/app-and-remote/).
 
 **What is Miro?**
-Miro is a voice assistant that will live inside the AirBlades app. It is coming and is not yet available.
+Miro is a voice assistant that will live inside the Anenoid app. It is coming and is not yet available.
 
 ## Ordering and delivery
 
@@ -98,4 +98,4 @@ We will publish the warranty terms, including length and what is covered, before
 We will publish our returns and cancellation policy before sales open. <!-- CLIENT: confirm returns and cancellation policy -->
 
 **How do I get service if something goes wrong?**
-Write to hello@airblades.example and we will help. <!-- CLIENT: confirm service contact, phone and service network --> Please do not open the fan body or the motor yourself.
+Write to hello@anenoid.example and we will help. <!-- CLIENT: confirm service contact, phone and service network --> Please do not open the fan body or the motor yourself.

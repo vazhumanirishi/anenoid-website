@@ -1,6 +1,6 @@
 ---
 title: Grievance redressal
-description: How to raise a complaint with AirBlades, who our grievance officer is, how quickly we respond, and where to escalate if you are not satisfied.
+description: How to raise a complaint with Anenoid, who our grievance officer is, how quickly we respond, and where to escalate if you are not satisfied.
 updated: 2026-12-29
 summary:
   - Write to our grievance officer, {{grievanceName}}, at {{grievanceEmail}}.

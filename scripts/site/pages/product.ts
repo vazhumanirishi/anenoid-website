@@ -22,7 +22,7 @@ export function specGroups(): [string, [string, string][]][] {
     ['Size', [['Blade sweep', '1200 mm'], ['Blades', 'Three sculpted blades'], ['Ceiling to lowest point', '414 mm'], ['Down rod', '300 mm'], ['Weight', val(SPECS_TBC.weightKg, ' kg')]]],
     ['Motor and air', [['Motor', 'Brushless DC (BLDC), hidden within the body'], ['Power', val(SPECS_TBC.powerWatts, ' W')], ['Air delivery', val(SPECS_TBC.airDeliveryCmm, ' m³/min')], ['Speed', val(SPECS_TBC.rpm, ' rpm')], ['Supply', val(SPECS_TBC.voltage)], ['BEE star rating', SPECS_TBC.beeStar ? `${SPECS_TBC.beeStar} star` : TBA]]],
     ['Light', [['Lower ring', '36 LEDs: light for the room'], ['Upper ring', '15 LEDs: washes the ceiling'], ['Colours', 'Warm white and three colours chosen for each finish']]],
-    ['Control', [['Remote', 'Included'], ['App', 'AirBlades app: coming (speed, light, Good Night, Pet Mode)'], ['Voice', 'Miro, inside the app: coming']]],
+    ['Control', [['Remote', 'Included'], ['App', 'Anenoid app: coming (speed, light, Good Night, Pet Mode)'], ['Voice', 'Miro, inside the app: coming']]],
     ['Assurance', [['Warranty', SPECS_TBC.warrantyYears ? `${SPECS_TBC.warrantyYears} years` : TBA], ['Motor warranty', SPECS_TBC.motorWarrantyYears ? `${SPECS_TBC.motorWarrantyYears} years` : TBA], ['BIS certification (IS 374)', val(SPECS_TBC.bis)]]],
   ];
 }
@@ -32,7 +32,7 @@ export const PRODUCT_FAQ: [string, string][] = [
   ['What size is HaloWing 1200?', 'Its three blades sweep 1200 mm, the most common size for Indian bedrooms and living rooms. From the ceiling to its lowest point it measures 414 mm with the 300 mm down rod it comes with.'],
   ['How do the two rings of light work?', 'A lower ring of 36 LEDs lights the room beneath the fan, and an upper ring of 15 LEDs washes the ceiling above it. Warm white comes first, with three further colours chosen to suit each finish.'],
   ['What motor does it use?', 'A brushless DC (BLDC) motor, hidden within the body. BLDC motors generally use much less electricity than older induction motors and run quietly. We will publish the rated power and air delivery before sales open.'],
-  ['Does it come with a remote?', 'Yes. Every HaloWing 1200 comes with its own remote. The AirBlades app, with Good Night and Pet Mode, follows soon.'],
+  ['Does it come with a remote?', 'Yes. Every HaloWing 1200 comes with its own remote. The Anenoid app, with Good Night and Pet Mode, follows soon.'],
   ['What does it cost, and when can I buy it?', 'The price will be announced before sales open. You can reserve your finish now: it costs nothing and commits you to nothing, and we will write to you first with the price and delivery date.'],
   ['Which finish should I choose?', 'Start with your room: Midnight Black and Graphite suit grey and concrete; Chalk White settles into a pale ceiling; Walnut and Espresso warm a timber room. Our finish guide pairs each one with walls and materials.'],
   ['Will it suit my ceiling height?', 'With the 300 mm down rod the fan reaches 414 mm below the ceiling. In a room with a 2.7 to 3 m ceiling that keeps the blades comfortably above head height. Our installation guide covers lower and higher ceilings.'],
@@ -151,7 +151,7 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<section class="sec" id="light" aria-labelledby="liH">
+<section class="sec deep" id="light" aria-labelledby="liH">
   <div class="wrap split">
     <figure class="pic sq" data-reveal><img data-fimg="glow" src="${r(img(f0.id, 'glow', true))}" width="600" height="600" alt="${esc(VIEWS[2].alt(f0.name))}" loading="lazy" decoding="async"></figure>
     <div data-reveal>
@@ -190,7 +190,7 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<section class="sec" id="specs" aria-labelledby="spH">
+<section class="sec deep" id="specs" aria-labelledby="spH">
   <div class="wrap split top">
     <div data-reveal>
       <p class="eyebrow">Specifications</p>
@@ -234,9 +234,9 @@ export function productPages(): Built[] {
 <section class="sec" id="app" aria-labelledby="apH">
   <div class="wrap split">
     <div data-reveal><p class="eyebrow">Coming soon</p><h2 class="sec-h" id="apH">Your fan, <em>in your hand.</em></h2>
-      <p class="sec-p">The AirBlades app will set speed and light, slow the fan as you fall asleep with Good Night, and keep the air gentle for the ones who stay home with Pet Mode. Miro, its voice, will listen for how you feel.</p>
+      <p class="sec-p">The Anenoid app will set speed and light, slow the fan as you fall asleep with Good Night, and keep the air gentle for the ones who stay home with Pet Mode. Miro, its voice, will listen for how you feel.</p>
       <p class="sec-p"><a class="text-link" href="${r('/the-app/')}">A look at the app</a></p></div>
-    <div class="phones" data-reveal><img src="${r('/img/app/fan.webp')}" width="368" height="796" alt="The AirBlades app’s fan screen: a speed dial with Breeze, Boost and Auto modes" loading="lazy" decoding="async"><img src="${r('/img/app/light.webp')}" width="368" height="796" alt="The AirBlades app’s light screen: ring brightness and colour scenes" loading="lazy" decoding="async"></div>
+    <div class="phones" data-reveal><img src="${r('/img/app/fan.webp')}" width="368" height="796" alt="The Anenoid app’s fan screen: a speed dial with Breeze, Boost and Auto modes" loading="lazy" decoding="async"><img src="${r('/img/app/light.webp')}" width="368" height="796" alt="The Anenoid app’s light screen: ring brightness and colour scenes" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -250,7 +250,7 @@ export function productPages(): Built[] {
 <section class="sec" aria-labelledby="moreH">
   <div class="wrap">
     <h2 class="sec-h" id="moreH">Eight finishes. <em>Pick one.</em></h2>
-    <div class="fin-cards">${FINISHES.map((f) => `<a class="fin-card" href="${r('/halowing-1200/')}?finish=${f.id}" data-pick="${f.id}"><img src="${r(img(f.id, 'hero', true))}" width="800" height="600" alt="HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"><span><b>${esc(f.name)}</b><i>${esc(f.blades)}${f.blades !== f.body ? ` · ${esc(f.body)} body` : ''}</i></span></a>`).join('')}</div>
+    <div class="cards fin-cards">${FINISHES.map((f) => `<a class="card-l fin-card" href="${r('/halowing-1200/')}?finish=${f.id}" data-pick="${f.id}" style="--cw:${f.w};--cx:${f.x};--ct:${f.t}"><span class="card-media"><img src="${r(img(f.id, 'hero', false).replace('.webp', '-cut.webp'))}" width="800" height="600" alt="HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></span><h3>${esc(f.name)}</h3><p>${esc(f.blades)}${f.blades !== f.body ? ` · ${esc(f.body)} body` : ''}</p></a>`).join('')}</div>
     <p class="sec-p"><a class="text-link" href="${r('/finishes/')}">The finish guide</a> · <a class="text-link" href="${r('/compare/')}">Compare finishes</a></p>
   </div>
 </section>
@@ -282,9 +282,9 @@ export function productPages(): Built[] {
     return { offers: { '@type': 'Offer', price: p, priceCurrency: 'INR', availability: 'https://schema.org/PreOrder', url: `${abs(path)}?finish=${id}`, seller: { '@id': abs('/#org') } } };
   };
   const group = {
-    '@type': 'ProductGroup', '@id': `${abs(path)}#product`, name: 'AirBlades HaloWing 1200', url: abs(path),
+    '@type': 'ProductGroup', '@id': `${abs(path)}#product`, name: 'Anenoid HaloWing 1200', url: abs(path),
     description: 'A 1200 mm designer ceiling fan with a brushless DC motor, two rings of LED light (36 LEDs below the blades, 15 washing the ceiling), a remote, and eight finishes.',
-    brand: { '@type': 'Brand', name: 'AirBlades' }, productGroupID: 'HW1200', variesBy: ['https://schema.org/color'],
+    brand: { '@type': 'Brand', name: 'Anenoid' }, productGroupID: 'HW1200', variesBy: ['https://schema.org/color'],
     category: 'Ceiling fans', image: FINISHES.map((f) => abs(img(f.id, 'hero'))),
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Blade sweep', value: '1200', unitCode: 'MMT' },
@@ -293,18 +293,18 @@ export function productPages(): Built[] {
       { '@type': 'PropertyValue', name: 'Motor', value: 'Brushless DC (BLDC)' },
       { '@type': 'PropertyValue', name: 'Light', value: 'Two LED rings: 36 LEDs below, 15 above' },
     ],
-    hasVariant: FINISHES.map((f) => ({ '@type': 'Product', sku: `HW1200-${f.id.toUpperCase()}`, name: `AirBlades HaloWing 1200, ${f.name}`, color: f.name, url: `${abs(path)}?finish=${f.id}`, image: abs(img(f.id, 'hero')), ...offer(f.id) })),
+    hasVariant: FINISHES.map((f) => ({ '@type': 'Product', sku: `HW1200-${f.id.toUpperCase()}`, name: `Anenoid HaloWing 1200, ${f.name}`, color: f.name, url: `${abs(path)}?finish=${f.id}`, image: abs(img(f.id, 'hero')), ...offer(f.id) })),
   };
   const faq = { '@type': 'FAQPage', mainEntity: PRODUCT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
   return [{
     path, title: 'HaloWing 1200: BLDC ceiling fan with two rings of light', llm: 'Product', lastmod: '2026-12-29',
-    description: 'HaloWing 1200 by AirBlades: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
+    description: 'HaloWing 1200 by Anenoid: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
     images: FINISHES.flatMap((f) => VIEWS.map((v) => img(f.id, v.v))),
-    markdown: `HaloWing 1200 by AirBlades is a 1200 mm designer ceiling fan.\n\n${specGroups().map(([g, rows]) => `## ${g}\n${rows.map(([k, v]) => `- ${k}: ${v.replace(/<[^>]+>/g, '')}`).join('\n')}`).join('\n\n')}\n\n## Finishes\n${FINISHES.map((f) => `- ${f.name}: ${f.blades} blades, ${f.body} body. ${f.line}`).join('\n')}\n\n## Questions\n${PRODUCT_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`,
+    markdown: `HaloWing 1200 by Anenoid is a 1200 mm designer ceiling fan.\n\n${specGroups().map(([g, rows]) => `## ${g}\n${rows.map(([k, v]) => `- ${k}: ${v.replace(/<[^>]+>/g, '')}`).join('\n')}`).join('\n\n')}\n\n## Finishes\n${FINISHES.map((f) => `- ${f.name}: ${f.blades} blades, ${f.body} body. ${f.line}`).join('\n')}\n\n## Questions\n${PRODUCT_FAQ.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`,
     html: layout({
       path, title: 'HaloWing 1200: BLDC ceiling fan with two rings of light',
-      description: 'HaloWing 1200 by AirBlades: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
+      description: 'HaloWing 1200 by Anenoid: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
       crumbs: [{ name: 'HaloWing 1200', path }], ogType: 'product', ogImage: `img/og/halowing-1200-${f0.id}.jpg`,
       entry: '/src/pages/product.ts', bodyClass: 'sub pdp-page', schema: [group, faq],
       head: `<link rel="preload" as="image" href="${r(img(f0.id, 'hero'))}" imagesrcset="${r(img(f0.id, 'hero', true))} 800w, ${r(img(f0.id, 'hero'))} 1600w" imagesizes="(max-width: 980px) 100vw, 56vw" fetchpriority="high">`,

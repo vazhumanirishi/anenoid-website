@@ -4,17 +4,17 @@ slug: "smart-ceiling-fans-app-voice"
 description: "An app makes a fan better at nights, schedules, light scenes and pets. Voice helps when your hands are busy. What smart control really adds."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Technology"
 readingTime: "6 min"
 primaryQuery: "smart ceiling fan app voice control"
 faq:
   - q: "Do I need an app to use a smart ceiling fan?"
-    a: "It depends on the fan. HaloWing 1200 comes with its own remote, so you can use the fan and its light from day one. The AirBlades app, which is coming, adds features on top."
-  - q: "When will the AirBlades app be available?"
+    a: "It depends on the fan. HaloWing 1200 comes with its own remote, so you can use the fan and its light from day one. The Anenoid app, which is coming, adds features on top."
+  - q: "When will the Anenoid app be available?"
     a: "The app is in development. We will announce it, with the features it launches with, before it is released. Register your interest to hear first."
   - q: "What is Miro?"
-    a: "Miro is a voice assistant that will live inside the AirBlades app. You will be able to ask for a speed or a colour, or simply describe how you feel. Miro is coming and is not yet available."
+    a: "Miro is a voice assistant that will live inside the Anenoid app. You will be able to ask for a speed or a colour, or simply describe how you feel. Miro is coming and is not yet available."
   - q: "Is an app better than a remote?"
     a: "For quick changes, a remote is often faster. An app is better for things a remote cannot do well, such as overnight routines, saved light scenes and seasonal modes."
 related:
@@ -32,7 +32,7 @@ An app is genuinely useful for things a wall switch or remote does poorly: slowi
 > - **App:** routines, scenes, night settings, pet care and finer control.
 > - **Voice:** hands-free changes, and a more natural way to ask for comfort.
 > - HaloWing 1200 comes with its own remote.
-> - The AirBlades app and Miro, the voice assistant inside it, are coming. Neither is available yet.
+> - The Anenoid app and Miro, the voice assistant inside it, are coming. Neither is available yet.
 
 ## What makes a ceiling fan "smart"?
 
@@ -56,9 +56,9 @@ In our experience, four kinds of feature tend to last.
 
 Some features look good in a list but are rarely used: elaborate statistics, controls buried three screens deep, or settings that duplicate what the remote already does. A good fan app should be quick to open, clear and calm, and should never be required for the basics.
 
-## What will the AirBlades app do?
+## What will the Anenoid app do?
 
-The AirBlades app is in development. As planned, it has four main parts:
+The Anenoid app is in development. As planned, it has four main parts:
 
 - **Speed.** From a whisper of air to a full breeze, with Summer and Winter modes, and Breeze, Boost and Auto settings.
 - **Light.** Brightness and colour for both of HaloWing 1200's rings of light, and a scene for every hour.
@@ -69,7 +69,7 @@ We will confirm the full feature list, and which phones it supports, before rele
 
 ## Who is Miro?
 
-Miro is the voice assistant that will live inside the AirBlades app. The idea is simple: instead of choosing a number, you can ask for a speed or a colour, or simply say how you feel. "It's a bit warm in here." "Make the light softer." The air and the light respond.
+Miro is the voice assistant that will live inside the Anenoid app. The idea is simple: instead of choosing a number, you can ask for a speed or a colour, or simply say how you feel. "It's a bit warm in here." "Make the light softer." The air and the light respond.
 
 Miro is coming and is not yet available. We would rather tell you that plainly than promise a date we have not set.
 
@@ -94,13 +94,13 @@ Choose the fan first, for its air, its light and its looks. Then think of the ap
 ## Frequently asked questions
 
 **Do I need an app to use a smart ceiling fan?**
-It depends on the fan. HaloWing 1200 comes with its own remote, so you can use the fan and its light from day one. The AirBlades app, which is coming, adds features on top.
+It depends on the fan. HaloWing 1200 comes with its own remote, so you can use the fan and its light from day one. The Anenoid app, which is coming, adds features on top.
 
-**When will the AirBlades app be available?**
+**When will the Anenoid app be available?**
 The app is in development. We will announce it, with the features it launches with, before it is released. Register your interest to hear first.
 
 **What is Miro?**
-Miro is a voice assistant that will live inside the AirBlades app. You will be able to ask for a speed or a colour, or simply describe how you feel. Miro is coming and is not yet available.
+Miro is a voice assistant that will live inside the Anenoid app. You will be able to ask for a speed or a colour, or simply describe how you feel. Miro is coming and is not yet available.
 
 **Is an app better than a remote?**
 For quick changes, a remote is often faster. An app is better for things a remote cannot do well, such as overnight routines, saved light scenes and seasonal modes.

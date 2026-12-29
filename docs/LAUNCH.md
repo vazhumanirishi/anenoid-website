@@ -1,4 +1,4 @@
-# AirBlades website: launch guide
+# Anenoid website: launch guide
 
 The site is built and works today in **reservation mode**: visitors choose finishes, fill a bag and reserve
 (no payment). Everything below is what the business supplies to switch on sales. Almost all of it is one file:
@@ -23,7 +23,7 @@ The site is built and works today in **reservation mode**: visitors choose finis
 
 Contact, interest and reservation forms send email through **Web3Forms** (free, no server):
 1. Create an access key at web3forms.com with the real inbox.
-2. Put it in `FORMS.web3formsKey`, and the real inbox in `COMPANY.email` (the current `hello@airblades.example` never delivers).
+2. Put it in `FORMS.web3formsKey`, and the real inbox in `COMPANY.email` (the current `hello@anenoid.example` never delivers).
 
 Without a key the forms open the visitor's own mail app with the message filled in.
 
@@ -46,7 +46,7 @@ and, if not all of India is served, `servedPincodePrefixes`.
 ## 4. Address and search
 
 - **Custom domain (do this first).** On `github.io/airblades-website/`, search engines and AI crawlers ignore
-  `robots.txt` and `llms.txt` (they only read them at a domain's root). Point a domain (e.g. airblades.in) at GitHub
+  `robots.txt` and `llms.txt` (they only read them at a domain's root). Point a domain (e.g. anenoid.in) at GitHub
   Pages, enable HTTPS, then set `SITE.url` to it and rebuild.
 - Submit `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools** (Bing also feeds Copilot and other AI search).
 - Analytics (optional, loaded only after consent): `ANALYTICS.plausibleDomain` or `ANALYTICS.ga4`. With a cookie-free

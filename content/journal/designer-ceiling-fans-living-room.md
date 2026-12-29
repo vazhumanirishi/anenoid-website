@@ -4,7 +4,7 @@ slug: "designer-ceiling-fans-living-room"
 description: "Choose a living-room fan for its silhouette, finish, light and quietness as much as its airflow. A buyer's guide to designer ceiling fans."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Design"
 readingTime: "7 min"
 primaryQuery: "designer ceiling fan for living room"
@@ -80,7 +80,7 @@ Quiet enough that you notice the air, not the fan. Conversations, music and film
 
 ## How should it be controlled?
 
-From your seat. A remote is the minimum for a living-room fan, so that speed and light can be changed without anyone getting up. HaloWing 1200 comes with its own remote. The AirBlades app, which is coming, will add light scenes for different moments: a bright setting for guests, a dim warm one for a film. We describe what an app is genuinely useful for in [smart ceiling fans](/journal/smart-ceiling-fans-app-voice/).
+From your seat. A remote is the minimum for a living-room fan, so that speed and light can be changed without anyone getting up. HaloWing 1200 comes with its own remote. The Anenoid app, which is coming, will add light scenes for different moments: a bright setting for guests, a dim warm one for a film. We describe what an app is genuinely useful for in [smart ceiling fans](/journal/smart-ceiling-fans-app-voice/).
 
 ## How do I make sure a designer fan performs?
 

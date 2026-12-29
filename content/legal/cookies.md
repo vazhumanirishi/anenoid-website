@@ -1,6 +1,6 @@
 ---
 title: Cookie notice
-description: What this website stores in your browser, why, and how to change your choice. AirBlades uses no advertising cookies.
+description: What this website stores in your browser, why, and how to change your choice. Anenoid uses no advertising cookies.
 updated: 2026-12-29
 summary:
   - The site stores only what it needs to work, in your own browser, and never sends it to us.

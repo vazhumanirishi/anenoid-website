@@ -50,6 +50,8 @@ a { color: inherit; }
 .wm, .intro-word { font-family: var(--serif); font-variation-settings: 'opsz' 144; text-decoration: none; letter-spacing: -.01em; display: inline-flex; align-items: center; }
 .wm-air { font-weight: 300; }
 .wm-blades { font-style: italic; font-weight: 400; }
+/* Anenoid: one word in Fraunces italic, the brand's voice */
+.wm-name { font-style: italic; font-weight: 400; letter-spacing: -.012em; }
 
 /* buttons */
 .round { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: background-color .35s, color .35s, transform .35s var(--out); }
@@ -324,9 +326,11 @@ main, .footer { position: relative; z-index: 2; }
 .foot-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .foot-top:hover { background: var(--ivory); color: var(--d); }
 .foot-field { display: flex; justify-content: center; align-items: center; margin: 7vh 0 4vh; text-decoration: none; perspective: 1200px; user-select: none; color: var(--glint); }
-.foot-field .fl { position: relative; display: inline-block; font: 300 calc((100vw - 2 * var(--pad)) / 3.6)/1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; color: var(--glint);
+.foot-field .fl { position: relative; display: inline-block; font: 300 calc((100vw - 2 * var(--pad)) / 2.95)/1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; color: var(--glint);
   transform: translateY(var(--ly, 0px)) rotateX(var(--lx, 0deg)) rotateY(var(--lr, 0deg)); transition: transform .7s cubic-bezier(.22,1,.36,1); }
-.foot-field .fl.wm-blades { font-style: italic; font-weight: 400; }
+.foot-field .fl.wm-blades, .foot-field .fl.wm-name { font-style: italic; font-weight: 400; }
+/* Anenoid: one word in Fraunces italic, the brand's voice */
+.wm-name { font-style: italic; font-weight: 400; letter-spacing: -.012em; }
 .foot-k { font: 500 11.5px/1.3 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--champ); margin-bottom: 8px; }
 .foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-top: 36px; border-top: 1px solid var(--line); }
 .foot-cols nav { display: grid; gap: 12px; align-content: start; }

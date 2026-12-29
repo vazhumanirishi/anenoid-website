@@ -47,7 +47,7 @@ function qaList(items: QA[], group: string, from: (to: string) => string) {
 const DOCS: { slug: string; file: string; name: string; blurb: string }[] = [
   { slug: 'installation', file: 'content/support/installation.md', name: 'Installation and safety', blurb: 'What your electrician needs, the ceiling fixing, height and clearances, and the first test.' },
   { slug: 'care', file: 'content/support/care.md', name: 'Care and cleaning', blurb: 'Keeping each finish, the rings of light and the remote looking as they should, year after year.' },
-  { slug: 'app-and-remote', file: 'content/support/app-and-remote.md', name: 'The remote and the app', blurb: 'What the included remote does today, and what the AirBlades app and Miro will add.' },
+  { slug: 'app-and-remote', file: 'content/support/app-and-remote.md', name: 'The remote and the app', blurb: 'What the included remote does today, and what the Anenoid app and Miro will add.' },
 ];
 
 function hub(faq: Group[]): Built {
@@ -70,7 +70,7 @@ function hub(faq: Group[]): Built {
   <section class="wrap sup-grid" aria-label="Help topics">
     <div class="cards">${cards.map(([p, t, d]) => `<a class="card-l" href="${from(p)}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Read ${ICON.arrow}</span></a>`).join('')}</div>
   </section>
-  ${quick.length ? `<section class="sec" aria-labelledby="quickTitle"><div class="wrap split top">
+  ${quick.length ? `<section class="sec deep" aria-labelledby="quickTitle"><div class="wrap split top">
     <div><p class="eyebrow">Quick answers</p><h2 class="sec-h" id="quickTitle">The questions we hear <em>most.</em></h2><p class="sec-p">More in the <a class="text-link" href="${from('/support/faq/')}">full FAQ</a>.</p></div>
     ${qaList(quick, 'quick', from)}
   </div></section>` : ''}
@@ -80,7 +80,7 @@ function hub(faq: Group[]): Built {
   </div></section>`;
   const title = 'Help centre: HaloWing 1200 support and answers';
   const description = 'Support for HaloWing 1200: answers about the fan, its light, the remote and app, installation, care, delivery, returns and warranty, with a way to reach us.';
-  return { path, title, description, llm: 'Support', html: layout({ path, title, description, body, crumbs: [{ name: 'Support', path }], schema: [{ '@type': 'WebPage', name: 'AirBlades help centre', description }] }) };
+  return { path, title, description, llm: 'Support', html: layout({ path, title, description, body, crumbs: [{ name: 'Support', path }], schema: [{ '@type': 'WebPage', name: 'Anenoid help centre', description }] }) };
 }
 
 function faqPage(faq: ReturnType<typeof readFaq>): Built {
@@ -118,7 +118,7 @@ function docPage(d: (typeof DOCS)[number]): Built | null {
   const updated = doc.data.updated instanceof Date ? doc.data.updated.toISOString().slice(0, 10) : String(doc.data.updated ?? '').slice(0, 10) || undefined;
   const body = `<article class="wrap" id="top">
     <header class="art-head"><p class="eyebrow">Support</p><h1 class="page-h art-h">${esc(h1)}</h1>${lede ? `<div class="page-lede">${relLinks(lede, from)}</div>` : ''}
-    ${updated ? `<p class="byline"><span>AirBlades Studio</span><span>Updated <time datetime="${updated}">${new Date(updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></p>` : ''}</header>
+    ${updated ? `<p class="byline"><span>Anenoid Studio</span><span>Updated <time datetime="${updated}">${new Date(updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></p>` : ''}</header>
     <div class="article"><div class="art-body">${shortBox(short)}<div class="prose">${relLinks(rest, from)}</div>
       <p class="sup-more">More help: ${DOCS.filter((x) => x.slug !== d.slug).map((x) => `<a class="text-link" href="${from(`/support/${x.slug}/`)}">${x.name}</a>`).join(' · ')} · <a class="text-link" href="${from('/support/faq/')}">FAQ</a> · <a class="text-link" href="${from('/contact/')}">Contact</a></p>
     </div>${tocNav(toc)}</div>
@@ -127,7 +127,7 @@ function docPage(d: (typeof DOCS)[number]): Built | null {
   const description = String(doc.data.description ?? d.blurb);
   return { path, title, description, llm: 'Support', lastmod: updated, markdown: doc.text,
     html: layout({ path, title, description, body, modified: updated, crumbs: [{ name: 'Support', path: '/support/' }, { name: d.name, path }],
-      schema: [{ '@type': 'TechArticle', headline: title, description, dateModified: updated, inLanguage: 'en-IN', author: { '@type': 'Organization', name: 'AirBlades Studio' }, about: { '@type': 'Product', name: 'HaloWing 1200' } }] }) };
+      schema: [{ '@type': 'TechArticle', headline: title, description, dateModified: updated, inLanguage: 'en-IN', author: { '@type': 'Organization', name: 'Anenoid Studio' }, about: { '@type': 'Product', name: 'HaloWing 1200' } }] }) };
 }
 
 export function supportPages(): Built[] {

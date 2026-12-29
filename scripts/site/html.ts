@@ -64,13 +64,13 @@ const icon = {
 };
 export const ICON = icon;
 
-export const wordmark = '<span class="wm-air">Air</span><span class="wm-blades">Blades</span>';
+export const wordmark = '<span class="wm-name">Anenoid</span>';
 
 function header(o: PageOpts): string {
   const r = (p: string) => rel(o.path, p);
   const links = NAV.map(([p, t]) => `<a href="${r(p)}"${o.path.startsWith(p) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<header class="nav${o.header === 'world' ? ' nav-world' : ''}" id="nav">
-  <a class="wm" href="${r('/')}" aria-label="AirBlades home">${wordmark}</a>
+  <a class="wm" href="${r('/')}" aria-label="Anenoid home">${wordmark}</a>
   <nav class="nav-links" aria-label="Main">${links}</nav>
   <div class="nav-acts">
     <a class="nav-buy" href="${r('/halowing-1200/')}">Reserve</a>
@@ -110,10 +110,10 @@ function footer(o: PageOpts): string {
       <a class="foot-top magnetic" href="#top" aria-label="Back to the top">${icon.up}</a>
     </div>
   </div>
-  <a class="foot-field" href="${r('/')}" aria-label="AirBlades home" data-foot-field>${wordmark}</a>
+  <a class="foot-field" href="${r('/')}" aria-label="Anenoid home" data-foot-field>${wordmark}</a>
   <div class="wrap">
     <div class="foot-news">
-      <div><p class="foot-k">Letters from AirBlades</p><p class="foot-muted">Launch dates, new finishes and the occasional essay on air and light. A few times a year.</p></div>
+      <div><p class="foot-k">Letters from Anenoid</p><p class="foot-muted">Launch dates, new finishes and the occasional essay on air and light. A few times a year.</p></div>
       <form class="news" data-form="newsletter" novalidate>
         <label class="sr-only" for="newsEmail-${o.path.length}">Your email</label>
         <input id="newsEmail-${o.path.length}" name="email" type="email" autocomplete="email" placeholder="Your email" required>
@@ -125,10 +125,10 @@ function footer(o: PageOpts): string {
       ${col('Shop', [['/halowing-1200/', 'HaloWing 1200'], ['/finishes/', 'The eight finishes'], ['/compare/', 'Compare'], ['/bag/', 'Your bag']])}
       ${col('Discover', [['/light/', 'Two rings of light'], ['/design/', 'Design and materials'], ['/the-app/', 'The app and Miro'], ['/journal/', 'Journal']])}
       ${col('Support', [['/support/', 'Help centre'], ['/support/faq/', 'FAQ'], ['/support/installation/', 'Installation'], ['/legal/warranty/', 'Warranty'], ['/contact/', 'Contact us']])}
-      ${col('Company', [['/about/', 'About AirBlades'], ['/legal/shipping/', 'Shipping and delivery'], ['/legal/returns/', 'Returns and refunds'], ['/legal/grievance/', 'Grievance redressal']])}
+      ${col('Company', [['/about/', 'About Anenoid'], ['/legal/shipping/', 'Shipping and delivery'], ['/legal/returns/', 'Returns and refunds'], ['/legal/grievance/', 'Grievance redressal']])}
     </div>
     <div class="foot-line">
-      <span>© 2026 ${COMPANY.legalName ? esc(COMPANY.legalName) : 'AirBlades'}. Pictures are computer images of the 3D design; see a physical sample before you choose a finish.</span>
+      <span>© 2026 ${COMPANY.legalName ? esc(COMPANY.legalName) : 'Anenoid'}. Pictures are computer images of the 3D design; see a physical sample before you choose a finish.</span>
       <span class="foot-legal"><a href="${r('/legal/privacy/')}">Privacy</a><a href="${r('/legal/terms/')}">Terms</a><a href="${r('/legal/cookies/')}">Cookies</a><button type="button" data-cookie-open>Cookie settings</button>${social.map(([k, v]) => `<a href="${esc(v)}" rel="noopener" target="_blank">${k[0].toUpperCase() + k.slice(1)}</a>`).join('')}</span>
     </div>
   </div>
@@ -147,6 +147,22 @@ function withBand(crumbs: string, body: string): string {
   const m = body.match(/^\s*(<(header|section) class="page-head[^"]*"[^>]*>[\s\S]*?<\/\2>)/);
   if (!m) return crumbs + body;
   return `<div class="band">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
+}
+
+/** The closing chapter on content pages: the world colour, the product's name set huge, one action. */
+function closer(o: PageOpts): string {
+  if (o.bodyClass?.includes('home') || /^\/(bag|checkout|order|legal|halowing-1200)\//.test(o.path) || o.path === '/404.html') return '';
+  const r = (p: string) => rel(o.path, p);
+  return `<section class="closer world" aria-labelledby="closerH">
+  <div class="wrap closer-in">
+    <p class="eyebrow">Eight finishes · Reserve yours</p>
+    <h2 class="closer-giant" id="closerH">HaloWing <em>1200</em></h2>
+    <div class="closer-row">
+      <p class="closer-p">A ceiling fan made to be looked at, in the finish you choose. <em>Reserve now, and pay nothing until you confirm the price.</em></p>
+      <a class="pill" href="${r('/halowing-1200/')}"><span class="pill-t">Choose your finish</span><span class="pill-tag">8 finishes</span></a>
+    </div>
+  </div>
+</section>`;
 }
 
 export function breadcrumbs(o: PageOpts): string {
@@ -197,7 +213,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="icon" href="${r('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${r('/img/icon-180.png')}">
 <link rel="manifest" href="${r('/manifest.webmanifest')}">
-<link rel="alternate" type="application/rss+xml" title="AirBlades Journal" href="${abs('journal-feed.xml')}">
+<link rel="alternate" type="application/rss+xml" title="Anenoid Journal" href="${abs('journal-feed.xml')}">
 <link rel="preload" href="${r('/fonts/fraunces-latin-full-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/onest-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
@@ -210,6 +226,7 @@ ${o.beforeHeader ?? ''}
 ${header(o)}
 <main id="main"${o.bodyClass?.includes('home') ? '' : ' class="sub-main"'}>
 ${withBand(breadcrumbs(o), o.body)}
+${closer(o)}
 </main>
 ${footer(o)}
 <script type="module" src="${o.entry ?? '/src/shell/entry.ts'}"></script>

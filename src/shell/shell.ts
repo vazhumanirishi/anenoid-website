@@ -155,7 +155,7 @@ export async function send(subject: string, fields: Record<string, string>): Pro
   if (FORMS.web3formsKey) {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: FORMS.web3formsKey, subject, from_name: 'AirBlades website', ...fields }),
+      body: JSON.stringify({ access_key: FORMS.web3formsKey, subject, from_name: 'Anenoid website', ...fields }),
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.success === false) throw new Error(j.message || 'The message could not be sent.');
@@ -202,7 +202,7 @@ function initForms() {
       const btn = $<HTMLButtonElement>('button[type=submit]', form);
       btn?.setAttribute('disabled', '');
       try {
-        const how = await send(form.dataset.subject || `AirBlades website: ${kind}`, { form: kind, page: location.pathname, ...fields });
+        const how = await send(form.dataset.subject || `Anenoid website: ${kind}`, { form: kind, page: location.pathname, ...fields });
         if (how === 'sent') {
           form.reset();
           if (form.dataset.done) location.href = link(form.dataset.done);
@@ -260,7 +260,7 @@ function initFooter() {
   const field = $('[data-foot-field]');
   if (field && !field.querySelector('.fl')) {
     const word = (w: string, cls: string) => w.split('').map((c) => `<span class="fl ${cls}" aria-hidden="true">${c}</span>`).join('');
-    field.innerHTML = `${word('Air', 'wm-air')}${word('Blades', 'wm-blades')}`;
+    field.innerHTML = word('Anenoid', 'wm-name');
   }
   if (reduce) return;
   if (field) {

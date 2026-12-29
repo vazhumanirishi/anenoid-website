@@ -4,7 +4,7 @@ slug: "bldc-vs-induction-ceiling-fans"
 description: "A BLDC fan uses far less power, runs quieter and offers finer speed control than an induction fan. Here is what that means in a real room."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Technology"
 readingTime: "6 min"
 primaryQuery: "BLDC vs induction ceiling fan"
@@ -59,7 +59,7 @@ What remains is the sound of the blades moving air. That is shaped by blade prof
 
 Usually by remote, and increasingly by app. Because the speed is set by electronics inside the fan, the wall switch simply stays on, and you choose the speed from wherever you are sitting or lying. Steps can be finer than the four or five clicks of a traditional regulator, and some fans offer modes, such as a gentle breeze that varies over time, or a night setting that slows down as you sleep.
 
-HaloWing 1200 comes with its own remote. The AirBlades app, which is coming, will add Speed with Summer and Winter modes and Breeze, Boost and Auto settings, along with Good Night and Pet Mode. We explain what an app is genuinely useful for in [smart ceiling fans: what an app and voice control are really good for](/journal/smart-ceiling-fans-app-voice/).
+HaloWing 1200 comes with its own remote. The Anenoid app, which is coming, will add Speed with Summer and Winter modes and Breeze, Boost and Auto settings, along with Good Night and Pet Mode. We explain what an app is genuinely useful for in [smart ceiling fans: what an app and voice control are really good for](/journal/smart-ceiling-fans-app-voice/).
 
 One practical note: do not connect a BLDC fan to an old dimmer-style regulator. Use a plain on-off switch.
 

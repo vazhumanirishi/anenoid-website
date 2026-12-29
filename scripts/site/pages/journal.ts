@@ -1,6 +1,7 @@
 /** The journal: an index of articles and one page per article (content/journal/*.md), plus the RSS feed. */
 import { Marked } from 'marked';
 import { SITE } from '../../../site.config';
+import { FINISHES } from '../../../src/data';
 import { layout, rel, abs, esc, ICON } from '../html';
 import { readDir, relLinks, type Doc } from '../md';
 import type { Built } from '../types';
@@ -64,8 +65,26 @@ export function journalList(): Article[] {
   return cache;
 }
 
+/** Each article's cover: a product render that fits its subject. */
+const COVER: Record<string, [string, string]> = {
+  'bldc-vs-induction-ceiling-fans': ['graphite', 'motor'], 'ceiling-fan-for-pets': ['olive', 'under'], 'ceiling-fan-with-light-guide': ['midnight', 'under'],
+  'designer-ceiling-fans-living-room': ['walnut', 'hero'], 'fan-height-and-downrod': ['champagne', 'canopy'], 'ceiling-fan-energy-use-india': ['chalk', 'motor'],
+  'choosing-a-fan-finish': ['espresso', 'hero'], 'caring-for-your-ceiling-fan': ['chalk', 'canopy'], 'sleep-better-with-a-ceiling-fan': ['ink', 'under'],
+  'smart-ceiling-fans-app-voice': ['ink', 'hero'], 'ceiling-fan-summer-winter-mode': ['espresso', 'under'], 'ceiling-fan-size-by-room': ['olive', 'hero'],
+};
+export function cover(slug: string, from: string, kind: 'sm' | 'cut' | '' = 'sm') {
+  const [f, v] = COVER[slug] ?? ['midnight', 'hero'];
+  return rel(from, `/img/products/halowing-1200-${f}-${v}${kind ? '-' + kind : ''}.webp`);
+}
+/** The card's colour world: the finish its cover shows. */
+export function world(slug: string) {
+  const f = FINISHES.find((x) => x.id === (COVER[slug] ?? ['midnight'])[0])!;
+  return `--cw:${f.w};--cx:${f.x};--ct:${f.t}`;
+}
+
 function card(a: Article, from: string, lead = false) {
-  return `<a class="card-l art-card${lead ? ' lead' : ''}" href="${rel(from, `/journal/${a.slug}/`)}" data-cat="${catSlug(a.category)}">
+  return `<a class="card-l art-card${lead ? ' lead' : ''}" href="${rel(from, `/journal/${a.slug}/`)}" data-cat="${catSlug(a.category)}" style="${world(a.slug)}">
+    <span class="card-media"><img src="${cover(a.slug, from, 'cut')}" alt="" loading="${lead ? 'eager' : 'lazy'}" width="800" height="600"></span>
     <span class="eyebrow">${esc(a.category)}</span>
     <h3>${esc(a.title)}</h3>
     <p>${esc(a.description)}</p>
@@ -114,7 +133,7 @@ function indexPage(list: Article[]): Built {
     path, title, description, llm: 'Journal', lastmod: list[0]?.updated,
     html: layout({
       path, title, description, body, crumbs: [{ name: 'Journal', path }],
-      schema: [{ '@type': 'Blog', name: 'AirBlades Journal', url: abs(path), inLanguage: 'en-IN', publisher: PUBLISHER,
+      schema: [{ '@type': 'Blog', name: 'Anenoid Journal', url: abs(path), inLanguage: 'en-IN', publisher: PUBLISHER,
         blogPost: list.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: abs(`/journal/${a.slug}/`), datePublished: a.date })) }],
     }),
   };
@@ -130,7 +149,7 @@ function articlePage(a: Article, list: Article[]): Built {
       <p class="eyebrow">${esc(a.category)}</p>
       <h1 class="page-h art-h">${esc(a.title)}</h1>
       <p class="page-lede">${esc(a.description)}</p>
-      <p class="byline"><span>By AirBlades Studio</span><span>Published <time datetime="${a.date}">${human(a.date)}</time></span>${a.updated !== a.date ? `<span>Updated <time datetime="${a.updated}">${human(a.updated)}</time></span>` : ''}${a.readingTime ? `<span>${esc(a.readingTime)} read</span>` : ''}</p>
+      <p class="byline"><span>By Anenoid Studio</span><span>Published <time datetime="${a.date}">${human(a.date)}</time></span>${a.updated !== a.date ? `<span>Updated <time datetime="${a.updated}">${human(a.updated)}</time></span>` : ''}${a.readingTime ? `<span>${esc(a.readingTime)} read</span>` : ''}</p>
     </header>
     <div class="article">
       <div class="art-body">
@@ -148,7 +167,7 @@ function articlePage(a: Article, list: Article[]): Built {
   </div></div></section>`;
   const schema: object[] = [{
     '@type': 'BlogPosting', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated,
-    author: { '@type': 'Organization', name: 'AirBlades Studio', url: abs('/about/') }, publisher: PUBLISHER,
+    author: { '@type': 'Organization', name: 'Anenoid Studio', url: abs('/about/') }, publisher: PUBLISHER,
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) }, image: abs(SITE.ogImage), inLanguage: 'en-IN', articleSection: a.category,
     about: { '@type': 'Product', name: 'HaloWing 1200', brand: { '@type': 'Brand', name: SITE.name } },
   }];
@@ -173,7 +192,7 @@ export function journalFeed(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>AirBlades Journal</title>
+  <title>Anenoid Journal</title>
   <link>${abs('/journal/')}</link>
   <atom:link href="${abs('journal-feed.xml')}" rel="self" type="application/rss+xml"/>
   <description>Guides to choosing, hanging and living with a ceiling fan, from the makers of HaloWing 1200.</description>

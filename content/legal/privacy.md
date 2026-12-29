@@ -1,6 +1,6 @@
 ---
 title: Privacy notice
-description: What personal data AirBlades collects through this website, why, who processes it for us, how long we keep it, and how to use your rights under India's DPDP Act.
+description: What personal data Anenoid collects through this website, why, who processes it for us, how long we keep it, and how to use your rights under India's DPDP Act.
 updated: 2026-12-29
 summary:
   - We collect only what you give us (a form, the newsletter, a reservation or an order) and a little technical data our host records.
@@ -9,13 +9,13 @@ summary:
   - You can see, correct or delete your data, or withdraw consent, by writing to {{grievanceEmail}} or {{email}}.
 ---
 
-This notice explains how {{legalName}} ("AirBlades", "we") handles personal data collected through this website. We have written it to meet the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, as well as the Information Technology Act, 2000 and its rules on sensitive personal data, which apply until the DPDP obligations come fully into force.
+This notice explains how {{legalName}} ("Anenoid", "we") handles personal data collected through this website. We have written it to meet the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, as well as the Information Technology Act, 2000 and its rules on sensitive personal data, which apply until the DPDP obligations come fully into force.
 
 <!-- CLIENT: have a lawyer review this notice before sales open. Confirm the processors actually used and the retention periods. -->
 
 ## Who is responsible for your data?
 
-AirBlades is the Data Fiduciary for the personal data described here.
+Anenoid is the Data Fiduciary for the personal data described here.
 
 - **Name:** {{legalName}}
 - **Registered address:** {{address}}

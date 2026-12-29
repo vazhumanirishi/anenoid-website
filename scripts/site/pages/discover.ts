@@ -12,7 +12,7 @@ const two = (f: (typeof FINISHES)[number]) => (f.blades !== f.body ? `${esc(f.bl
 const faqHtml = (items: [string, string][], group: string) =>
   `<div class="faq">${items.map(([q, a], i) => `<details data-group="${group}"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
 const faqLd = (items: [string, string][]) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const webPage = (path: string, name: string, description: string) => ({ '@type': 'WebPage', '@id': abs(path), url: abs(path), name, description, inLanguage: 'en-IN', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', name: 'AirBlades', url: abs('/') } });
+const webPage = (path: string, name: string, description: string) => ({ '@type': 'WebPage', '@id': abs(path), url: abs(path), name, description, inLanguage: 'en-IN', dateModified: UPDATED, isPartOf: { '@type': 'WebSite', name: 'Anenoid', url: abs('/') } });
 
 /* ------------------------------------------------------------------ /finishes/ */
 function finishes(): Built {
@@ -22,7 +22,7 @@ function finishes(): Built {
   const description = 'HaloWing 1200 comes in eight finishes, each one colour or pairing from canopy to blade tip. See every finish, its light colours and the rooms it suits.';
   const index = `<nav class="fin-index" aria-label="The eight finishes"><div class="wrap fin-index-in">${FINISHES.map((f) => `<a href="#${f.id}" style="--sw:${SWATCH[f.id]};--sd:${f.d}" title="${esc(f.name)}"><span class="fi-dot" aria-hidden="true"></span><span class="fi-n">${esc(f.word)}</span></a>`).join('')}</div></nav>`;
   const rows = FINISHES.map((f, i) => `
-  <section class="fin-row${i % 2 ? ' flip' : ''}" id="${f.id}" aria-labelledby="fin-${f.id}" style="--fw:${f.w};--fd:${f.d};--fg:${f.g}">
+  <section class="fin-row world${i % 2 ? ' flip' : ''}" id="${f.id}" aria-labelledby="fin-${f.id}" style="--w:${f.w};--t:${f.t};--x:${f.x};--d:${f.d};--p:${f.p};--a:${f.a};--g:${f.g};--fw:${f.w};--fd:${f.d};--fg:${f.g}">
     <div class="wrap fin-row-in">
       <figure class="fin-pic" data-reveal>
         <img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="(max-width: 980px) 100vw, 58vw" width="1600" height="1200" alt="HaloWing 1200 ceiling fan in ${esc(f.name)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>
@@ -156,7 +156,7 @@ function design(): Built {
     <ol class="parts">${parts.map(([id, n, t, v], i) => `<li data-reveal id="${id}"><figure><img src="${r(img(f.id, v, true))}" width="${v === 'under' ? 800 : 600}" height="600" alt="${esc(n)} of HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></figure><span class="part-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
   </div>
 </section>
-<section class="sec" aria-labelledby="dimH">
+<section class="sec deep" aria-labelledby="dimH">
   <div class="wrap split top">
     <div data-reveal><p class="eyebrow">Proportion</p><h2 class="sec-h" id="dimH">Sized for <em>Indian rooms.</em></h2>
       <p class="sec-p">The 1200 mm sweep is the most common size for bedrooms and living rooms. With its 300 mm rod, HaloWing 1200 reaches 414 mm below the ceiling.</p>
@@ -186,8 +186,8 @@ function design(): Built {
 function theApp(): Built {
   const path = '/the-app/';
   const r = (p: string) => rel(path, p);
-  const title = 'The AirBlades app and Miro: control for HaloWing 1200';
-  const description = 'Every HaloWing 1200 comes with a remote. The AirBlades app is coming: speed, light, Good Night and Pet Mode, plus Miro, a voice that responds to how you feel.';
+  const title = 'The Anenoid app and Miro: control for HaloWing 1200';
+  const description = 'Every HaloWing 1200 comes with a remote. The Anenoid app is coming: speed, light, Good Night and Pet Mode, plus Miro, a voice that responds to how you feel.';
   const areas: [string, string, string, string][] = [
     ['fan', 'Speed', 'From a whisper of air to a full breeze, with Breeze, Boost and Auto, and Summer and Winter modes.', 'The app’s fan screen: a speed dial with Breeze, Boost and Auto modes'],
     ['light', 'Light', 'Brightness and colour for both rings, and a scene for every hour of the evening.', 'The app’s light screen: ring brightness and colour scenes'],
@@ -196,17 +196,17 @@ function theApp(): Built {
   ];
   const faq: [string, string][] = [
     ['Do I need the app to use HaloWing 1200?', 'No. Every fan comes with its own remote for speed and light. The app adds more when it arrives; it is not required.'],
-    ['When will the app be available?', 'The AirBlades app is coming soon. We will announce the date, and the phones it supports, before it is released.'],
-    ['What is Miro?', 'Miro is the voice that will live inside the AirBlades app. Ask for a speed or a colour, or simply tell it how you feel, and the air and the light respond. It is coming with the app.'],
+    ['When will the app be available?', 'The Anenoid app is coming soon. We will announce the date, and the phones it supports, before it is released.'],
+    ['What is Miro?', 'Miro is the voice that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it how you feel, and the air and the light respond. It is coming with the app.'],
     ['How will the app connect to my fan?', 'We will publish how the app connects, what it needs from your home network and how it handles your data before release, alongside its privacy notice.'],
   ];
   const body = `
 <header class="page-head wrap">
   <p class="eyebrow">The app <span class="pending">Coming</span></p>
   <h1 class="page-h">Your fan, <em>in your hand.</em></h1>
-  <p class="page-lede">Every HaloWing 1200 comes with its own remote today. The AirBlades app is coming: speed and light in your hand, a fan that slows as you fall asleep, gentle air for pets, and Miro, a voice that listens for how you feel. These are real screens from the app in development.</p>
+  <p class="page-lede">Every HaloWing 1200 comes with its own remote today. The Anenoid app is coming: speed and light in your hand, a fan that slows as you fall asleep, gentle air for pets, and Miro, a voice that listens for how you feel. These are real screens from the app in development.</p>
 </header>
-<section class="app-rail" aria-label="Screens from the AirBlades app">
+<section class="app-rail" aria-label="Screens from the Anenoid app">
   <div class="wrap app-grid">${areas.map(([k, n, t, alt], i) => `
     <article class="app-card" data-reveal>
       <div class="app-phone"><img src="${r(`/img/app/${k}.webp`)}" width="368" height="796" alt="${esc(alt)}"${i < 2 ? '' : ' loading="lazy"'} decoding="async"></div>
@@ -214,13 +214,13 @@ function theApp(): Built {
     </article>`).join('')}
   </div>
 </section>
-<section class="sec miro-sec" aria-labelledby="miroH">
+<section class="sec miro-sec deep" aria-labelledby="miroH">
   <div class="wrap split">
     <div class="miro-orb" aria-hidden="true"><i></i><i></i><i></i></div>
     <div data-reveal>
       <p class="eyebrow">Miro <span class="pending">Coming</span></p>
       <h2 class="sec-h" id="miroH">Just say <em>how you feel.</em></h2>
-      <p class="sec-p">Meet Miro, the voice that will live inside the AirBlades app. Ask for a speed or a colour, or simply tell it about your day (“it’s stuffy in here”, “time to sleep”) and the air and the light respond.</p>
+      <p class="sec-p">Meet Miro, the voice that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day (“it’s stuffy in here”, “time to sleep”) and the air and the light respond.</p>
     </div>
   </div>
 </section>
@@ -232,10 +232,10 @@ function theApp(): Built {
     <div>${faqHtml(faq, 'app')}</div>
   </div>
 </section>`;
-  const app = { '@type': 'SoftwareApplication', name: 'AirBlades app', applicationCategory: 'LifestyleApplication', description: 'Companion app for the HaloWing 1200 ceiling fan (coming): speed, light, Good Night, Pet Mode and Miro voice control.', publisher: { '@type': 'Organization', name: 'AirBlades' }, screenshot: areas.map(([k]) => abs(`/img/app/${k}.webp`)) };
+  const app = { '@type': 'SoftwareApplication', name: 'Anenoid app', applicationCategory: 'LifestyleApplication', description: 'Companion app for the HaloWing 1200 ceiling fan (coming): speed, light, Good Night, Pet Mode and Miro voice control.', publisher: { '@type': 'Organization', name: 'Anenoid' }, screenshot: areas.map(([k]) => abs(`/img/app/${k}.webp`)) };
   return {
     path, title, description, llm: 'Discover', lastmod: UPDATED, images: areas.map(([k]) => `/img/app/${k}.webp`),
-    markdown: `# ${title}\n\nA remote is included with every fan. The AirBlades app (coming):\n${areas.map(([, n, t]) => `- ${n}: ${t}`).join('\n')}\n- Miro: a voice inside the app that responds to how you feel (coming).\n\n${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`,
+    markdown: `# ${title}\n\nA remote is included with every fan. The Anenoid app (coming):\n${areas.map(([, n, t]) => `- ${n}: ${t}`).join('\n')}\n- Miro: a voice inside the app that responds to how you feel (coming).\n\n${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}`,
     html: layout({ path, title, description, body, crumbs: [{ name: 'The app', path }], entry: ENTRY, schema: [webPage(path, title, description), app, faqLd(faq)] }),
   };
 }
@@ -283,7 +283,7 @@ function compare(): Built {
   </div>
   <p class="small">The same in every finish: 1200 mm sweep, brushless DC motor, two rings of light (36 + 15 LEDs), 414 mm ceiling to lowest point, 300 mm down rod, remote included. <a class="text-link" href="${r('/halowing-1200/#specs')}">Full specifications</a></p>
 </section>
-<section class="sec" aria-labelledby="roomH">
+<section class="sec deep" aria-labelledby="roomH">
   <div class="wrap">
     <p class="eyebrow">A quick guide</p>
     <h2 class="sec-h" id="roomH">Which finish <em>for which room?</em></h2>

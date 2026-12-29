@@ -1,14 +1,14 @@
 ---
-title: "HaloWing 1200 remote and the AirBlades app"
+title: "HaloWing 1200 remote and the Anenoid app"
 slug: "app-and-remote"
-description: "Every HaloWing 1200 comes with its own remote. The AirBlades app and Miro, its voice assistant, are coming. What each does, and what to expect."
+description: "Every HaloWing 1200 comes with its own remote. The Anenoid app and Miro, its voice assistant, are coming. What each does, and what to expect."
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 ---
 
-# The remote and the AirBlades app
+# The remote and the Anenoid app
 
-Every HaloWing 1200 comes with its own remote, so the fan and its light work fully from the day it is installed. The AirBlades app is coming, and will add finer control, light scenes, a night setting and a mode for pets. Miro, a voice assistant inside the app, is also coming. Neither the app nor Miro is available yet.
+Every HaloWing 1200 comes with its own remote, so the fan and its light work fully from the day it is installed. The Anenoid app is coming, and will add finer control, light scenes, a night setting and a mode for pets. Miro, a voice assistant inside the app, is also coming. Neither the app nor Miro is available yet.
 
 > **In short**
 > - **Remote:** included with every fan, for everyday control.
@@ -35,11 +35,11 @@ The remote is the everyday way to use HaloWing 1200: on and off, speed, and ligh
 2. Check the wall switch and the MCB are on.
 3. Try again from closer to the fan.
 4. Re-pair the remote as described in the manual.
-5. If it still does not respond, contact us at hello@airblades.example. <!-- CLIENT: confirm support contact and replacement remote policy -->
+5. If it still does not respond, contact us at hello@anenoid.example. <!-- CLIENT: confirm support contact and replacement remote policy -->
 
-## The AirBlades app (coming)
+## The Anenoid app (coming)
 
-The AirBlades app is in development. As planned, it has four parts.
+The Anenoid app is in development. As planned, it has four parts.
 
 **Speed.** From a whisper of air to a full breeze. Summer and Winter modes, so the fan can push air down in hot weather and turn the other way, gently, when it is cool. Breeze, Boost and Auto settings for different moods. Read more in [summer and winter modes](/journal/ceiling-fan-summer-winter-mode/).
 
@@ -53,7 +53,7 @@ We will confirm the release, the final feature list and which phones are support
 
 ## Miro (coming)
 
-Miro is the voice assistant that will live inside the AirBlades app. Ask for a speed or a colour, or simply tell it about your day, and the air and the light respond. Comfort is a feeling, not a number, and Miro is designed to understand it that way.
+Miro is the voice assistant that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day, and the air and the light respond. Comfort is a feeling, not a number, and Miro is designed to understand it that way.
 
 Miro is coming and is not yet available. <!-- CLIENT: confirm Miro languages, availability and whether it needs an internet connection -->
 

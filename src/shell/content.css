@@ -2,13 +2,14 @@
 
 /* ------------------------------------------------------------------ journal index */
 .jr-lead { padding-bottom: clamp(30px, 5vh, 60px); }
-.art-card.lead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(30px, 6vw, 90px); row-gap: 16px;
-  min-height: 0; padding: clamp(30px, 4vw, 56px); border-radius: 28px;
-  background: radial-gradient(ellipse 80% 120% at 100% 0%, color-mix(in oklab, var(--champ) 16%, transparent), transparent 60%), var(--panel); }
-.art-card.lead .eyebrow { grid-column: 1 / -1; }
-.art-card.lead h3 { grid-column: 1; font-size: clamp(34px, 3.8vw, 56px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
-.art-card.lead p { grid-column: 2; grid-row: 2; align-self: end; font-size: 16.5px; line-height: 1.7; }
-.art-card.lead .card-meta { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line); }
+.art-card.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(30px, 5vw, 80px); row-gap: 16px;
+  min-height: 0; padding: clamp(30px, 4vw, 56px); border-radius: 24px; }
+.art-card.lead .card-media { grid-column: 2; grid-row: 1 / -1; margin: 0; order: 0; }
+.art-card.lead .eyebrow, .art-card.lead h3, .art-card.lead p, .art-card.lead .card-meta { grid-column: 1; }
+.art-card.lead h3 { font-size: clamp(44px, 5vw, 84px); line-height: .9; }
+.art-card.lead p { font-size: 16.5px; line-height: 1.7; align-self: start; }
+.art-card.lead::after { font-size: clamp(200px, 20vw, 320px); right: auto; left: 30%; top: -30px; }
+@media (max-width: 980px) { .art-card.lead { grid-template-columns: 1fr; } .art-card.lead .card-media { grid-column: 1; grid-row: auto; order: -1; } }
 .art-card .eyebrow { font-size: 11px; }
 .art-card h3 { text-wrap: balance; }
 
@@ -111,3 +112,8 @@ html.jr-js .jr-cat { display: none; }
   .cta-acts { width: 100%; }
   .jr-cat a { display: inline-block; padding: 6px 0; }
 }
+
+/* article titles in the same condensed capitals as every other page title */
+.art-head h1, .art-head .page-h { font-family: var(--giant); font-weight: 400; font-style: normal; font-variation-settings: normal;
+  text-transform: uppercase; font-size: clamp(52px, 6.4vw, 112px); line-height: .9; letter-spacing: .004em; max-width: 16ch; color: var(--ivory); }
+.art-head h1 em, .art-head .page-h em { font-style: normal; color: var(--champ); }

@@ -65,4 +65,4 @@ export const lightsFor = (id: string): Light[] => LIGHT_SETS[id] ?? LIGHT_SETS.w
  * Where "Register interest" sends its email. Replace with the real address before going live.
  * (Kept as a clearly fake .example address so nothing is sent to a real person by mistake.)
  */
-export const CONTACT_EMAIL = 'hello@airblades.example';
+export const CONTACT_EMAIL = 'hello@anenoid.example';

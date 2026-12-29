@@ -1,6 +1,6 @@
 ---
 title: Shipping and delivery
-description: Where AirBlades delivers HaloWing 1200, how long delivery takes, what it costs, how installation works and what to check when your fan arrives.
+description: Where Anenoid delivers HaloWing 1200, how long delivery takes, what it costs, how installation works and what to check when your fan arrives.
 updated: 2026-12-29
 summary:
   - Enter your pincode on the product page to see whether we deliver to you and how long it takes.

@@ -4,7 +4,7 @@ slug: "ceiling-fan-size-by-room"
 description: "A 1200 mm fan suits most Indian bedrooms and living rooms of about 9 to 15 square metres. Here is how to size a fan for any room."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Buying guides"
 readingTime: "6 min"
 primaryQuery: "what size ceiling fan for my room"

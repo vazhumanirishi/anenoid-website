@@ -1,6 +1,6 @@
 ---
 title: Returns, refunds and cancellation
-description: How to cancel an order, return a HaloWing 1200, and get a refund from AirBlades, including what happens if a fan arrives damaged or faulty.
+description: How to cancel an order, return a HaloWing 1200, and get a refund from Anenoid, including what happens if a fan arrives damaged or faulty.
 updated: 2026-12-29
 summary:
   - Cancel free of charge at any time before dispatch, for a full refund.

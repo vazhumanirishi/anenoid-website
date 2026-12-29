@@ -4,7 +4,7 @@ slug: "ceiling-fan-energy-use-india"
 description: "Multiply a fan's wattage by hours of use and divide by 1,000 for units (kWh), then multiply by your tariff. A plain guide for Indian homes."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Buying guides"
 readingTime: "6 min"
 primaryQuery: "how much electricity does a ceiling fan use"
@@ -90,7 +90,7 @@ We will publish HaloWing 1200's rated wattage and any efficiency labelling when 
 - **Keep blades clean**, so the fan moves air efficiently.
 - **Choose BLDC** when replacing old fans that run for long hours.
 
-A night setting that slows the fan as the room cools saves a little electricity as well as improving sleep. The AirBlades app, which is coming, includes one called Good Night. More in our guide to [sleeping cooler with a ceiling fan](/journal/sleep-better-with-a-ceiling-fan/).
+A night setting that slows the fan as the room cools saves a little electricity as well as improving sleep. The Anenoid app, which is coming, includes one called Good Night. More in our guide to [sleeping cooler with a ceiling fan](/journal/sleep-better-with-a-ceiling-fan/).
 
 ## Is a ceiling fan cheap to run compared with an air conditioner?
 

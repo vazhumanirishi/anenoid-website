@@ -4,7 +4,7 @@ slug: "sleep-better-with-a-ceiling-fan"
 description: "Start the night on a medium speed, let the fan slow as the room cools, and keep the light off and the air indirect. How to set a fan for sleep."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Living with your fan"
 readingTime: "6 min"
 primaryQuery: "best ceiling fan setting for sleeping"
@@ -33,7 +33,7 @@ Set your ceiling fan to a medium speed as you fall asleep, then let it slow as t
 > - **Light:** warm and low before bed, then off.
 > - **Dryness:** lower speed and a glass of water help.
 > - **With AC:** a low fan speed spreads cool air and can let you set the AC warmer.
-> - The AirBlades app's Good Night setting, coming soon, slows the fan as you drift off.
+> - The Anenoid app's Good Night setting, coming soon, slows the fan as you drift off.
 
 ## Why does a fan help you sleep?
 
@@ -51,7 +51,7 @@ Try a speed for two or three nights before changing it. Comfort at night is pers
 
 Because the room cools while the fan keeps going. In many Indian cities the temperature falls through the night, reaching its lowest just before dawn. A speed that was comfortable at bedtime can be too strong by the early hours, and you wake chilly, or with a dry throat, and reach for a sheet or the remote.
 
-The answer is to reduce the speed through the night. You can do this by hand with a remote, but a fan that slows itself is easier. The AirBlades app, which is coming, includes a Good Night setting designed for this: the fan slows as you drift off, then rests until morning. Our guide to [smart ceiling fans](/journal/smart-ceiling-fans-app-voice/) explains the app's other settings.
+The answer is to reduce the speed through the night. You can do this by hand with a remote, but a fan that slows itself is easier. The Anenoid app, which is coming, includes a Good Night setting designed for this: the fan slows as you drift off, then rests until morning. Our guide to [smart ceiling fans](/journal/smart-ceiling-fans-app-voice/) explains the app's other settings.
 
 ## Which direction should the fan turn at night?
 

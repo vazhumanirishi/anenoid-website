@@ -4,7 +4,7 @@ slug: "caring-for-your-ceiling-fan"
 description: "Switch off at the wall, dust with a dry microfibre cloth, use only a little mild soap and water, and never use solvents or polish. A full care guide."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Living with your fan"
 readingTime: "6 min"
 primaryQuery: "how to clean a ceiling fan"

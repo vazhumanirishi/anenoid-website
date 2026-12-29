@@ -4,7 +4,7 @@ slug: "ceiling-fan-for-pets"
 description: "Fans help dogs and cats feel cooler only a little, so pair gentle air with shade and water. For pet birds, switch the fan off when they fly."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Living with your fan"
 readingTime: "6 min"
 primaryQuery: "ceiling fan for pets"
@@ -16,7 +16,7 @@ faq:
   - q: "Can I leave the fan on for my pet when I go out?"
     a: "A gentle speed with good ventilation, water and shade is usually sensible in warm weather. A fan alone is not enough to protect a pet from dangerous heat."
   - q: "What is Pet Mode?"
-    a: "Pet Mode is a planned feature of the AirBlades app, which is coming. It gives gentle air for pets at home, with a warning when the room gets too warm."
+    a: "Pet Mode is a planned feature of the Anenoid app, which is coming. It gives gentle air for pets at home, with a warning when the room gets too warm."
 related:
   - "smart-ceiling-fans-app-voice"
   - "sleep-better-with-a-ceiling-fan"
@@ -33,7 +33,7 @@ A ceiling fan helps dogs and cats feel a little cooler, but less than it helps p
 > - **Birds:** fan off, always, when a bird is flying free.
 > - **Heat:** a fan is not protection against dangerous temperatures.
 > - **Fur and dust:** homes with pets need more frequent fan cleaning.
-> - The AirBlades app's Pet Mode, coming soon, gives gentle air with a warning when the room gets too warm.
+> - The Anenoid app's Pet Mode, coming soon, gives gentle air with a warning when the room gets too warm.
 
 Every animal is different. If your pet is old, very young, unwell, or a short-nosed breed, ask your vet how to keep it safe in hot weather.
 
@@ -68,7 +68,7 @@ On very hot days, think about the hottest part of the house and keep pets out of
 
 ## What will Pet Mode do?
 
-Pet Mode is one of four parts of the AirBlades app, which is coming. As planned, it gives gentle air for the ones who stay home, with a warning when the room gets too warm. The idea is to make the right setting easy to choose, and to let you know when a room is becoming too hot so you can act.
+Pet Mode is one of four parts of the Anenoid app, which is coming. As planned, it gives gentle air for the ones who stay home, with a warning when the room gets too warm. The idea is to make the right setting easy to choose, and to let you know when a room is becoming too hot so you can act.
 
 We will publish full details of Pet Mode, and of the app, before release. Until then, every [HaloWing 1200](/halowing-1200/) comes with its own remote. You can read more about the app in [smart ceiling fans: what an app and voice control are really good for](/journal/smart-ceiling-fans-app-voice/).
 
@@ -99,4 +99,4 @@ Only when the bird is in its cage. A turning fan is a serious danger to a bird i
 A gentle speed with good ventilation, water and shade is usually sensible in warm weather. A fan alone is not enough to protect a pet from dangerous heat.
 
 **What is Pet Mode?**
-Pet Mode is a planned feature of the AirBlades app, which is coming. It gives gentle air for pets at home, with a warning when the room gets too warm.
+Pet Mode is a planned feature of the Anenoid app, which is coming. It gives gentle air for pets at home, with a warning when the room gets too warm.

@@ -4,7 +4,7 @@ slug: "fan-height-and-downrod"
 description: "Keep a fan's lowest point at least 2.1 m above the floor, with blades ideally 2.4 to 2.7 m up. How down rods and ceiling height decide this."
 date: 2026-12-29
 updated: 2026-12-29
-author: "AirBlades Studio"
+author: "Anenoid Studio"
 category: "Buying guides"
 readingTime: "6 min"
 primaryQuery: "how high should a ceiling fan be"

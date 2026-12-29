@@ -55,7 +55,7 @@ async function main() {
   write('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
 
   // robots: everything open, AI search and training crawlers welcome (a new brand gains from being known)
-  write('public/robots.txt', `# AirBlades: every page is public. Search engines and AI assistants are welcome.
+  write('public/robots.txt', `# Anenoid: every page is public. Search engines and AI assistants are welcome.
 User-agent: *
 Allow: /
 Disallow: /bag/
