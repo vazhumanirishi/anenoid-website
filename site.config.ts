@@ -11,7 +11,7 @@ export const SITE = {
   product: 'HaloWing 1200',
   tagline: 'The art of moving air.',
   /** The public address, with the trailing slash. Change when a custom domain is connected. */
-  url: 'https://hariramhb.github.io/airblades-website/',
+  url: 'https://www.anenoid.com/',
   locale: 'en-IN',
   lang: 'en',
   /** Used in titles: "Page · Anenoid". */
