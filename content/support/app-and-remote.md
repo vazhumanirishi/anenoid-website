@@ -53,7 +53,7 @@ We will confirm the release, the final feature list and which phones are support
 
 ## Miro (coming)
 
-Miro is the voice assistant that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day, and the air and the light respond. Comfort is a feeling, not a number, and Miro is designed to understand it that way.
+Miro is the voice assistant that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day, and the air and the light respond. Say “it’s stuffy in here” and Miro turns the fan up.
 
 Miro is coming and is not yet available. <!-- CLIENT: confirm Miro languages, availability and whether it needs an internet connection -->
 

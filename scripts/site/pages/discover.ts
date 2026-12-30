@@ -47,7 +47,7 @@ function finishes(): Built {
   const body = `
 <header class="page-head wrap">
   <h1 class="page-h">Eight finishes. <em>Pick one.</em></h1>
-  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three light colours we suggest for it. The light itself can be any colour.</p>
+  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one pairing of two, from the ceiling canopy to the tip of every blade, with three light colours we suggest for it. The light itself can be any colour.</p>
 </header>
 ${index}
 <div class="fin-rows">${rows}</div>
@@ -76,7 +76,7 @@ function light(): Built {
   const body = `
 <header class="page-head wrap">
   <h1 class="page-h">Two rings of <em>soft light.</em></h1>
-  <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. The light can be any colour: any colour you like, picked on a colour wheel or from 22 named shades, plus 12 scenes and 18 effects in the app. Below are a few colours that suit each finish.</p>
+  <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. The light can be any colour: pick one on a colour wheel or from 22 named shades, or play one of 12 scenes and 18 effects in the app. Below are a few colours that suit each finish.</p>
 </header>
 <section class="glow-stage" aria-labelledby="tryH">
   <div class="wrap split">

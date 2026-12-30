@@ -61,7 +61,7 @@ These wattages are examples to show the method, not figures for any particular f
 
 Multiply the units by your tariff per unit. Your electricity bill shows the rate you pay. In most Indian states, domestic tariffs are charged in slabs: the first block of units each month is cheaper, and the rate rises as your total use goes up. There may also be fixed charges and duties.
 
-Because of slabs, the honest way to think about a fan's cost is at your highest slab rate, since cutting a few units off your bill usually removes the most expensive ones first.
+Because of slabs, the fair way to think about a fan's cost is at your highest slab rate, since cutting a few units off your bill usually removes the most expensive ones first.
 
 For example, at an illustrative rate of ₹7 per unit, the 30 W fan above costs about ₹63 a month on a 10-hour day, while the 75 W fan costs about ₹158. Your own figures will differ with your state, your slab and your hours.
 

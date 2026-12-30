@@ -50,7 +50,7 @@ In our experience, four kinds of feature tend to last.
 
 **Modes for the season.** Fans can turn the other way in cooler weather to move warm air down from the ceiling gently. Having that as a clear mode, rather than a hidden switch on the motor, means people actually use it. More on this in [summer and winter modes](/journal/ceiling-fan-summer-winter-mode/).
 
-**Care for others.** Air for a pet at home alone, or a gentle setting for a child's room, are things an app can handle thoughtfully.
+**Care for others.** Air for a pet at home alone, or a gentle setting for a child's room, are things an app can handle well.
 
 ## Which features are less useful than they sound?
 

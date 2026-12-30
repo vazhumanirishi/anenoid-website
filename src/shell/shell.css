@@ -64,7 +64,7 @@ body.menu-open .nav { transform: none !important; opacity: 1 !important; pointer
 .menu.on { opacity: 1; }
 .menu-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 110px var(--pad) 34px; overflow-y: auto; }
 .menu nav { display: grid; gap: 6px; }
-.menu nav a { font: 300 clamp(40px, 11vw, 64px)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; text-decoration: none; opacity: 0; transform: translateY(24px);
+.menu nav a { font: 400 clamp(40px, 11vw, 64px)/1.06 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; text-decoration: none; opacity: 0; transform: translateY(24px);
   transition: opacity .6s var(--out) calc(var(--i) * 55ms + 80ms), transform .7s var(--out) calc(var(--i) * 55ms + 80ms); }
 .menu.on nav a { opacity: 1; transform: none; }
 .menu-foot { display: grid; gap: 18px; margin-top: 40px; }
@@ -372,46 +372,46 @@ html.pt-in body::before { content: ''; position: fixed; inset: 0; z-index: 95; b
 .closer .pill { text-decoration: none; }
 .closer .closer-giant { perspective: 1500px; }
 
-/* ------------------------------------------------------------ typography: "Reading Room"
-   Anton capitals    = names: the hero word, each page's title in its colour band, finish and product names.
-   Newsreader        = the voice: section headings (light, with an italic accent), card titles, ledes and long reading;
-                       its optical sizes give a fine display cut large and a sturdy text cut small.
-   Archivo, narrowed = the quiet machinery: eyebrows, buttons, spec figures (a small, calm echo of the Anton hero).
-   Archivo           = body text and controls.  Fraunces italic is kept for the Anenoid wordmark alone.          */
+/* ------------------------------------------------------------ typography: "Maison"
+   Two families, one voice.
+   Bodoni Moda (high-contrast, optical sizes) = everything that speaks: headings, the italic accent in every heading,
+                 ledes, product and part names, figures, and the Anenoid wordmark in italic.
+   Jost (geometric, Futura's line)            = everything that works: body text, buttons, nav, labels, small caps.
+   Anton stays only where the brand shouts in colour: the hero's giant extruded word and the finish-card names. */
 :root {
-  --h2: 300 clamp(38px, 4.8vw, 74px)/1.04 var(--serif);
-  --h3: 400 clamp(22px, 1.9vw, 27px)/1.2 var(--serif);
-  --h4: 400 19px/1.3 var(--serif);
+  --h2: 400 clamp(38px, 4.6vw, 72px)/1.02 var(--serif);
+  --h3: 500 clamp(22px, 1.9vw, 27px)/1.18 var(--serif);
+  --h4: 500 19px/1.28 var(--serif);
 }
 body { font-feature-settings: 'kern'; }
 body.sub .sec-h, body.sub .faq-gh, body.sub .art-head .page-h, body.sub .art-head h1, .lux-h {
-  font: var(--h2); font-optical-sizing: auto; letter-spacing: -.018em; text-transform: none; max-width: 17ch; text-wrap: balance; }
+  font: var(--h2); font-optical-sizing: auto; letter-spacing: -.022em; text-transform: none; max-width: 17ch; text-wrap: balance; }
 body.sub .art-head .page-h, body.sub .art-head h1 { font-size: clamp(40px, 5.2vw, 80px); max-width: 18ch; color: var(--ivory); }
 body.sub .faq-gh { font-size: clamp(30px, 3vw, 44px); line-height: 1.08; }
-body.sub .sec-h em, body.sub .faq-gh em, body.sub .art-head .page-h em, body.sub .prose h2 em, .lux-h em { font-style: italic; font-weight: 300; letter-spacing: -.01em; color: var(--champ); }
+body.sub .sec-h em, body.sub .faq-gh em, body.sub .art-head .page-h em, body.sub .prose h2 em, .lux-h em { font-style: italic; font-weight: 400; letter-spacing: -.012em; color: var(--champ); }
 body.sub .prose h2 { font: 400 clamp(27px, 2.5vw, 36px)/1.16 var(--serif); font-optical-sizing: auto; letter-spacing: -.014em; text-transform: none; margin-top: 2.1em; }
-body.sub .prose h3 { font: 600 17px/1.4 var(--sans); letter-spacing: 0; }
+body.sub .prose h3 { font: 500 19px/1.35 var(--serif); letter-spacing: -.005em; }
 body.sub .card-l h3, body.sub .ab-list h3, body.sub .app-card h2, body.sub .jr-cat-h, body.sub .nf-links b, body.sub .bag-head h2 {
   font: var(--h3); font-optical-sizing: auto; letter-spacing: -.008em; text-transform: none; }
-body.sub .art-card.lead h3 { font-size: clamp(34px, 3.6vw, 54px); line-height: 1.06; letter-spacing: -.018em; font-weight: 300; }
+body.sub .art-card.lead h3 { font-size: clamp(34px, 3.6vw, 54px); line-height: 1.04; letter-spacing: -.02em; font-weight: 400; }
 body.sub .parts h3, body.sub .glow-grid b, body.sub .strip b, body.sub .trio figcaption b, body.sub .box-list b, body.sub .next b, body.sub .cmp thead a {
   font: var(--h4); font-optical-sizing: auto; text-transform: none; }
-body.sub .price b { font: 300 34px/1.05 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; text-transform: none; }
-/* figures: narrow Archivo, equal widths, so 1200 / 414 / 300 line up and read like the hero's quiet cousin */
-body.sub .facts b { font: 500 clamp(44px, 4.2vw, 62px)/.92 var(--sans); font-stretch: 75%; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
-body.sub .facts b small { font-size: .34em; font-stretch: 90%; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-left: .2em; color: var(--champ); }
+body.sub .price b { font: 400 34px/1.05 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; text-transform: none; }
+/* figures: Bodoni's lining numerals, large and fine, so 1200 / 414 / 300 read like a watch dial */
+body.sub .facts b { font: 400 clamp(46px, 4.4vw, 66px)/.92 var(--serif); font-optical-sizing: auto; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+body.sub .facts b small { font: 500 .3em/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-left: .2em; color: var(--champ); }
 .facts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 .facts:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
 body.sub .spec-t td, body.sub .spec-t th, body.sub table { font-variant-numeric: tabular-nums lining-nums; }
-.menu nav a { font: 300 clamp(40px, 11vw, 64px)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; text-transform: none; }
+.menu nav a { font: 400 clamp(40px, 11vw, 64px)/1.06 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; text-transform: none; }
 /* reading */
-body.sub .eyebrow, body.sub .card-l .eyebrow { font: 600 12px/1.3 var(--sans); font-stretch: 80%; letter-spacing: .18em; text-transform: uppercase; }
-body.sub .page-lede, body.sub .page-lede p, body.sub .closer-p { font-family: var(--serif); font-weight: 350; font-optical-sizing: auto; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; }
-body.sub .sec-p { font-size: 16.5px; line-height: 1.72; }
+body.sub .eyebrow, body.sub .card-l .eyebrow { font: 500 12px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+body.sub .page-lede, body.sub .page-lede p, body.sub .closer-p { font-family: var(--serif); font-weight: 400; font-optical-sizing: auto; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; }
+body.sub .sec-p { font-size: 17px; line-height: 1.7; font-weight: 400; }
 body.sub .prose p, body.sub .prose li { font: 400 19px/1.7 var(--serif); font-optical-sizing: auto; }
 body.sub .prose { max-width: 66ch; }
 body.sub .faq summary { font: 500 16.5px/1.45 var(--sans); }
-.btn, .pill-t, .nav-buy, .lux-btn { font-family: var(--sans); font-weight: 600; font-stretch: 90%; letter-spacing: .01em; }
+.btn, .pill-t, .nav-buy, .lux-btn { font-family: var(--sans); font-weight: 500; letter-spacing: .04em; }
 @media (max-width: 760px) {
   body.sub .eyebrow { font-size: 11px; }
   body.sub .prose p, body.sub .prose li { font-size: 18px; line-height: 1.65; }

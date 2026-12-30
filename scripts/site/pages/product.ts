@@ -69,7 +69,7 @@ export function productPages(): Built[] {
   const finishesJson = JSON.stringify(FINISHES.map((f) => ({ id: f.id, name: f.name, line: f.line, blades: f.blades, body: f.body, lights: lightsFor(f.id).map((l) => [l.name, l.hex]) })));
 
   const gallery = `<div class="gal" id="gal" aria-roledescription="gallery" aria-label="Pictures of HaloWing 1200">
-      <div class="gal-main" data-fan="spin:0 light:0" data-fan-range=".pdp" data-fan-seq="pitch:12 yaw:22 light:0 day:1 | pitch:34 yaw:12 light:1 day:.6 upper:.6 | s:.92 pitch:84 yaw:30 light:1 day:.3 upper:.9 | s:.95 pitch:3 yaw:-28 light:.6 day:.9 upper:.5">
+      <div class="gal-main" data-fan="spin:0 light:0" data-fan-range=".pdp" data-fan-seq-range=".views" data-fan-clip data-fan-seq="pitch:12 yaw:22 light:0 day:1 | pitch:34 yaw:12 light:1 day:.6 upper:.6 | s:.92 pitch:84 yaw:30 light:1 day:.3 upper:.9 | s:.95 pitch:3 yaw:-28 light:.6 day:.9 upper:.5">
         ${VIEWS.map((v, i) => `<figure class="gal-slide${i === 0 ? ' on' : ''}" data-view="${v.v}"><img src="${r(img(f0.id, v.v))}" srcset="${r(img(f0.id, v.v, true))} ${v.w / 2}w, ${r(img(f0.id, v.v))} ${v.w}w" sizes="(max-width: 980px) 100vw, 56vw" width="${v.w}" height="${v.h}" alt="${esc(v.alt(f0.name))}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></figure>`).join('')}
         <div class="gal-count" aria-hidden="true"><b id="galN">1</b> / ${VIEWS.length}</div>
         <button class="gal-arrow prev" type="button" data-gal="-1" aria-label="Previous picture">${ICON.arrow}</button>
@@ -124,7 +124,7 @@ export function productPages(): Built[] {
 <section class="pdp wrap" aria-labelledby="pdpTitle">
   ${gallery}
   <div class="buy" id="buy">
-    <h1 class="buy-h" id="pdpTitle">HaloWing 1200</h1>
+    <h1 class="buy-h" id="pdpTitle">HaloWing <em>1200</em></h1>
     <p class="buy-promise">A BLDC ceiling fan with two rings of soft light, in eight finishes.</p>
     ${priceBlock}
     <fieldset class="sws" aria-describedby="swName">
@@ -146,6 +146,13 @@ export function productPages(): Built[] {
       <p class="pin-out small" id="pinOut" aria-live="polite"></p>
     </form>
     <ul class="trust">${trust.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>
+    <!-- the four views: as each passes, the fan in the gallery (which stays in view) turns to it -->
+    <ol class="views" aria-label="Ways to look at it">
+      <li data-view-i="0"><b>From the side</b><span>The canopy, the 300 mm rod and three sculpted blades, in one finish.</span></li>
+      <li data-view-i="1"><b>From the sofa</b><span>Look up and the lower ring is lit beneath the blades.</span></li>
+      <li data-view-i="2"><b>Straight up</b><span>Both rings on: light for the room below, a glow on the ceiling above.</span></li>
+      <li data-view-i="3"><b>Up close</b><span>The body that keeps the brushless motor out of sight.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -155,13 +162,14 @@ export function productPages(): Built[] {
   <div class="wrap split">
     <div data-reveal>
       <h2 class="sec-h" id="ovH">Quiet air, <em>soft light,</em> one clean line.</h2>
-      <p class="sec-p">HaloWing 1200 turns on a brushless DC motor kept out of sight inside its body, so all you see is form: a slender canopy and rod, three sculpted blades, and two thin rings that glow when the evening comes. Every part shares one finish, chosen from eight, from the ceiling to the blade tips.</p>
+      <p class="sec-p">HaloWing 1200 turns on a brushless DC motor kept out of sight inside its body, so all you see is form: a slender canopy and rod, three sculpted blades, and two thin rings that glow when the evening comes.</p>
       <p class="sec-p"><a class="text-link" href="${r('/design/')}">The design, part by part</a></p>
     </div>
-    <figure class="pic" data-reveal data-fan="pitch:22 yaw:30 spin:.22 light:.25"><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
+    <figure class="pic" data-reveal data-fan="pitch:22 yaw:30 spin:.22 light:.25" data-fan-clip><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
+<div class="runway deep-run" data-runway>
 <section class="sec deep" id="light" aria-labelledby="liH">
   <div class="wrap split room-split">
     <!-- a real living room at dusk; the fan hangs from its ceiling and, as you scroll, both rings come on:
@@ -169,15 +177,16 @@ export function productPages(): Built[] {
     <figure class="room" data-lit>
       <img class="room-eve" src="${r('/img/room/living-eve-sm.webp')}" srcset="${r('/img/room/living-eve-sm.webp')} 960w, ${r('/img/room/living-eve.webp')} 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1281" alt="A living room at dusk with HaloWing 1200 on the ceiling, its lights off" loading="eager" decoding="async">
       <img class="room-lit" src="${r('/img/room/living-lit-sm.webp')}" srcset="${r('/img/room/living-lit-sm.webp')} 960w, ${r('/img/room/living-lit.webp')} 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1281" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <span class="room-fan" data-fan="pitch:6 yaw:20 spin:.3 light:0 upper:0 day:.35" data-fan-seq="light:0 upper:0 | light:1 upper:1 | light:1 upper:1"></span>
+      <span class="room-fan" data-fan-range=".runway" data-fan-clip=".room" data-fan="pitch:6 yaw:20 spin:.3 light:0 upper:0 day:.35" data-fan-seq="light:0 upper:0 | light:1 upper:1 | light:1 upper:1"></span>
     </figure>
     <div data-reveal>
       <h2 class="sec-h" id="liH">Light for the room, <em>and for the ceiling.</em></h2>
-      <p class="sec-p">A lower ring of 36 LEDs lights the room beneath the blades. An upper ring of 15 LEDs washes the ceiling with a soft glow, so the room feels taller at night. Warm white to unwind, cool white to read, or any colour you like, picked on a colour wheel or from 22 named shades, plus 12 scenes and 18 effects in the app.</p>
+      <p class="sec-p">A lower ring of 36 LEDs lights the room beneath the blades. An upper ring of 15 LEDs washes the ceiling with a soft glow, so the room feels taller at night. The light can be warm white, cool white or any colour you pick in the app, which also has 12 scenes and 18 effects.</p>
       <p class="sec-p"><a class="text-link" href="${r('/light/')}">See the light in every finish</a></p>
     </div>
   </div>
 </section>
+</div>
 
 <!-- In the box: the fan glides down from the light and comes apart as you scroll, each part named -->
 <section class="inside lux pinside" id="box" aria-labelledby="boxH" data-fan="pitch:10 yaw:25 spin:0 light:.45 upper:.35 day:.8" data-fan-pose="x:-.36 y:-.02 s:1.05" data-fan-pose-m="x:-.38 y:.16 s:1.25" data-fan-explode>

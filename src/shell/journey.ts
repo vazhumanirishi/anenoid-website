@@ -53,6 +53,8 @@ interface Scene {
   explode: boolean;
   /** attitudes to turn through as the scene's range scrolls by (data-fan-seq="a | b | c") */
   seq: Partial<Pose>[] | null;
+  /** scroll positions over which the sequence plays (data-fan-seq-range), else yIn..yOut */
+  seqIn: number; seqOut: number;
   labels: HTMLLIElement[];
   svg: SVGSVGElement | null;
   top: number;
@@ -106,7 +108,8 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
       const sl = (el.dataset.fanSlot ?? '').split(':');
       // a scene can take its timing from an ancestor (data-fan-range="section"): the gallery's sticky
       // frame holds the fan while the whole buy section scrolls past
-      const rangeEl = (el.dataset.fanRange ? el.closest<HTMLElement>(el.dataset.fanRange) : null) ?? el;
+      const sel = el.dataset.fanRange;
+      const rangeEl = (sel ? el.closest<HTMLElement>(sel) ?? document.querySelector<HTMLElement>(sel) : null) ?? el;
       const r = rangeEl.getBoundingClientRect();
       const top = r.top + sy, h = r.height, cy = top + h / 2;
       let yIn = cy - 0.62 * vh, yOut = cy - 0.38 * vh;
@@ -120,6 +123,12 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
         pin: el.querySelector<HTMLElement>('[data-fan-pin]'),
         explode: el.hasAttribute('data-fan-explode'),
         seq: el.dataset.fanSeq ? el.dataset.fanSeq.split('|').map((x) => parse(x)) : null,
+        ...(() => {
+          const q = el.dataset.fanSeqRange ? document.querySelector<HTMLElement>(el.dataset.fanSeqRange) : null;
+          if (!q) return { seqIn: Math.max(0, yIn), seqOut: Math.max(1, yOut) };
+          const qr = q.getBoundingClientRect(), qt = qr.top + sy;
+          return { seqIn: qt - 0.75 * vh, seqOut: Math.max(qt - 0.75 * vh + 1, qt + qr.height - 0.55 * vh) };
+        })(),
         // labels may have been lifted out to a layer above the fan; they name their scene with data-of
         labels: [...document.querySelectorAll<HTMLLIElement>(`[data-labels][data-of="${el.id}"] li`), ...el.querySelectorAll<HTMLLIElement>('[data-labels]:not([data-of]) li')],
         svg: document.querySelector<SVGSVGElement>(`svg[data-labels-svg][data-of="${el.id}"]`) ?? el.querySelector<SVGSVGElement>('svg[data-labels-svg]'),
@@ -139,7 +148,7 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     if (s.seq && s.seq.length > 1) {
       const n = s.seq.length - 1;
       const held = s.el.dataset.fanAt;
-      const k = held !== undefined ? Number(held) : clamp((scrollY - s.yIn) / Math.max(1, s.yOut - s.yIn)) * n;
+      const k = held !== undefined ? Number(held) : clamp((scrollY - s.seqIn) / Math.max(1, s.seqOut - s.seqIn)) * n;
       const i = Math.min(n - 1, Math.floor(k)), f = smooth(clamp(k - i));
       const A = { ...BASE, ...att, ...s.seq[i] }, B = { ...BASE, ...att, ...s.seq[i + 1] };
       for (const key of NUM) p[key] = A[key] + (B[key] - A[key]) * f;
@@ -196,7 +205,7 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
   }
 
   /** The pose for this scroll position, and which scene leads (for the finish). */
-  function poseAt(y: number): { p: Pose | null; lead: number; a?: number } {
+  function poseAt(y: number): { p: Pose | null; lead: number; a?: number; also?: number; t?: number } {
     const vh = innerHeight, n = scenes.length;
     if (!n) return { p: null, lead: -1 };
     if (isPhone()) return phonePose();
@@ -218,7 +227,7 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
         const gap = b.yIn - a.yOut;
         if (gap <= 1.3 * vh) {
           const t = smooth(clamp((y - a.yOut) / gap));
-          return { p: mix(live(a), live(b), t), lead: t < 0.5 ? i : i + 1 };
+          return { p: mix(live(a), live(b), t), lead: t < 0.5 ? i : i + 1, also: t < 0.5 ? i + 1 : i, t };
         }
         if (y < a.yOut + fly) return { p: mix(live(a), away(live(a), 1), smooth(clamp((y - a.yOut) / fly))), lead: i };
         if (y > b.yIn - fly) return { p: mix(away(live(b), -1), live(b), smooth(clamp((y - (b.yIn - fly)) / fly))), lead: i + 1 };
@@ -232,7 +241,7 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
   let shown = true;
   function frame() {
     if (!fan) return;
-    const { p, lead, a = 1 } = poseAt(scrollY);
+    const { p, lead, a = 1, also, t: glide } = poseAt(scrollY);
     current = lead;
     const want = (scenes[lead]?.el.dataset.fanFinish as FinishId | undefined) || pageFinish;
     if (want !== worn) { worn = want; fan.setFinish(want); }
@@ -248,11 +257,36 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     drawLabels(scenes[lead], p.explode * a);
     // the scene holding the fan hides its still; every other scene keeps its picture, so no frame is left empty
     const near = scenes[lead] && (() => { const r = scenes[lead].el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })();
-    scenes.forEach((sc, i) => sc.el.classList.toggle('is-host', i === lead && !!near && a > 0.3));
+    // ...and while it glides between two pictures, neither shows its still, so the fan is never seen twice
+    scenes.forEach((sc, i) => sc.el.classList.toggle('is-host', (i === lead && !!near && a > 0.3) || (i === also && !!p)));
+    clipTo(lead, also, glide);
   }
 
   /** Part labels for a scene that takes the fan apart: a line from each part to its name. */
   let labelled: Scene | null = null;
+  /** Once it has landed in a picture that asks for it (data-fan-clip), the fan is cut to that picture's frame,
+      so it sits inside it; the cut eases open as it glides out to the next scene. */
+  function clipTo(lead: number, also: number | undefined, glide: number | undefined) {
+    const frameOf = (i: number | undefined) => {
+      const el = i === undefined ? null : scenes[i]?.el;
+      if (!el || !el.hasAttribute('data-fan-clip')) return null;
+      return (el.dataset.fanClip ? el.closest<HTMLElement>(el.dataset.fanClip) : null) ?? el;
+    };
+    const A = frameOf(lead);
+    let c = A ? 1 : 0;
+    if (also !== undefined && glide !== undefined) {
+      // gliding: the scene we lead holds the cut only as much as we are in it
+      const lead_is_from = also > lead; // lead is the earlier scene while t < .5
+      c = A ? (lead_is_from ? 1 - glide : glide) : 0;
+      c = smooth(clamp((c - 0.5) * 2 + 0.5));
+    }
+    if (!A || c < 0.02 || isPhone()) { if (canvas.style.clipPath) canvas.style.clipPath = ''; return; }
+    const r = A.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+    const rad = parseFloat(getComputedStyle(A).borderTopLeftRadius) || 0;
+    const big = 0; // fully open
+    const k = (v: number) => (v * c + big * (1 - c)).toFixed(1);
+    canvas.style.clipPath = `inset(${k(Math.max(0, r.top))}px ${k(Math.max(0, vw - r.right))}px ${k(Math.max(0, vh - r.bottom))}px ${k(Math.max(0, r.left))}px round ${k(rad)}px)`;
+  }
   const SIDE: Record<string, number> = { canopy: -1, upper: -1, lower: -1, rod: 1, motor: 1, blade: 1 };
   function drawLabels(sc: Scene | undefined, on: number) {
     if (labelled && (labelled !== sc || on < 0.01)) {

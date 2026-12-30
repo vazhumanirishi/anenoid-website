@@ -37,7 +37,11 @@ const pickView = (i: number) => {
   show(i);
   if (document.body.classList.contains('jfan-on')) { galMain.dataset.fanAt = String(at); heldAt = scrollY; }
 };
-galMain.addEventListener('fanview', (e) => { if (galMain.dataset.fanAt === undefined) show((e as CustomEvent<number>).detail); });
+const viewItems = $$<HTMLElement>('.views li');
+const markView = (i: number) => viewItems.forEach((li, k) => li.classList.toggle('is-on', k === i));
+markView(0);
+galMain.addEventListener('fanview', (e) => { const v = (e as CustomEvent<number>).detail; markView(v); if (galMain.dataset.fanAt === undefined) show(v); });
+viewItems.forEach((li, k) => li.addEventListener('click', () => { pickView(k); markView(k); }));
 addEventListener('scroll', () => { if (galMain.dataset.fanAt !== undefined && Math.abs(scrollY - heldAt) > 80) delete galMain.dataset.fanAt; }, { passive: true });
 thumbs.forEach((t) => t.addEventListener('click', () => pickView(Number(t.dataset.to))));
 $$('[data-gal]').forEach((b) => b.addEventListener('click', () => pickView(at + Number(b.dataset.gal))));
@@ -166,4 +170,19 @@ mountControl(document.querySelector<HTMLElement>('#app'), reduce);
 {
   const f0 = FINISHES.find((x) => x.id === (new URLSearchParams(location.search).get('finish') ?? 'midnight')) ?? FINISHES[0];
   tintScreens(f0.a);
+}
+
+// runways: a section holds still while its scene plays (the gallery turns, the room lights up), then the page moves on.
+// it sits centred under the nav when it fits the screen, else pinned by its bottom edge so its controls stay in view
+{
+  const runs = [...document.querySelectorAll<HTMLElement>('[data-runway]')];
+  const fit = () => runs.forEach((run) => {
+    const sec = run.firstElementChild as HTMLElement | null;
+    if (!sec) return;
+    const nav = 76, h = sec.offsetHeight, vh = innerHeight;
+    run.style.setProperty('--stick', `${h <= vh - nav ? nav + (vh - nav - h) / 2 : vh - h}px`);
+  });
+  fit();
+  addEventListener('resize', fit);
+  new ResizeObserver(fit).observe(document.body);
 }

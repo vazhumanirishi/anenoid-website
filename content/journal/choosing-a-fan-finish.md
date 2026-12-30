@@ -77,7 +77,7 @@ Stand in the doorway and list the three strongest materials you see. Perhaps tea
 - If there is metal in the room, in lamps, handles or frames, repeat its tone. Brass with brass, black with black, steel with Graphite.
 - If the room is mostly painted surfaces and textiles, take your cue from the wall colour. Sage and clay suit Chalk White; mocha and mushroom suit Champagne; pale grey suits Ink Blue & Champagne.
 
-Repeating a material once is enough. A brass fan in a room with brass lamps looks considered. A brass fan, brass lamps, brass mirror and brass tables can look like a showroom.
+Repeating a material once is enough. A brass fan in a room with brass lamps looks deliberate. A brass fan, brass lamps, brass mirror and brass tables can look like a showroom.
 
 ## How do matte, satin and metallic finishes differ?
 

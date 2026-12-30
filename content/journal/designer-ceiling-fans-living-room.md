@@ -10,7 +10,7 @@ readingTime: "7 min"
 primaryQuery: "designer ceiling fan for living room"
 faq:
   - q: "What makes a ceiling fan a designer fan?"
-    a: "Considered proportions, finishes chosen to work with interiors, careful details such as hidden motors and fixings, and a light designed as part of the whole rather than added on."
+    a: "Good proportions, finishes chosen to work with interiors, careful details such as hidden motors and fixings, and a light designed as part of the whole rather than added on."
   - q: "What size fan suits a living room?"
     a: "A 1200 mm fan suits most living rooms up to about 15 square metres. Larger or L-shaped rooms often look and feel better with two fans."
   - q: "Should a living-room fan have a light?"
@@ -45,7 +45,7 @@ A fan chosen only for airflow can work well and still look like an appliance. A 
 
 Look at the fan from below, because that is the view you will live with. From a showroom shelf or a product photo taken from the side, many fans look elegant. From underneath, some show a bulky motor housing, visible screws or a clutter of brackets.
 
-Signs of considered design:
+Signs of good design:
 
 - **A compact, quiet body**, with the motor hidden rather than displayed.
 - **Blades with shape**, not flat strips of metal. Sculpted blades catch light and look intentional.
@@ -95,7 +95,7 @@ If you can, see the finish in person. Pictures on our site are computer images o
 ## Frequently asked questions
 
 **What makes a ceiling fan a designer fan?**
-Considered proportions, finishes chosen to work with interiors, careful details such as hidden motors and fixings, and a light designed as part of the whole rather than added on.
+Good proportions, finishes chosen to work with interiors, careful details such as hidden motors and fixings, and a light designed as part of the whole rather than added on.
 
 **What size fan suits a living room?**
 A 1200 mm fan suits most living rooms up to about 15 square metres. Larger or L-shaped rooms often look and feel better with two fans.
