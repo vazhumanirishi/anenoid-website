@@ -265,14 +265,6 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<div class="sticky-buy" id="stickyBuy" aria-hidden="true">
-  <div class="wrap sb-in">
-    <span class="sb-dot" id="sbDot" style="--sw:${bladeHex[f0.id]}"></span>
-    <span class="sb-t"><b>HaloWing 1200</b><span id="sbName">${esc(f0.name)}</span></span>
-    <span class="sb-p">${priced ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(COMMERCE.price!) : 'Price on launch'}</span>
-    <button class="btn sm" type="button" data-add="${f0.id}" id="sbAdd" tabindex="-1">${priced ? 'Add to bag' : 'Reserve'}</button>
-  </div>
-</div>
 <script type="application/json" id="finishData">${finishesJson.replace(/</g, '\\u003c')}</script>`;
 
   // structured data: the group and its eight variants; offers only once a real price exists

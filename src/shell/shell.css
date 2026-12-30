@@ -44,11 +44,10 @@ body.locked { overflow: hidden; }
 .nav-links a:hover::after, .nav-links a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
 .nav-links a[aria-current] { opacity: 1; }
 .nav-acts { justify-self: end; display: flex; align-items: center; gap: 6px; }
-.nav-buy { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid color-mix(in oklab, currentColor 38%, transparent); font: 500 13.5px/1 var(--sans); text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }
-.nav-buy:hover { background: currentColor; }
-.nav-buy:hover { color: var(--w); }
-body.sub .nav-buy:hover { color: var(--ink); }
-body.sub .nav.on-world .nav-buy:hover { color: var(--w); }
+.nav-buy { display: inline-flex; align-items: center; height: 42px; padding: 0 22px; border-radius: 99px; border: 1px solid transparent; background: var(--a); color: #fff; font: 500 13.5px/1 var(--sans); text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 26px -14px color-mix(in oklab, var(--a) 80%, transparent); transition: transform .45s var(--out), background-color .3s, box-shadow .5s var(--out); }
+.nav-buy:hover { transform: translateY(-1px); background: color-mix(in oklab, var(--a), #fff 14%); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 16px 34px -14px color-mix(in oklab, var(--a) 85%, transparent); }
+.nav-buy:active { transform: translateY(0) scale(.98); }
 .bag-btn, .menu-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; transition: background-color .3s; }
 .bag-btn:hover, .menu-btn:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
 .bag-btn svg, .menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -56,7 +55,15 @@ body.sub .nav.on-world .nav-buy:hover { color: var(--w); }
 .bag-count.has { transform: scale(1); }
 .menu-btn { display: none; }
 body.sub .nav { color: var(--navc, var(--d)); transition: transform .6s var(--out), color .4s, opacity .4s, background-color .5s; }
-body.sub .nav.is-solid { background: color-mix(in oklab, var(--navbg, var(--ink)) 84%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 color-mix(in oklab, currentColor 12%, transparent); }
+/* the header, once the page moves under it: a clear liquid-glass plate floating just inside the page edges.
+   The page shows through, softly blurred and brightened, with a bright rim on top and a faint one below. */
+.nav::before { content: ''; position: absolute; z-index: -1; inset: 8px calc(var(--pad) * .5); border-radius: 22px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%, rgba(255,255,255,.1)), color-mix(in oklab, var(--navbg, var(--p)) 60%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.06); backdrop-filter: blur(18px) saturate(1.9) brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.22), 0 12px 32px -18px rgba(20,10,40,.45);
+  transition: opacity .45s var(--out); }
+.nav.is-solid::before { opacity: 1; }
+body.sub .nav.is-solid { background: transparent; box-shadow: none; }
 body.menu-open .nav { transform: none !important; opacity: 1 !important; pointer-events: auto !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--x) !important; }
 
 /* mobile menu: a full screen of large serif links */
@@ -440,3 +447,4 @@ html body.sub .prose thead th { background: color-mix(in oklab, var(--w) 7%, #ff
 html body.sub .prose tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 620px) { html body.sub .prose table { display: block; max-width: 100%; width: 100%; overflow-x: auto; } html body.sub .prose th, html body.sub .prose td { padding: 12px 14px; } }
 .wrap.article > * { min-width: 0; }
+body.menu-open .nav::before { opacity: 0; }

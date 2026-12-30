@@ -1,4 +1,4 @@
-/** The product page: finish swatches drive every picture, the URL and the buy buttons; gallery; quantity; pincode; sticky bar. */
+/** The product page: finish swatches drive every picture, the URL and the buy buttons; gallery; quantity; pincode */
 import '../styles.css';
 import '../shell/shell.css';
 import '../shell/content.css';
@@ -69,8 +69,6 @@ function setFinish(id: string, push = true) {
   $('#swLine').textContent = f.line;
   $('#lightDots').innerHTML = f.lights.map(([n, c]) => `<i style="--c:${c}" title="${n}"></i>`).join('');
   $('#lightNames').textContent = `Suggested: ${f.lights.map(([n]) => n).join(', ')}`;
-  $('#sbName').textContent = f.name;
-  $('#sbDot').style.setProperty('--sw', BLADE[f.id]);
   $$<HTMLElement>('[data-add]').forEach((b) => (b.dataset.add = f.id));
   // the pictures: big slides, thumbnails and the section images
   for (const s of slides) {
@@ -136,19 +134,6 @@ $$<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', 
       out.textContent = `Delivers to ${v} in ${metro ? COMMERCE.delivery.metro : COMMERCE.delivery.rest}.`;
     }
   });
-}
-
-/* ---------------------------------------------------------------- sticky buy bar: when the buy box leaves the screen */
-{
-  const bar = $('#stickyBuy'), btn = $('#addBtn');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => {
-      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
-      bar.classList.toggle('on', on);
-      bar.setAttribute('aria-hidden', String(!on));
-      $('#sbAdd').tabIndex = on ? 0 : -1;
-    }).observe(btn);
-  }
 }
 
 // the app chapter: the phone's screen follows the step you are reading
