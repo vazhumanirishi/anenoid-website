@@ -225,7 +225,8 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
       }
       if (y < b.yIn) {
         const gap = b.yIn - a.yOut;
-        if (gap <= 1.3 * vh) {
+        // a scene marked data-fan-leave lets the fan fly off rather than glide on over the text below it
+        if (gap <= 1.3 * vh && !a.el.hasAttribute('data-fan-leave')) {
           const t = smooth(clamp((y - a.yOut) / gap));
           return { p: mix(live(a), live(b), t), lead: t < 0.5 ? i : i + 1, also: t < 0.5 ? i + 1 : i, t };
         }

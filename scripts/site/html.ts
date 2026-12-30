@@ -149,7 +149,7 @@ function withBand(crumbs: string, body: string): string {
   const m = body.match(/^\s*(<(header|section) class="page-head[^"]*"[^>]*>[\s\S]*?<\/\2>)/);
   if (!m) return crumbs + body;
   // the travelling fan hangs in the band's free right side, then rises away as the page scrolls
-  return `<div class="band" data-fan="pitch:16 yaw:-16 spin:.28 light:.3" data-fan-slot="right:.4" data-fan-m="off">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
+  return `<div class="band" data-fan="pitch:16 yaw:-16 spin:.28 light:.3" data-fan-slot="right:.4" data-fan-m="off" data-fan-leave>${crumbs}${m[1]}</div>` + body.slice(m[0].length);
 }
 
 /** The closing chapter on content pages: the world colour, the product's name set huge, one action. */

@@ -40,6 +40,14 @@ if (form) {
       return `<li class="line ro"><span class="line-swatch" style="--sw:${SWATCHES[l.finish][0]};--sb:${SWATCHES[l.finish][1]}" aria-hidden="true"></span><div class="line-main"><b>HaloWing 1200</b><span>${f.name} · ${l.qty}</span></div><div class="line-side"><span class="line-price">${p != null ? inr(p * l.qty) : ''}</span></div></li>`;
     }).join('');
     $('#coSum')!.innerHTML = summaryHTML();
+    // the first fan in the bag, in its finish, on the app's fill of its colour
+    const first = bag.lines()[0];
+    const hero = $('#coHero');
+    if (hero && first) {
+      const f = finishOf(first.finish);
+      hero.style.setProperty('--fw', f.w); hero.style.setProperty('--fg', f.g);
+      hero.innerHTML = `<img src="${link(`/img/cut/${first.finish}.webp`)}" width="832" height="461" alt="">`;
+    }
     document.querySelector<HTMLElement>('.shop-side')!.hidden = n === 0;
   };
   renderSide();

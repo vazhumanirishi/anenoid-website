@@ -2,6 +2,7 @@
 import { layout, rel } from '../html';
 import type { Built } from '../types';
 import { COMMERCE, COMPANY } from '../../../site.config';
+import { FINISHES } from '../../../src/data';
 
 export function shopPages(): Built[] {
   const live = COMMERCE.mode === 'live' && COMMERCE.price != null;
@@ -56,10 +57,13 @@ export function shopPages(): Built[] {
   <div class="shop-main">
     <h1 class="page-h shop-h">${live ? 'Checkout.' : 'Reserve <em>your finish.</em>'}</h1>
     <p class="page-lede">${live ? 'Confirm your details, then pay securely.' : 'Tell us where your fan will hang. Reserving is free and commits you to nothing: when sales open, you will be first to hear the price and delivery date, and first in line.'}</p>
-    <div id="coEmpty" hidden class="bag-empty"><p class="bag-empty-h">Your bag is empty.</p><p>Choose a finish first.</p><a class="btn" href="${r('/halowing-1200/')}">Choose a finish</a></div>
+    <div id="coEmpty" hidden class="bag-empty co-empty"><p class="bag-empty-h">Your bag is empty. <em>Pick a finish to reserve.</em></p>
+      <ul class="co-pick">${FINISHES.map((f) => `<li><button type="button" class="co-fin" data-add="${f.id}" style="--fw:${f.w};--fg:${f.g}"><span class="co-fin-pic"><img src="${r(`/img/cut/${f.id}.webp`)}" width="832" height="461" alt="" loading="lazy" decoding="async"></span><b>${f.name}</b><i>Reserve this finish</i></button></li>`).join('')}</ul>
+      <a class="text-link" href="${r('/compare/')}">Compare the finishes side by side</a></div>
     ${form}
   </div>
-  <aside class="shop-side" aria-label="Your order"><div class="shop-card"><h2 class="co-k">Your ${live ? 'order' : 'reservation'}</h2><ul class="lines ro" id="coLines"></ul><div id="coSum"></div><a class="bag-more" href="${r('/bag/')}">Edit bag</a></div>
+  <aside class="shop-side" aria-label="Your order"><div class="shop-card co-card"><figure class="co-hero" id="coHero" aria-hidden="true"></figure><h2 class="co-k">Your ${live ? 'order' : 'reservation'}</h2><ul class="lines ro" id="coLines"></ul><div id="coSum"></div><a class="bag-more" href="${r('/bag/')}">Edit bag</a></div>
+    ${live ? '' : `<ol class="co-next" aria-label="What happens next"><li><b>We confirm by email</b><span>A note with your reference, straight away.</span></li><li><b>Price and delivery date</b><span>When sales open, we write with both.</span></li><li><b>You decide</b><span>Nothing is charged unless you go ahead.</span></li></ol>`}
     <p class="small co-help">Questions first? <a href="${r('/contact/')}">Write to us</a> or read the <a href="${r('/support/faq/')}">FAQ</a>.</p>
   </aside>
 </section>`,

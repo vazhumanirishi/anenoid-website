@@ -189,7 +189,11 @@ function navTick(y: number) {
   if (under) {
     let el: HTMLElement | null = under, bg = '';
     while (el && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) { bg = getComputedStyle(el).backgroundColor; el = el.parentElement; }
-    if (bg && bg !== 'rgba(0, 0, 0, 0)') nav.style.setProperty('--navbg', bg);
+    // the band and the worlds are painted with the app's fill (a gradient, no flat colour): the bar takes their purple
+    const painted = getComputedStyle(under).backgroundImage !== 'none';
+    if (painted && onWorld) nav.style.setProperty('--navbg', 'color-mix(in oklch, var(--w), var(--g) 14%)');
+    else if (painted && onDeep) nav.style.setProperty('--navbg', 'var(--d)');
+    else if (bg && bg !== 'rgba(0, 0, 0, 0)') nav.style.setProperty('--navbg', bg);
   }
   // in-page bars that stick to the top (the product page's section tabs) sit under the bar while it shows
   const shown = !nav.classList.contains('is-hidden') && !nav.classList.contains('is-away');

@@ -5,9 +5,26 @@ import { FINISHES, lightsFor } from '../../../src/data';
 import { img, SWATCH } from './product';
 
 const ENTRY = '/src/pages/discover.ts';
+/** The light choices exactly as the Anenoid app offers them (AirBlades-web mobile/src/core/protocol/catalog.ts). */
+const APP_COLOURS: [string, string][] = [
+  ['Warm white', '#ff9329'], ['Soft white', '#ffc58f'], ['Daylight', '#ffffff'], ['Cool white', '#c8dcff'], ['Red', '#ff0000'], ['Coral', '#ff4d3a'],
+  ['Orange', '#ff6a00'], ['Amber', '#ffa000'], ['Yellow', '#ffd000'], ['Lime', '#a8ff00'], ['Green', '#00ff40'], ['Mint', '#00ffa0'],
+  ['Turquoise', '#00ffd0'], ['Cyan', '#00d8ff'], ['Sky', '#0098ff'], ['Blue', '#0070ff'], ['Indigo', '#3a00ff'], ['Violet', '#7a00ff'],
+  ['Purple', '#b000ff'], ['Magenta', '#ff00e0'], ['Pink', '#ff00a0'], ['Rose', '#ff2a6a'],
+];
+/** The app's 12 scenes: name, colour, brightness (0-255) and the effect it plays. */
+const APP_SCENES: [string, string, number, string][] = [
+  ['Warm white', '#ff9329', 220, 'solid'], ['Cool white', '#c8dcff', 230, 'solid'], ['Night light', '#ff5a14', 25, 'solid'], ['Candlelight', '#ff6e14', 150, 'candle'],
+  ['Relax', '#285aff', 160, 'breathe'], ['Northern lights', '#3cffaa', 170, 'aurora'], ['Ocean calm', '#00aaff', 170, 'ocean'], ['Lava lounge', '#ff3c00', 190, 'lava'],
+  ['Cozy fire', '#ff5000', 200, 'fire'], ['Party', '#ff00ff', 255, 'rainbow'], ['Disco', '#ff00a0', 255, 'confetti'], ['Romance', '#ff1450', 140, 'heartbeat'],
+];
 const UPDATED = '2026-12-29';
 const finishUrl = (id: string) => `/halowing-1200/?finish=${id}`;
 const dots = (id: string) => lightsFor(id).map((l) => `<li><i style="--c:${l.hex}" aria-hidden="true"></i>${esc(l.name)}</li>`).join('');
+const lum = (hex: string) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+/** The number on a compare card: whichever of the finish's two tints stands out more on its own colour. */
+const strong = (f: (typeof FINISHES)[number]) => (contrast(f.g, f.w) >= contrast(f.t, f.w) ? f.g : f.t);
 const two = (f: (typeof FINISHES)[number]) => (f.blades !== f.body ? `${esc(f.blades)} blades · ${esc(f.body)} body` : `${esc(f.blades)} throughout`);
 const faqHtml = (items: [string, string][], group: string) =>
   `<div class="faq">${items.map(([q, a], i) => `<details data-group="${group}"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
@@ -80,18 +97,32 @@ function light(): Built {
 </header>
 <section class="glow-stage" aria-labelledby="tryH">
   <div class="wrap split">
-    <figure class="glow-pic" id="glowPic" style="--tint:${lights0[0].hex}" data-fan="s:.95 pitch:64 yaw:0 spin:.12 light:1 upper:.9 day:.28" data-fan-finish="${f0.id}">
+    <figure class="glow-pic" id="glowPic" style="--tint:${lights0[0].hex};--bri:.86">
       <img id="glowImg" src="${r(img(f0.id, 'glow'))}" width="1200" height="1200" alt="The lower ring of HaloWing 1200 in ${esc(f0.name)}, glowing" fetchpriority="high">
       <span class="glow-tint" aria-hidden="true"></span>
     </figure>
-    <div>
-      <h2 class="sec-h" id="tryH">Try the <em>colours.</em></h2>
-      <p class="sec-p">Choose a finish, then one of the colours we suggest for it, to get a feel for the evening light. The colour on screen is a guide; real light looks softer.</p>
+    <div class="glow-side">
+      <h2 class="sec-h" id="tryH">Any colour <em>you like.</em></h2>
+      <p class="sec-p">The same choices as the app: turn the wheel, tap one of its 22 named colours, or play a scene. The colour on screen is a guide; real light looks softer.</p>
       <div class="glow-ctl">
-        <label class="field"><span>Finish</span><select id="glowFinish">${FINISHES.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-        <div class="glow-sw" id="glowSw" role="radiogroup" aria-label="Ring colour">${lights0.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 0}" style="--c:${l.hex}" data-hex="${l.hex}"><i aria-hidden="true"></i>${esc(l.name)}</button>`).join('')}</div>
+        <div class="glow-row">
+          <div class="wheel" id="glowWheel" role="slider" tabindex="0" aria-label="Colour wheel" aria-valuemin="0" aria-valuemax="359" aria-valuenow="30" aria-valuetext="Warm white"><span class="wheel-knob" id="wheelKnob"></span><span class="wheel-now" id="wheelNow" aria-hidden="true"></span></div>
+          <div class="glow-meta">
+            <p class="glow-name" id="glowName" aria-live="polite">${esc(lights0[0].name)}</p>
+            <label class="bri"><span>Brightness</span><input id="glowBri" type="range" min="5" max="100" value="86" aria-label="Brightness"></label>
+            <label class="field glow-fin"><span>Finish</span><select id="glowFinish">${FINISHES.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
+          </div>
+        </div>
+        <div>
+          <p class="glow-k">22 named colours</p>
+          <div class="glow-dots" id="glowSw" role="radiogroup" aria-label="Named colours">${APP_COLOURS.map(([n, h], i) => `<button type="button" role="radio" aria-checked="${i === 0}" aria-label="${esc(n)}" title="${esc(n)}" style="--c:${h}" data-hex="${h}" data-name="${esc(n)}"></button>`).join('')}</div>
+        </div>
+        <div>
+          <p class="glow-k">12 scenes</p>
+          <div class="glow-scenes" id="glowScenes" role="radiogroup" aria-label="Scenes">${APP_SCENES.map(([n, h, bri, fx]) => `<button type="button" role="radio" aria-checked="false" style="--c:${h}" data-hex="${h}" data-bri="${bri}" data-fx="${fx}" data-name="${esc(n)}"><i aria-hidden="true"></i>${esc(n)}</button>`).join('')}</div>
+        </div>
       </div>
-      <script type="application/json" id="lightData">${JSON.stringify(Object.fromEntries(FINISHES.map((f) => [f.id, { name: f.name, img: r(img(f.id, 'glow')), lights: lightsFor(f.id).map((l) => [l.name, l.hex]) }]))).replace(/</g, '\\u003c')}</script>
+      <script type="application/json" id="lightData">${JSON.stringify(Object.fromEntries(FINISHES.map((f) => [f.id, { name: f.name, img: r(img(f.id, 'glow')) }]))).replace(/</g, '\\u003c')}</script>
     </div>
   </div>
 </section>
@@ -192,7 +223,7 @@ function theApp(): Built {
   const faq: [string, string][] = [
     ['Do I need the app to use HaloWing 1200?', 'No. Every fan comes with its own remote for speed and light. The app adds more when it arrives; it is not required.'],
     ['When will the app be available?', 'The Anenoid app is coming soon. We will announce the date, and the phones it supports, before it is released.'],
-    ['What is Miro?', 'Miro is the voice that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it how you feel, and the air and the light respond. It is coming with the app.'],
+    ['What is Miro?', 'Miro is the voice that will live inside the Anenoid app. Ask for a speed or a colour, or tell it how you feel, and the air and the light respond. It will speak English, Hindi, Tamil, Telugu, Kannada and Malayalam, and it is coming with the app.'],
     ['How will the app connect to my fan?', 'We will publish how the app connects, what it needs from your home network and how it handles your data before release, alongside its privacy notice.'],
   ];
   const body = `
@@ -210,10 +241,21 @@ function theApp(): Built {
 </section>
 <section class="sec miro-sec deep" aria-labelledby="miroH">
   <div class="wrap split">
-    <div class="miro-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <figure class="miro-globe" aria-hidden="true"><canvas id="miroGlobe" width="440" height="440"></canvas><span class="miro-halo"></span></figure>
     <div data-reveal>
+      <p class="eyebrow">Miro, inside the app · coming</p>
       <h2 class="sec-h" id="miroH">Just say <em>how you feel.</em></h2>
-      <p class="sec-p">Meet Miro, the voice that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day (“it’s stuffy in here”, “time to sleep”) and the air and the light respond.</p>
+      <p class="sec-p">Miro is the voice that will live inside the Anenoid app. Ask for a speed or a colour, or tell it about your day, and the air and the light respond.</p>
+      <ul class="miro-says" aria-label="Things you can say to Miro">
+        <li>“It’s stuffy in here.”</li><li>“Time to sleep.”</li><li>“Make the light softer.”</li><li>“Turn on Pet Mode.”</li>
+      </ul>
+      <dl class="miro-can">
+        <div><dt>The fan</dt><dd>On or off, faster or slower, Boost, Summer and Winter.</dd></div>
+        <div><dt>The light</dt><dd>Brightness, colours, scenes and effects.</dd></div>
+        <div><dt>The night</dt><dd>Good Night, timers, Pet Mode and Auto Comfort.</dd></div>
+        <div><dt>You</dt><dd>It will also talk with you when you feel stressed or can’t sleep.</dd></div>
+      </dl>
+      <p class="miro-langs"><span>Six languages</span><b lang="en">English</b><b lang="hi">हिन्दी</b><b lang="ta">தமிழ்</b><b lang="te">తెలుగు</b><b lang="kn">ಕನ್ನಡ</b><b lang="ml">മലയാളം</b></p>
     </div>
   </div>
 </section>
@@ -259,6 +301,13 @@ function compare(): Built {
   <h1 class="page-h">Compare the <em>finishes.</em></h1>
   <p class="page-lede">Every HaloWing 1200 is the same fan: a 1200 mm BLDC fan with two rings of light and a remote. Only the finish changes, and with it the light colours we suggest. Here are all eight side by side.</p>
 </header>
+<section class="fcards wrap" aria-labelledby="fcH">
+  <div class="fcards-head">
+    <h2 class="sec-h" id="fcH">Eight finishes. <em>One fan.</em></h2>
+    <div class="fcards-nav"><button class="fc-arrow prev" type="button" aria-label="Previous finishes" data-fc="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="fc-arrow" type="button" aria-label="Next finishes" data-fc="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="fcards-row" id="fcRow" tabindex="0" role="region" aria-label="The eight finishes, scrolls sideways">${FINISHES.map((f, i) => `<a class="fcard" href="${r(finishUrl(f.id))}" style="--fw:${f.w};--fg:${f.g};--fx:${f.x};--fn:${strong(f)}"><span class="fcard-fill" aria-hidden="true"></span><span class="fcard-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><img src="${r(`/img/cut/${f.id}.webp`)}" width="832" height="461" alt="" loading="lazy" decoding="async"><span class="fcard-txt"><b>${esc(f.word)}</b><i>${esc(f.sub[0])}</i><span class="fcard-dots" aria-hidden="true">${lightsFor(f.id).map((l) => `<i style="--c:${l.hex}"></i>`).join('')}</span></span><span class="sr-only">${esc(f.name)}: see it on the product page</span></a>`).join('')}</div>
+</section>
 <section class="cmp-wrap wrap" aria-label="Finish comparison">
   <div class="cmp-pick" id="cmpPick" hidden>
     <label class="field"><span>First finish</span><select data-col="0">${FINISHES.map((f, i) => `<option value="${i}"${i === 0 ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>

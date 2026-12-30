@@ -428,3 +428,15 @@ body.jfan-on [data-fan].is-host img, body.jfan-on [data-fan].is-host .glow-tint 
 body.jfan-on .pstage .stage-fallback { opacity: 0 !important; }
 /* the band keeps its words in the left share, clear of the fan in the right */
 @media (min-width: 761px) { .band .page-head > * { max-width: min(100%, 58vw); } }
+
+/* reading pages: the summary on a white card with a band of the app's fill; tables on a card too */
+html body.sub .short { position: relative; background: color-mix(in oklab, var(--w) 5%, #fff); border: 0; border-radius: 20px; padding: 26px 28px 24px;
+  box-shadow: 0 1px 2px rgb(40 30 20 / .05), 0 20px 40px -30px rgb(40 30 20 / .35), inset 0 0 0 1px rgb(40 30 20 / .05); }
+html body.sub .short .short-k { display: flex; align-items: center; gap: 10px; }
+html body.sub .short .short-k::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--fill); flex: none; }
+html body.sub .prose table { display: table; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(40 30 20 / .07); }
+html body.sub .prose th, html body.sub .prose td { padding: 13px 18px; }
+html body.sub .prose thead th { background: color-mix(in oklab, var(--w) 7%, #fff); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+html body.sub .prose tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 620px) { html body.sub .prose table { display: block; max-width: 100%; width: 100%; overflow-x: auto; } html body.sub .prose th, html body.sub .prose td { padding: 12px 14px; } }
+.wrap.article > * { min-width: 0; }

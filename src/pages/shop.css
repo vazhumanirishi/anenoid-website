@@ -34,3 +34,35 @@
   .lines.big .line { grid-template-columns: 56px 1fr; }
   .lines.big .line-swatch { width: 56px; height: 56px; }
 }
+
+/* the checkout lives on paper: the bag's words (written for the dark drawer) take the ink here */
+body.shop-page .shop-card, body.shop-page .bag-empty, body.shop-page .shop-main .lines { --p: var(--d); }
+body.shop-page .shop-card { background: #fff; box-shadow: 0 1px 2px rgb(40 30 20 / .05), 0 24px 50px -30px rgb(40 30 20 / .35); border-color: rgb(40 30 20 / .06); }
+.co-form fieldset > legend { margin-bottom: 20px; }
+.co-card { padding-top: 14px; }
+.co-hero { margin: 0 -12px 4px; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(110% 85% at 88% 92%, color-mix(in oklch, var(--fw, var(--w)), var(--fg, var(--g)) 45%) 0%, transparent 70%), linear-gradient(160deg, color-mix(in oklch, var(--fw, var(--w)), #000 10%), var(--fw, var(--w))); }
+.co-hero:empty { display: none; }
+.co-hero img { width: 112%; max-width: none; height: auto; filter: drop-shadow(0 18px 16px rgb(20 10 30 / .3)); animation: co-in .9s var(--out) both; }
+@keyframes co-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.co-next { list-style: none; counter-reset: n; display: grid; gap: 14px; padding: 4px 6px; }
+.co-next li { counter-increment: n; position: relative; padding-left: 40px; display: grid; gap: 2px; }
+.co-next li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 600; color: #fff; background: var(--fill); }
+.co-next b { font: 400 16px/1.3 var(--serif); color: var(--ivory); }
+.co-next span { font-size: 13.5px; color: var(--soft); }
+/* empty bag: the eight finishes, each reserved in one tap */
+.co-empty { padding-top: 10px; gap: 22px; }
+.co-empty .bag-empty-h em { color: var(--a); }
+.co-pick { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+.co-fin { width: 100%; display: grid; gap: 4px; padding: 0 0 14px; border: 0; border-radius: 18px; background: #fff; text-align: left; cursor: pointer; overflow: hidden; color: var(--d);
+  box-shadow: 0 1px 2px rgb(40 30 20 / .05), 0 12px 26px -20px rgb(40 30 20 / .4), inset 0 0 0 1px rgb(40 30 20 / .05); transition: transform .5s var(--out), box-shadow .5s var(--out); }
+.co-fin-pic { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 8px; background: radial-gradient(110% 85% at 88% 92%, color-mix(in oklch, var(--fw), var(--fg) 45%) 0%, transparent 70%), linear-gradient(160deg, color-mix(in oklch, var(--fw), #000 10%), var(--fw)); }
+.co-fin-pic img { width: 118%; max-width: none; height: auto; transition: transform .8s var(--out); }
+.co-fin b, .co-fin i { padding: 0 14px; }
+.co-fin b { font: 400 16px/1.25 var(--serif); }
+.co-fin i { font-style: normal; font-size: 12.5px; color: var(--a); }
+.co-fin:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(40 30 20 / .06), 0 26px 40px -24px color-mix(in oklab, var(--fw), #000 30%); }
+.co-fin:hover .co-fin-pic img { transform: scale(1.05); }
+.co-fin:active { transform: scale(.98); }
+.co-fin:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+@media (max-width: 700px) { .co-pick { grid-template-columns: 1fr 1fr; } }

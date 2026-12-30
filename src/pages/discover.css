@@ -30,15 +30,7 @@
 
 /* ---------------------------------------------------------------- /light/ */
 .glow-stage { padding: 0 0 clamp(60px, 10vh, 120px); }
-.glow-pic { position: relative; margin: 0; border-radius: 50%; overflow: hidden; aspect-ratio: 1; max-width: 620px; width: 100%; justify-self: center; background: #0c0a08;
-  box-shadow: 0 0 120px -10px color-mix(in oklab, var(--tint) 35%, transparent); transition: box-shadow 1s var(--out); }
 .glow-pic img { width: 100%; height: 100%; object-fit: cover; }
-.glow-tint { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, var(--tint) 0%, color-mix(in oklab, var(--tint) 50%, transparent) 26%, transparent 62%); mix-blend-mode: color; opacity: .85; transition: background 1s var(--out); }
-.glow-ctl { margin-top: 30px; display: grid; gap: 24px; max-width: 420px; }
-.glow-sw { display: flex; flex-wrap: wrap; gap: 10px; }
-.glow-sw button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px; border-radius: 99px; border: 1px solid var(--line); font-size: 14px; color: var(--soft); transition: border-color .3s, color .3s, background-color .3s; }
-.glow-sw button i { width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px 2px color-mix(in oklab, var(--c) 55%, transparent); }
-.glow-sw button[aria-checked='true'] { border-color: var(--c); color: var(--ivory); background: color-mix(in oklab, var(--c) 10%, transparent); }
 .glow-grid { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .glow-grid a { display: grid; gap: 12px; text-decoration: none; color: inherit; }
 .glow-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; transition: transform 1s var(--out), box-shadow .8s var(--out); }
@@ -65,11 +57,6 @@
 .app-phone img { width: 100%; height: auto; border-radius: 30px; }
 .app-card h2 { font: 300 26px/1.15 var(--serif); font-optical-sizing: auto; color: var(--ivory); }
 .app-card p { font-size: 15px; line-height: 1.65; color: var(--soft); }
-.miro-orb { position: relative; aspect-ratio: 1; max-width: 420px; width: 80%; justify-self: center; }
-.miro-orb i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--champ) 40%, transparent); animation: miro 6s var(--out) infinite; opacity: 0; }
-.miro-orb i:nth-child(2) { animation-delay: 2s; }
-.miro-orb i:nth-child(3) { animation-delay: 4s; }
-.miro-orb::before { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f6dfb2, #c99a5c 45%, #4a3520 100%); box-shadow: 0 0 80px 10px rgba(226, 186, 120, .3); }
 @keyframes miro { 0% { transform: scale(.45); opacity: 0; } 25% { opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
 
 /* ---------------------------------------------------------------- /compare/ */
@@ -125,8 +112,6 @@
   .nf-links { grid-template-columns: 1fr; }
   .fin-acts .btn { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .miro-orb i { animation: none; opacity: .5; } }
-
 /* each finish in its own world: the name in its giant-letter colour, the fan straight on its colour */
 .fin-row.world { border-top: 0; }
 .fin-row.world::before { display: none; }
@@ -136,3 +121,116 @@
 .fin-row.world .fin-num { color: color-mix(in oklab, var(--x) 70%, transparent); font-family: var(--giant); font-size: 22px; }
 .fin-index { background: color-mix(in oklab, var(--p) 92%, transparent); }
 .fin-row.world .fin-pic img { -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 64% at 50% 50%, #000 62%, transparent 100%); }
+
+/* ------------------------------------------------------------ /compare/: the finish cards
+   White at rest, a faint giant number behind the fan. A pointer coming in floods the card with the finish's colour
+   from the point it entered; leaving, the colour draws back to where it left. */
+.fcards { padding-bottom: clamp(40px, 7vh, 80px); }
+.fcards-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.fcards-head .sec-h { margin: 0; }
+.fcards-nav { display: flex; gap: 8px; flex: none; }
+.fc-arrow { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--d); background: transparent; border: 1px solid color-mix(in oklab, var(--d) 22%, transparent); cursor: pointer; transition: background-color .3s, color .3s, transform .2s var(--out), opacity .3s; }
+.fc-arrow:hover { background: var(--d); color: var(--p); }
+.fc-arrow:active { transform: scale(.94); }
+.fc-arrow:disabled { opacity: .3; pointer-events: none; }
+.fc-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fc-arrow.prev svg { transform: scaleX(-1); }
+.fcards-row { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(232px, 22.5vw, 310px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 2px; padding: 16px 2px 64px; margin: -16px -2px -34px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.fcards-row::-webkit-scrollbar { display: none; }
+.fcards-row:focus-visible { outline: 2px solid var(--a); outline-offset: 4px; border-radius: 24px; }
+.fcard { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 24px; background: #fff; color: var(--d); text-decoration: none; scroll-snap-align: start;
+  display: grid; grid-template-rows: 1fr auto; padding: 20px 20px 18px;
+  box-shadow: 0 1px 2px rgb(40 30 20 / .05), 0 14px 30px -20px rgb(40 30 20 / .35), inset 0 0 0 1px rgb(40 30 20 / .05);
+  transition: transform .6s var(--out), box-shadow .6s var(--out); }
+.fcard-fill { position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(110% 85% at 88% 92%, color-mix(in oklch, var(--fw), var(--fg) 42%) 0%, transparent 70%), linear-gradient(160deg, color-mix(in oklch, var(--fw), #000 8%), var(--fw));
+  clip-path: circle(0% at var(--mx, 50%) var(--my, 50%)); transition: clip-path .8s cubic-bezier(.22, 1, .36, 1); }
+.fcard-n { position: absolute; z-index: 0; top: 4%; left: 0; right: 0; text-align: center; font: 400 clamp(150px, 14vw, 214px)/1 var(--giant); color: #f1ede8; letter-spacing: -.01em;
+  transition: color .55s var(--out), transform .9s var(--out); }
+.fcard img { position: relative; z-index: 1; align-self: center; width: 116%; max-width: none; margin-left: -6%; height: auto; filter: drop-shadow(0 16px 14px rgb(30 20 40 / .16)); transition: transform .9s var(--out), filter .9s; }
+.fcard-txt { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 5px; align-items: end; transition: color .45s var(--out); }
+.fcard-txt b { font: 400 27px/1 var(--giant); text-transform: uppercase; letter-spacing: .005em; }
+.fcard-txt > i { font-style: normal; font-size: 13px; opacity: .72; }
+.fcard-dots { grid-column: 2; grid-row: 1 / 3; align-self: end; display: flex; gap: 5px; padding-bottom: 2px; }
+.fcard-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgb(0 0 0 / .2); }
+.fcard.on { transform: translateY(-6px); box-shadow: 0 2px 4px rgb(40 30 20 / .06), 0 30px 50px -26px color-mix(in oklab, var(--fw), #000 30%); }
+.fcard.on .fcard-fill { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); }
+.fcard.on .fcard-n { color: var(--fn); transform: translateY(-6px) scale(1.02); }
+.fcard.on img { transform: scale(1.08) translateY(-6px); filter: drop-shadow(0 26px 20px rgb(20 10 30 / .3)); }
+.fcard.on .fcard-txt { color: var(--fx); }
+.fcard:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .fcard, .fcard-fill, .fcard-n, .fcard img { transition-duration: .01s; }
+}
+@media (max-width: 700px) {
+  .fcards-row { grid-auto-columns: 74vw; }
+  .fcards-nav { display: none; }
+}
+
+/* ------------------------------------------------------------ /light/: the light studio (the app's controls) */
+.glow-pic { --bri: .86; position: relative; margin: 0; border-radius: 50%; aspect-ratio: 1; max-width: 600px; width: 100%; justify-self: center; align-self: center; background: #0c0a08;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--tint) 30%, transparent), 0 0 calc(40px + 120px * var(--bri)) calc(4px + 26px * var(--bri)) color-mix(in oklab, var(--tint) calc(55% * var(--bri)), transparent);
+  transition: box-shadow .8s var(--out); }
+.glow-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: brightness(calc(.55 + .6 * var(--bri))); transition: filter .6s var(--out); }
+.glow-tint { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--tint) 0%, color-mix(in oklab, var(--tint) 55%, transparent) 26%, transparent 64%); mix-blend-mode: color; opacity: calc(.45 + .5 * var(--bri)); transition: background .5s var(--out), opacity .5s var(--out); }
+/* white light cannot be tinted by a colour blend: a multiply layer colours the LED ring itself */
+.glow-pic::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--tint), #fff 22%) 0%, color-mix(in oklab, var(--tint), #fff 22%) 26%, #fff 34%); transition: background .5s var(--out); }
+.glow-pic[data-fx='breathe'] .glow-tint, .glow-pic[data-fx='breathe'] { animation: fx-breathe 4.5s ease-in-out infinite; }
+.glow-pic[data-fx='candle'] .glow-tint, .glow-pic[data-fx='fire'] .glow-tint { animation: fx-flicker 1.6s steps(1) infinite; }
+.glow-pic[data-fx='aurora'] .glow-tint, .glow-pic[data-fx='ocean'] .glow-tint, .glow-pic[data-fx='lava'] .glow-tint { animation: fx-drift 7s ease-in-out infinite; }
+.glow-pic[data-fx='rainbow'] .glow-tint { animation: fx-cycle 6s linear infinite; }
+.glow-pic[data-fx='confetti'] .glow-tint { animation: fx-cycle 1.8s steps(6) infinite; }
+.glow-pic[data-fx='heartbeat'] .glow-tint { animation: fx-beat 1.3s ease-in-out infinite; }
+@keyframes fx-breathe { 50% { opacity: .35; } }
+@keyframes fx-flicker { 0% { opacity: .95; } 12% { opacity: .7; } 25% { opacity: 1; } 41% { opacity: .78; } 58% { opacity: .92; } 74% { opacity: .66; } 88% { opacity: .9; } }
+@keyframes fx-drift { 50% { filter: hue-rotate(38deg); } }
+@keyframes fx-cycle { to { filter: hue-rotate(360deg); } }
+@keyframes fx-beat { 0%, 40%, 100% { opacity: .55; } 15%, 55% { opacity: 1; } }
+.glow-side .sec-p { max-width: 46ch; }
+.glow-ctl { margin-top: 30px; display: grid; gap: 26px; max-width: 520px; }
+.glow-row { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+.wheel { --wr: 62px; position: relative; width: 150px; aspect-ratio: 1; border-radius: 50%; cursor: crosshair; touch-action: none;
+  background: radial-gradient(closest-side, var(--p) 62%, transparent 63%), conic-gradient(from 0deg, #ff0000, #ffd000, #a8ff00, #00ff40, #00ffd0, #0098ff, #3a00ff, #b000ff, #ff00a0, #ff0000);
+  box-shadow: 0 1px 2px rgb(40 30 20 / .08), 0 14px 30px -16px rgb(40 30 20 / .4); }
+.wheel:focus-visible { outline: 2px solid var(--a); outline-offset: 4px; }
+.wheel-knob { position: absolute; left: calc(50% - 11px); top: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35); transition: opacity .3s; pointer-events: none; }
+.wheel-now { position: absolute; inset: 34%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08), 0 0 22px 2px color-mix(in oklab, currentColor 0%, transparent); transition: background .4s; }
+.glow-meta { display: grid; gap: 14px; }
+.glow-name { font: 300 30px/1.1 var(--serif); color: var(--ivory); }
+.bri { display: grid; gap: 8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.bri input { width: 100%; accent-color: var(--a); }
+.glow-fin select { max-width: 240px; }
+.glow-k { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+.glow-dots { display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px; max-width: 460px; }
+.glow-dots button { aspect-ratio: 1; min-width: 28px; border-radius: 50%; background: var(--c); border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); transition: transform .25s var(--out), box-shadow .25s; }
+.glow-dots button:hover { transform: scale(1.12); }
+.glow-dots button[aria-checked='true'] { box-shadow: 0 0 0 2px var(--p), 0 0 0 4px var(--c), 0 0 16px 2px color-mix(in oklab, var(--c) 60%, transparent); }
+.glow-scenes { display: flex; flex-wrap: wrap; gap: 8px; }
+.glow-scenes button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--soft); font-size: 13.5px; cursor: pointer; transition: border-color .3s, background-color .3s, color .3s, transform .2s var(--out); }
+.glow-scenes button i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0, var(--c) 45%, color-mix(in oklab, var(--c), #000 35%) 100%); box-shadow: 0 0 12px 1px color-mix(in oklab, var(--c) 55%, transparent); }
+.glow-scenes button:hover { border-color: color-mix(in oklab, var(--c) 60%, transparent); color: var(--ivory); }
+.glow-scenes button:active { transform: scale(.97); }
+.glow-scenes button[aria-checked='true'] { border-color: var(--c); color: var(--ivory); background: color-mix(in oklab, var(--c) 12%, transparent); }
+@media (max-width: 900px) { .glow-dots { grid-template-columns: repeat(11, 1fr); gap: 6px; } .glow-dots button { min-width: 0; } }
+@media (max-width: 520px) { .glow-row { grid-template-columns: 1fr; justify-items: start; } .glow-dots { grid-template-columns: repeat(8, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .glow-pic, .glow-pic .glow-tint { animation: none !important; } }
+
+/* ------------------------------------------------------------ /the-app/: Miro */
+.miro-sec .split { align-items: center; }
+.miro-globe { position: relative; margin: 0; width: min(440px, 86%); aspect-ratio: 1; justify-self: center; }
+.miro-globe canvas { position: relative; z-index: 1; width: 100%; height: 100%; display: block; }
+.miro-halo { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklch, var(--w), var(--g) 45%) 0%, color-mix(in oklch, var(--w) 45%, transparent) 42%, transparent 72%); opacity: .55; filter: blur(8px); animation: miro-breathe 6s ease-in-out infinite; }
+@keyframes miro-breathe { 50% { opacity: .85; transform: scale(1.04); } }
+.miro-sec .eyebrow { color: var(--g); }
+.miro-says { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.miro-says li { padding: 10px 16px; border-radius: 18px 18px 18px 6px; background: color-mix(in oklab, var(--p) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p) 16%, transparent); font: italic 300 17px/1.3 var(--serif); color: var(--p); }
+.miro-can { margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+.miro-can div { border-top: 1px solid color-mix(in oklab, var(--p) 16%, transparent); padding-top: 12px; }
+.miro-can dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--g); margin-bottom: 6px; }
+.miro-can dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: color-mix(in oklab, var(--p) 78%, transparent); }
+.miro-langs { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.miro-langs span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--g); margin-right: 6px; }
+.miro-langs b { font-weight: 400; font-size: 14px; padding: 6px 12px; border-radius: 99px; background: color-mix(in oklab, var(--p) 8%, transparent); color: var(--p); }
+@media (max-width: 700px) { .miro-can { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .miro-halo { animation: none; } }

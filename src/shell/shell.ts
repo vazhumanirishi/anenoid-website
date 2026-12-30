@@ -149,7 +149,8 @@ function initBag() {
     const qty = Number(document.querySelector<HTMLOutputElement>('[data-buy-qty]')?.value || 1) || 1;
     bag.add(id, qty);
     toast(`HaloWing 1200 in ${finishOf(id).name} is in your bag.`);
-    openBag();
+    // on the bag and checkout pages the page itself updates; the drawer would only cover it
+    if (!document.body.classList.contains('shop-page')) openBag();
   });
 }
 
