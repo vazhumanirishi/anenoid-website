@@ -31,8 +31,12 @@ if (page) {
 /* ---------------------------------------------------------------- checkout */
 const form = $<HTMLFormElement>('#coForm');
 if (form) {
+  let had = bag.count();
   const renderSide = () => {
     const n = bag.count();
+    // picked from the empty bag: open the form from its top, not where the finish was clicked
+    if (!had && n) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    had = n;
     $('#coEmpty')!.hidden = n > 0;
     form.hidden = n === 0;
     $('#coLines')!.innerHTML = bag.lines().map((l) => {
