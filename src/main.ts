@@ -195,7 +195,7 @@ function setFinish(i: number, dir = 0) {
     .to($$('.ch', giant), { rotateY: -70 * dir, opacity: 0, duration: 0.55, ease: 'power2.in', stagger: { each: 0.035, from: dir > 0 ? 'start' : 'end' } }, 0.08)
     .to(giantRef, { opacity: 0, duration: 0.4 }, 0)
     .to(slide, { x: -1.9 * dir, yaw: -50 * dir, duration: 0.75, ease: 'power2.in' }, 0)
-    .to(wipe, { x: dir > 0 ? -W * 0.35 : 0, duration: 1.05, ease: 'power3.inOut' }, 0.1)
+    .to(wipe, { x: dir > 0 ? -W * 0.35 : 0, duration: 1.0, ease: 'power3.inOut' }, 0.1) // ends before the swap moves it away, or it would stay over the hero
     .call(() => {
       swap();
       gsap.set(wipe, { x: W * 2 });
