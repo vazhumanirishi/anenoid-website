@@ -26,7 +26,7 @@ function about(): Built {
   const shots = [['midnight', 'hero', 'HaloWing 1200 in Midnight Black'], ['midnight', 'glow', 'Both rings of light glowing, seen from below'], ['midnight', 'motor', 'The body that hides the motor'], ['midnight', 'under', 'HaloWing 1200 seen from below'], ['midnight', 'canopy', 'The ceiling canopy']];
   const principles: [string, string][] = [
     ['One finish, canopy to blade tip', 'The canopy, the down rod and the motor body share one finish; the three blades wear another chosen to sit with it. Nothing is left plain, nothing is an afterthought.'],
-    ['Two rings of light', 'A ring of 36 LEDs beneath the blades lights the room; a ring of 15 washes the ceiling above. Warm white to unwind, or a colour chosen for each finish.'],
+    ['Two rings of light', 'A ring of 36 LEDs beneath the blades lights the room; a ring of 15 washes the ceiling above. Warm white to unwind, or any colour you choose in the app.'],
     ['A quiet motor, out of sight', 'A brushless DC motor sits hidden within the body. You hear moving air rather than a machine, and control speed in fine steps.'],
     ['Drawn for every angle', 'A ceiling fan is the largest object most rooms hang in the air. We treat it as something you will look at every day, from every angle.'],
     ['Honest pictures', 'The images on this site are computer renders of the 3D design, and we say so. Screens show colour differently, so we recommend choosing a finish from a physical sample.'],

@@ -20,7 +20,7 @@ export function specGroups(): [string, [string, string][]][] {
   return [
     ['Size', [['Blade sweep', '1200 mm'], ['Blades', 'Three sculpted blades'], ['Ceiling to lowest point', '414 mm'], ['Down rod', '300 mm'], ['Weight', val(SPECS_TBC.weightKg, ' kg')]]],
     ['Motor and air', [['Motor', 'Brushless DC (BLDC), hidden within the body'], ['Power', val(SPECS_TBC.powerWatts, ' W')], ['Air delivery', val(SPECS_TBC.airDeliveryCmm, ' m³/min')], ['Speed', val(SPECS_TBC.rpm, ' rpm')], ['Supply', val(SPECS_TBC.voltage)], ['BEE star rating', SPECS_TBC.beeStar ? `${SPECS_TBC.beeStar} star` : TBA]]],
-    ['Light', [['Lower ring', '36 LEDs: light for the room'], ['Upper ring', '15 LEDs: washes the ceiling'], ['Colours', 'Warm white and three colours chosen for each finish']]],
+    ['Light', [['Lower ring', '36 LEDs: light for the room'], ['Upper ring', '15 LEDs: washes the ceiling'], ['Colour', 'Any colour: a colour wheel, 22 named shades and your saved favourites'], ['Scenes and effects', '12 scenes, from Candlelight to Northern lights, and 18 effects']]],
     ['Control', [['Remote', 'Included'], ['App', 'Anenoid app: coming (speed, light, Good Night, Pet Mode)'], ['Voice', 'Miro, inside the app: coming']]],
     ['Assurance', [['Warranty', SPECS_TBC.warrantyYears ? `${SPECS_TBC.warrantyYears} years` : TBA], ['Motor warranty', SPECS_TBC.motorWarrantyYears ? `${SPECS_TBC.motorWarrantyYears} years` : TBA], ['BIS certification (IS 374)', val(SPECS_TBC.bis)]]],
   ];
@@ -45,7 +45,7 @@ export function specCards(): string {
 
 export const PRODUCT_FAQ: [string, string][] = [
   ['What size is HaloWing 1200?', 'Its three blades sweep 1200 mm, the most common size for Indian bedrooms and living rooms. From the ceiling to its lowest point it measures 414 mm with the 300 mm down rod it comes with.'],
-  ['How do the two rings of light work?', 'A lower ring of 36 LEDs lights the room beneath the fan, and an upper ring of 15 LEDs washes the ceiling above it. Warm white comes first, with three further colours chosen to suit each finish.'],
+  ['How do the two rings of light work?', 'A lower ring of 36 LEDs lights the room beneath the fan, and an upper ring of 15 LEDs washes the ceiling above it. The light can be any colour: warm white to unwind, cool white to read, or a colour from the app, which also holds 12 scenes and 18 effects.'],
   ['What motor does it use?', 'A brushless DC (BLDC) motor, hidden within the body. BLDC motors generally use much less electricity than older induction motors and run quietly. We will publish the rated power and air delivery before sales open.'],
   ['Does it come with a remote?', 'Yes. Every HaloWing 1200 comes with its own remote. The Anenoid app, with Good Night and Pet Mode, follows soon.'],
   ['What does it cost, and when can I buy it?', 'The price will be announced before sales open. You can reserve your finish now: it costs nothing and commits you to nothing, and we will write to you first with the price and delivery date.'],
@@ -133,7 +133,7 @@ export function productPages(): Built[] {
       <p class="sw-line" id="swLine">${esc(f0.line)}</p>
       <p class="sw-more"><a class="text-link" href="#finishes">See the other seven finishes</a></p>
     </fieldset>
-    <div class="lights"><span class="small">Light</span><span id="lightDots" class="light-dots">${lightsFor(f0.id).map((l) => `<i style="--c:${l.hex}" title="${esc(l.name)}"></i>`).join('')}</span><span class="small" id="lightNames">${lightsFor(f0.id).map((l) => esc(l.name)).join(', ')}</span></div>
+    <div class="lights"><span class="small">Light · any colour</span><span id="lightDots" class="light-dots">${lightsFor(f0.id).map((l) => `<i style="--c:${l.hex}" title="${esc(l.name)}"></i>`).join('')}</span><span class="small" id="lightNames">Suggested: ${lightsFor(f0.id).map((l) => esc(l.name)).join(', ')}</span></div>
     <div class="buy-row">
       <div class="qty big" role="group" aria-label="Quantity">
         <button type="button" data-step="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output data-buy-qty aria-live="polite">1</output><button type="button" data-step="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
@@ -149,7 +149,7 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<nav class="anchors" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#light">Light</a><a href="#box">In the box</a><a href="#app">The app</a><a href="#specs">Details</a><a href="#finishes">Finishes</a></div></nav>
+
 
 <section class="sec" id="overview" aria-labelledby="ovH">
   <div class="wrap split">
@@ -163,18 +163,24 @@ export function productPages(): Built[] {
 </section>
 
 <section class="sec deep" id="light" aria-labelledby="liH">
-  <div class="wrap split">
-    <figure class="pic sq" data-reveal data-fan="s:.95 pitch:66 yaw:0 spin:.14 light:1 upper:.9 day:.3"><img data-fimg="glow" src="${r(img(f0.id, 'glow', true))}" width="600" height="600" alt="${esc(VIEWS[2].alt(f0.name))}" loading="lazy" decoding="async"></figure>
+  <div class="wrap split room-split">
+    <!-- a real living room at dusk; the fan hangs from its ceiling and, as you scroll, both rings come on:
+         the upper ring washes the ceiling, the lower ring pools on the room (the lit photo fades in with the fan's light) -->
+    <figure class="room" data-lit>
+      <img class="room-eve" src="${r('/img/room/living-eve-sm.webp')}" srcset="${r('/img/room/living-eve-sm.webp')} 960w, ${r('/img/room/living-eve.webp')} 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1281" alt="A living room at dusk with HaloWing 1200 on the ceiling, its lights off" loading="eager" decoding="async">
+      <img class="room-lit" src="${r('/img/room/living-lit-sm.webp')}" srcset="${r('/img/room/living-lit-sm.webp')} 960w, ${r('/img/room/living-lit.webp')} 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1281" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <span class="room-fan" data-fan="pitch:6 yaw:20 spin:.3 light:0 upper:0 day:.35" data-fan-seq="light:0 upper:0 | light:1 upper:1 | light:1 upper:1"></span>
+    </figure>
     <div data-reveal>
       <h2 class="sec-h" id="liH">Light for the room, <em>and for the ceiling.</em></h2>
-      <p class="sec-p">A lower ring of 36 LEDs lights the room beneath the blades. An upper ring of 15 LEDs washes the ceiling with a soft glow, so the room feels taller at night. Warm white to unwind, or one of three colours chosen to suit your finish.</p>
+      <p class="sec-p">A lower ring of 36 LEDs lights the room beneath the blades. An upper ring of 15 LEDs washes the ceiling with a soft glow, so the room feels taller at night. Warm white to unwind, cool white to read, or any colour you like, picked on a colour wheel or from 22 named shades, plus 12 scenes and 18 effects in the app.</p>
       <p class="sec-p"><a class="text-link" href="${r('/light/')}">See the light in every finish</a></p>
     </div>
   </div>
 </section>
 
 <!-- In the box: the fan glides down from the light and comes apart as you scroll, each part named -->
-<section class="inside lux pinside" id="box" aria-labelledby="boxH" data-fan="pitch:10 yaw:25 spin:0 light:.45 upper:.35 day:.8" data-fan-pose="x:-.34 y:-.02 s:1.15" data-fan-pose-m="x:-.38 y:.16 s:1.25" data-fan-explode>
+<section class="inside lux pinside" id="box" aria-labelledby="boxH" data-fan="pitch:10 yaw:25 spin:0 light:.45 upper:.35 day:.8" data-fan-pose="x:-.36 y:-.02 s:1.05" data-fan-pose-m="x:-.38 y:.16 s:1.25" data-fan-explode>
   <div class="inside-pin" data-fan-pin>
     <svg class="labels-svg" data-labels-svg data-of="box" aria-hidden="true"></svg>
     <ul class="labels" data-labels data-of="box" aria-hidden="true">
@@ -200,7 +206,7 @@ export function productPages(): Built[] {
       <h2 class="lux-h" id="apH">Your fan, <em>in your hand.</em></h2>
       <ol class="control-steps" id="controlSteps">
         <li class="is-on"><b>Speed</b><span>From a whisper to a full breeze, with Summer and Winter modes.</span></li>
-        <li><b>Light</b><span>Brightness and colour for both rings.</span></li>
+        <li><b>Light</b><span>Any colour, with 12 scenes and 18 effects, from Candlelight to Northern lights.</span></li>
         <li><b>Good Night</b><span>Eases the fan down as you fall asleep.</span></li>
         <li><b>Pet Mode</b><span>A gentle top speed, and a warning if the room runs hot.</span></li>
       </ol>
@@ -290,7 +296,7 @@ export function productPages(): Built[] {
       path, title: 'HaloWing 1200: BLDC ceiling fan with two rings of light',
       description: 'HaloWing 1200 by Anenoid: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
       crumbs: [{ name: 'HaloWing 1200', path }], ogType: 'product', ogImage: `img/og/halowing-1200-${f0.id}.jpg`,
-      entry: '/src/pages/product.ts', bodyClass: 'sub pdp-page', schema: [group],
+      entry: '/src/pages/product.ts', credits: 'Living room photograph: Shixart1985, CC BY 2.0, via Wikimedia Commons; lit and graded for this page.', bodyClass: 'sub pdp-page', schema: [group],
       head: `<link rel="preload" as="image" href="${r(img(f0.id, 'hero'))}" imagesrcset="${r(img(f0.id, 'hero', true))} 800w, ${r(img(f0.id, 'hero'))} 1600w" imagesizes="(max-width: 980px) 100vw, 56vw" fetchpriority="high">`,
       body,
     }),

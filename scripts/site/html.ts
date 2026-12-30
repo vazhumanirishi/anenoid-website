@@ -25,6 +25,8 @@ export interface PageOpts {
   title: string; // without the suffix
   description: string;
   body: string;
+  /** licence credits for photographs on the page, shown in one footer line */
+  credits?: string;
   /** JSON-LD objects (already without @context). */
   schema?: object[];
   crumbs?: Crumb[];
@@ -128,7 +130,7 @@ function footer(o: PageOpts): string {
       ${col('Company', [['/about/', 'About Anenoid'], ['/legal/shipping/', 'Shipping and delivery'], ['/legal/returns/', 'Returns and refunds'], ['/legal/grievance/', 'Grievance redressal']])}
     </div>
     <div class="foot-line">
-      <span>© 2026 ${COMPANY.legalName ? esc(COMPANY.legalName) : 'Anenoid'}. Pictures are computer images of the 3D design; see a physical sample before you choose a finish.</span>
+      <span>© 2026 ${COMPANY.legalName ? esc(COMPANY.legalName) : 'Anenoid'}. Pictures are computer images of the 3D design; see a physical sample before you choose a finish.</span>${o.credits ? `<span class="foot-credit">${esc(o.credits)}</span>` : ''}
       <span class="foot-legal"><a href="${r('/legal/privacy/')}">Privacy</a><a href="${r('/legal/terms/')}">Terms</a><a href="${r('/legal/cookies/')}">Cookies</a><button type="button" data-cookie-open>Cookie settings</button>${social.map(([k, v]) => `<a href="${esc(v)}" rel="noopener" target="_blank">${k[0].toUpperCase() + k.slice(1)}</a>`).join('')}</span>
     </div>
   </div>

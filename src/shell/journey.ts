@@ -143,6 +143,8 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
       const i = Math.min(n - 1, Math.floor(k)), f = smooth(clamp(k - i));
       const A = { ...BASE, ...att, ...s.seq[i] }, B = { ...BASE, ...att, ...s.seq[i + 1] };
       for (const key of NUM) p[key] = A[key] + (B[key] - A[key]) * f;
+      // a picture that answers the fan's light (the room photo) follows it through --lit
+      s.el.closest<HTMLElement>('[data-lit]')?.style.setProperty('--lit', clamp(p.light).toFixed(3));
       const view = Math.round(k);
       if (s.el.dataset.fanView !== String(view)) { s.el.dataset.fanView = String(view); s.el.dispatchEvent(new CustomEvent('fanview', { detail: view })); }
     }
@@ -244,10 +246,14 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     s.spin = p.spin; s.explode = p.explode; s.light = p.light; s.upper = p.upper; s.day = p.day; s.opacity = a;
     s.r = p.r; s.g = p.g; s.b = p.b;
     drawLabels(scenes[lead], p.explode * a);
+    // the scene holding the fan hides its still; every other scene keeps its picture, so no frame is left empty
+    const near = scenes[lead] && (() => { const r = scenes[lead].el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })();
+    scenes.forEach((sc, i) => sc.el.classList.toggle('is-host', i === lead && !!near && a > 0.3));
   }
 
   /** Part labels for a scene that takes the fan apart: a line from each part to its name. */
   let labelled: Scene | null = null;
+  const SIDE: Record<string, number> = { canopy: -1, upper: -1, lower: -1, rod: 1, motor: 1, blade: 1 };
   function drawLabels(sc: Scene | undefined, on: number) {
     if (labelled && (labelled !== sc || on < 0.01)) {
       labelled.labels.forEach((l) => (l.style.opacity = '0'));
@@ -267,13 +273,18 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
       const a0 = A[li.dataset.k!];
       if (!a0) return;
       const a = { x: a0.x - box.left, y: a0.y - box.top };
-      const side = ph ? 1 : i % 2 ? 1 : -1;
+      // fixed sides: canopy, ring and lower ring left; rod, motor and blades right
+      const side = ph ? 1 : (SIDE[li.dataset.k!] ?? (i % 2 ? 1 : -1));
       const w = li.offsetWidth;
       // on a phone every name lines up just right of the fan's spine, so none lands on a blade
       const spine = (A.canopy?.x ?? a0.x) - box.left;
       let lx = ph ? Math.max(a.x, spine) + 46 : a.x + side * 150;
-      lx = side > 0 ? Math.min(lx, box.width - w - 24) : Math.max(lx, w + 24);
-      let ly = Math.max(a.y - 10, prev[side] + (ph ? 30 : 52));
+      // names stay clear of the words: the right column stops short of the text block
+      const txt = document.querySelector<HTMLElement>(`.pin-float .inside-text, #${sc.el.id} .inside-text`);
+      const right = !ph && txt ? txt.getBoundingClientRect().left - box.left - 40 : box.width - 24;
+      lx = side > 0 ? Math.min(li.dataset.k === 'blade' && !ph ? right - w : lx, right - w) : Math.max(lx, w + 24);
+      // the blades' name sits under the blades, never on them
+      let ly = Math.max(a.y + (li.dataset.k === 'blade' ? (ph ? 40 : 46) : -10), prev[side] + (ph ? 34 : 58));
       prev[side] = ly;
       const show = clamp(on * 1.6 - i * 0.1);
       li.style.opacity = String(show);

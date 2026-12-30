@@ -19,7 +19,7 @@ function finishes(): Built {
   const path = '/finishes/';
   const r = (p: string) => rel(path, p);
   const title = 'Eight finishes for HaloWing 1200, and the rooms they suit';
-  const description = 'HaloWing 1200 comes in eight finishes, each one colour or pairing from canopy to blade tip. See every finish, its light colours and the rooms it suits.';
+  const description = 'HaloWing 1200 comes in eight finishes, each one colour or pairing from canopy to blade tip. See every finish, the light colours that suit it and the rooms it suits.';
   const index = `<nav class="fin-index" aria-label="The eight finishes"><div class="wrap fin-index-in">${FINISHES.map((f) => `<a href="#${f.id}" style="--sw:${SWATCH[f.id]};--sd:${f.d}" title="${esc(f.name)}"><span class="fi-dot" aria-hidden="true"></span><span class="fi-n">${esc(f.word)}</span></a>`).join('')}</div></nav>`;
   const rows = FINISHES.map((f, i) => `
   <section class="fin-row world${i % 2 ? ' flip' : ''}" id="${f.id}" aria-labelledby="fin-${f.id}" style="--w:${f.w};--t:${f.t};--x:${f.x};--d:${f.d};--p:${f.p};--a:${f.a};--g:${f.g};--fw:${f.w};--fd:${f.d};--fg:${f.g}">
@@ -35,7 +35,7 @@ function finishes(): Built {
         <dl class="fin-dl">
           <div><dt>Finish</dt><dd>${two(f)}</dd></div>
           <div><dt>Goes with</dt><dd>${esc(f.goes)}</dd></div>
-          <div><dt>Light colours</dt><dd><ul class="ldots">${dots(f.id)}</ul></dd></div>
+          <div><dt>Suggested light</dt><dd><ul class="ldots">${dots(f.id)}</ul></dd></div>
         </dl>
         <div class="fin-acts">
           <button class="btn" type="button" data-add="${f.id}">Reserve in ${esc(f.name)}</button>
@@ -47,7 +47,7 @@ function finishes(): Built {
   const body = `
 <header class="page-head wrap">
   <h1 class="page-h">Eight finishes. <em>Pick one.</em></h1>
-  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three ring colours chosen to suit it.</p>
+  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three light colours we suggest for it. The light itself can be any colour.</p>
 </header>
 ${index}
 <div class="fin-rows">${rows}</div>
@@ -70,13 +70,13 @@ function light(): Built {
   const path = '/light/';
   const r = (p: string) => rel(path, p);
   const title = 'Two rings of light: how HaloWing 1200 lights a room';
-  const description = 'HaloWing 1200 has two LED rings: 36 LEDs below the blades light the room, 15 above wash the ceiling. Warm white, plus three colours chosen for each finish.';
+  const description = 'HaloWing 1200 has two LED rings: 36 LEDs below the blades light the room, 15 above wash the ceiling. Any colour, with 12 scenes and 18 effects in the app.';
   const f0 = FINISHES[0];
   const lights0 = lightsFor(f0.id);
   const body = `
 <header class="page-head wrap">
   <h1 class="page-h">Two rings of <em>soft light.</em></h1>
-  <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. Warm white always comes first, with three more colours chosen to suit each finish.</p>
+  <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. The light can be any colour: any colour you like, picked on a colour wheel or from 22 named shades, plus 12 scenes and 18 effects in the app. Below are a few colours that suit each finish.</p>
 </header>
 <section class="glow-stage" aria-labelledby="tryH">
   <div class="wrap split">
@@ -86,7 +86,7 @@ function light(): Built {
     </figure>
     <div>
       <h2 class="sec-h" id="tryH">Try the <em>colours.</em></h2>
-      <p class="sec-p">Choose a finish, then a ring colour, to get a feel for the evening light. The colour on screen is a guide; real light looks softer.</p>
+      <p class="sec-p">Choose a finish, then one of the colours we suggest for it, to get a feel for the evening light. The colour on screen is a guide; real light looks softer.</p>
       <div class="glow-ctl">
         <label class="field"><span>Finish</span><select id="glowFinish">${FINISHES.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
         <div class="glow-sw" id="glowSw" role="radiogroup" aria-label="Ring colour">${lights0.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 0}" style="--c:${l.hex}" data-hex="${l.hex}"><i aria-hidden="true"></i>${esc(l.name)}</button>`).join('')}</div>
@@ -100,7 +100,7 @@ function light(): Built {
     <div class="facts" data-reveal>
       <div><b>36<small> LEDs</small></b><span>The lower ring: light for the room</span></div>
       <div><b>15<small> LEDs</small></b><span>The upper ring: a wash across the ceiling</span></div>
-      <div><b>4<small> colours</small></b><span>Warm white, plus three chosen for your finish</span></div>
+      <div><b>22<small> named colours</small></b><span>Plus a full colour wheel, 12 scenes and 18 effects</span></div>
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@ function light(): Built {
 </section>`;
   return {
     path, title, description, llm: 'Discover', lastmod: UPDATED, images: FINISHES.map((f) => img(f.id, 'glow')),
-    markdown: `# ${title}\n\nHaloWing 1200 has two rings of LEDs: a lower ring of 36 LEDs that lights the room, and an upper ring of 15 LEDs that washes the ceiling. Warm white comes first, plus three colours per finish:\n\n${FINISHES.map((f) => `- ${f.name}: ${lightsFor(f.id).map((l) => l.name).join(', ')}`).join('\n')}`,
+    markdown: `# ${title}\n\nHaloWing 1200 has two rings of LEDs: a lower ring of 36 LEDs that lights the room, and an upper ring of 15 LEDs that washes the ceiling. The light can be any colour, with 12 scenes and 18 effects in the app. Colours we suggest for each finish:\n\n${FINISHES.map((f) => `- ${f.name}: ${lightsFor(f.id).map((l) => l.name).join(', ')}`).join('\n')}`,
     html: layout({ path, title, description, body, crumbs: [{ name: 'Light', path }], entry: ENTRY, schema: [webPage(path, title, description)] }),
   };
 }
@@ -185,7 +185,7 @@ function theApp(): Built {
   const description = 'Every HaloWing 1200 comes with a remote. The Anenoid app is coming: speed, light, Good Night and Pet Mode, plus Miro, a voice that responds to how you feel.';
   const areas: [string, string, string, string][] = [
     ['fan', 'Speed', 'From a whisper of air to a full breeze, with Breeze, Boost and Auto, and Summer and Winter modes.', 'The app’s fan screen: a speed dial with Breeze, Boost and Auto modes'],
-    ['light', 'Light', 'Brightness and colour for both rings, and a scene for every hour of the evening.', 'The app’s light screen: ring brightness and colour scenes'],
+    ['light', 'Light', 'Any colour for the light, 12 scenes for every hour of the evening, and 18 effects.', 'The app’s light screen: ring brightness and colour scenes'],
     ['goodnight', 'Good Night', 'The fan slows as you drift off, then rests until morning.', 'The app’s Good Night screen: the fan slowing overnight'],
     ['pet', 'Pet Mode', 'Gentle air for the ones who stay home, with a warning when the room gets too warm.', 'The app’s Pet Mode screen: a gentle top speed and a heat warning'],
   ];
@@ -243,7 +243,7 @@ function compare(): Built {
     ['Blades', (f) => esc(f.blades)],
     ['Body', (f) => esc(f.body)],
     ['Character', (f) => esc(f.line)],
-    ['Light colours', (f) => `<ul class="ldots">${dots(f.id)}</ul>`],
+    ['Suggested light', (f) => `<ul class="ldots">${dots(f.id)}</ul>`],
     ['Goes with', (f) => esc(f.goes)],
   ];
   const rooms: [string, string, string[]][] = [
@@ -257,7 +257,7 @@ function compare(): Built {
   const body = `
 <header class="page-head wrap">
   <h1 class="page-h">Compare the <em>finishes.</em></h1>
-  <p class="page-lede">Every HaloWing 1200 is the same fan: a 1200 mm BLDC fan with two rings of light and a remote. Only the finish changes, and with it the three ring colours. Here are all eight side by side.</p>
+  <p class="page-lede">Every HaloWing 1200 is the same fan: a 1200 mm BLDC fan with two rings of light and a remote. Only the finish changes, and with it the light colours we suggest. Here are all eight side by side.</p>
 </header>
 <section class="cmp-wrap wrap" aria-label="Finish comparison">
   <div class="cmp-pick" id="cmpPick" hidden>
@@ -284,7 +284,7 @@ function compare(): Built {
 </section>`;
   return {
     path, title, description, llm: 'Discover', lastmod: UPDATED,
-    markdown: `# ${title}\n\n| Finish | Blades | Body | Light colours | Goes with |\n|---|---|---|---|---|\n${FINISHES.map((f) => `| ${f.name} | ${f.blades} | ${f.body} | ${lightsFor(f.id).map((l) => l.name).join(', ')} | ${f.goes} |`).join('\n')}\n\n## Which finish for which room\n${rooms.map(([t, s, ids]) => `- ${t} (${s}): ${ids.map(name).join(', ')}`).join('\n')}`,
+    markdown: `# ${title}\n\n| Finish | Blades | Body | Suggested light | Goes with |\n|---|---|---|---|---|\n${FINISHES.map((f) => `| ${f.name} | ${f.blades} | ${f.body} | ${lightsFor(f.id).map((l) => l.name).join(', ')} | ${f.goes} |`).join('\n')}\n\n## Which finish for which room\n${rooms.map(([t, s, ids]) => `- ${t} (${s}): ${ids.map(name).join(', ')}`).join('\n')}`,
     html: layout({ path, title, description, body, crumbs: [{ name: 'Compare', path }], entry: ENTRY, schema: [webPage(path, title, description)] }),
   };
 }

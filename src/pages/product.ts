@@ -64,7 +64,7 @@ function setFinish(id: string, push = true) {
   $('#swName').textContent = f.name;
   $('#swLine').textContent = f.line;
   $('#lightDots').innerHTML = f.lights.map(([n, c]) => `<i style="--c:${c}" title="${n}"></i>`).join('');
-  $('#lightNames').textContent = f.lights.map(([n]) => n).join(', ');
+  $('#lightNames').textContent = `Suggested: ${f.lights.map(([n]) => n).join(', ')}`;
   $('#sbName').textContent = f.name;
   $('#sbDot').style.setProperty('--sw', BLADE[f.id]);
   $$<HTMLElement>('[data-add]').forEach((b) => (b.dataset.add = f.id));
@@ -144,19 +144,6 @@ $$<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', 
       bar.setAttribute('aria-hidden', String(!on));
       $('#sbAdd').tabIndex = on ? 0 : -1;
     }).observe(btn);
-  }
-}
-
-/* ---------------------------------------------------------------- the section bar highlights where you are */
-{
-  const links = $$<HTMLAnchorElement>('.anchors a');
-  const secs = links.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    secs.forEach((s) => io.observe(s));
   }
 }
 

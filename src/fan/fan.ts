@@ -744,9 +744,12 @@ export function createFan(opts: FanOptions): FanApi {
     gLower.position.y = -195 * ss(0.2, 1, e);
     if (model) {
       // the model: the uplight lens lifts off the motor top, the light kit drops, each blade slides out along itself
-      gUpper.position.y = 70 * ss(0.25, 1, e);
-      gLower.position.y = -150 * ss(0.2, 1, e);
-      bladeMeshes.forEach((m, i) => { const d = bladeDirs[i]; m.position.set(d.x * 300 * eB, -26 * eB, d.y * 300 * eB); });
+      // every part on its own level, top to bottom: canopy, rod, upper ring, motor, blades, lower ring
+      gCanopy.position.y = 230 * ss(0, 0.7, e);
+      gRod.position.y = 120 * ss(0.05, 0.75, e);
+      gUpper.position.y = 80 * ss(0.25, 1, e);
+      gLower.position.y = -330 * ss(0.2, 1, e);
+      bladeMeshes.forEach((m, i) => { const d = bladeDirs[i]; m.position.set(d.x * 150 * eB, -190 * eB, d.y * 150 * eB); });
     } else {
       for (const m of bladeMeshes) { m.position.z = BLADE_IN - 300 * eB; m.position.y = -26 * eB; }
     }
