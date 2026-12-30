@@ -4,6 +4,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/halowing-1200/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
