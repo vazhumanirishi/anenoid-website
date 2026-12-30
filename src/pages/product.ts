@@ -8,6 +8,7 @@ import { COMMERCE } from '../../site.config';
 import { FINISHES } from '../data';
 import { createStage } from './stage';
 import { mountFinRow } from '../shell/finrow';
+import { mountControl } from '../shell/control';
 
 initShell();
 
@@ -146,3 +147,6 @@ $$<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', 
     secs.forEach((s) => io.observe(s));
   }
 }
+
+// the app chapter: the phone's screen follows the step you are reading
+mountControl(document.querySelector<HTMLElement>('#app'), reduce);

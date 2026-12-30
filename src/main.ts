@@ -1,4 +1,5 @@
 import { mountFinRow } from './shell/finrow';
+import { mountControl } from './shell/control';
 import './styles.css';
 import './shell/shell.css';
 import './shell/content.css';
@@ -461,32 +462,7 @@ function frame() {
 
 /* ------------------------------------------------------------ the app: steps and real screens */
 
-const ctlSteps = $$('#controlSteps li');
-const screens = $$('.scr');
-let curStep = 0;
-function showStep(i: number) {
-  if (i === curStep) return;
-  curStep = i;
-  ctlSteps.forEach((l, j) => l.classList.toggle('is-on', j === i));
-  screens.forEach((s, j) => s.classList.toggle('is-on', j === i));
-}
-ScrollTrigger.matchMedia({
-  '(min-width: 900px)': () => {
-    ScrollTrigger.create({ trigger: '.control', start: 'top top', end: 'bottom bottom', onUpdate: (s) => showStep(Math.min(3, Math.floor(s.progress * 4.3))) });
-  },
-});
-ctlSteps.forEach((l, i) => l.addEventListener('click', () => showStep(i)));
-// on a phone the screens take turns while the section is in view
-ScrollTrigger.matchMedia({
-  '(max-width: 899px)': () => {
-    let timer = 0;
-    const st = ScrollTrigger.create({ trigger: '.phone', start: 'top 85%', end: 'bottom 15%', onToggle: (s) => {
-      clearInterval(timer);
-      if (s.isActive && !reduce) timer = window.setInterval(() => showStep((curStep + 1) % screens.length), 2800);
-    } });
-    return () => { clearInterval(timer); st.kill(); };
-  },
-});
+mountControl(document.querySelector<HTMLElement>('.control'), reduce);
 
 /* ------------------------------------------------------------ Miro: the app's dotted globe */
 

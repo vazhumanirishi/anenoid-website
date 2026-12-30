@@ -146,3 +146,31 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
 /* the section tabs stick just under the site bar while it shows, and slide up to the top when it hides */
 .anchors { transition: top .6s var(--out); }
 body.nav-shown .anchors { top: var(--navh, 76px); }
+
+/* ------------------------------------------------------------ in the box: the fan comes apart as you scroll */
+.pinside { border-top: 1px solid var(--line); }
+/* the pin floats above the travelling fan's canvas, so the words and labels sit over the blades */
+.pinside .inside-pin { z-index: 31; }
+
+/* ------------------------------------------------------------ the details: cards, as a marketplace lays them out */
+.spec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; margin-bottom: clamp(36px, 6vh, 64px); }
+.spec-head .sec-p { margin: 0 0 6px; }
+.spec-cards { columns: 3 300px; column-gap: 22px; }
+.spec-card { break-inside: avoid; margin: 0 0 22px; padding: 28px 28px 14px; border-radius: 22px;
+  background: linear-gradient(180deg, #fff 0%, #fff 60%, color-mix(in oklab, var(--p), #fff 50%) 100%);
+  color: var(--d); box-shadow: 0 1px 0 color-mix(in oklab, var(--d) 6%, transparent), 0 26px 50px -36px color-mix(in oklab, var(--d) 50%, transparent); }
+.spec-card h3 { font: 400 24px/1.15 var(--serif); font-optical-sizing: auto; letter-spacing: -.01em; margin-bottom: 14px; }
+.spec-card dl { margin: 0; }
+.spec-card dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; padding: 13px 0; border-top: 1px solid color-mix(in oklab, var(--d) 10%, transparent); }
+.spec-card dt { font-size: 14px; color: color-mix(in oklab, var(--d) 62%, transparent); }
+.spec-card dd { margin: 0; font-size: 14.5px; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.spec-card .tbc { font-weight: 400; font-style: italic; color: color-mix(in oklab, var(--d) 55%, transparent); }
+@media (max-width: 760px) {
+  .spec-head { grid-template-columns: 1fr; }
+  .spec-card { padding: 22px 20px 10px; }
+}
+@media (max-width: 760px) {
+  /* on a phone the fan stands to the left and only the part names sit beside it */
+  .pinside .labels li span { display: none; }
+  .pinside .labels li b { font-size: 17px; }
+}

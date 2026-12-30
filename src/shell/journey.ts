@@ -47,6 +47,14 @@ interface Scene {
   fixed: Partial<Pose> | null;
   slot: { side: 'right' | 'left'; share: number } | null;
   finish: FinishId | null;
+  /** a sticky child the fan holds still with while the scene is pinned */
+  pin: HTMLElement | null;
+  /** the scene takes the fan apart as it scrolls (data-fan-explode), with these part labels */
+  explode: boolean;
+  labels: HTMLLIElement[];
+  svg: SVGSVGElement | null;
+  top: number;
+  h: number;
   /** document scroll positions: the fan settles at yIn and leaves its slot after yOut */
   yIn: number;
   yOut: number;
@@ -104,6 +112,11 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
         fixed: el.dataset.fanPose ? { ...parse(el.dataset.fanPose), ...(ph ? parse(el.dataset.fanPoseM) : {}) } : null,
         slot: sl[0] === 'right' || sl[0] === 'left' ? { side: sl[0], share: Number(sl[1]) || 0.45 } : null,
         finish: (el.dataset.fanFinish as FinishId) || null,
+        pin: el.querySelector<HTMLElement>('[data-fan-pin]'),
+        explode: el.hasAttribute('data-fan-explode'),
+        labels: [...el.querySelectorAll<HTMLLIElement>('[data-labels] li')],
+        svg: el.querySelector<SVGSVGElement>('svg[data-labels-svg]'),
+        top, h,
         yIn: Math.max(0, yIn), yOut: Math.max(1, yOut),
       };
     });
@@ -118,7 +131,14 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     const p: Pose = { ...BASE, ...att };
     if (s.fixed) {
       Object.assign(p, s.fixed);
-      p.y = (s.fixed.y ?? 0) + (2 * -r.top) / vh; // follows its scene up the screen
+      // follows its scene up the screen; a pinned scene holds it still while its sticky child is pinned
+      const top = s.pin ? s.pin.getBoundingClientRect().top : r.top;
+      p.y = (s.fixed.y ?? 0) + (2 * -top) / vh;
+      if (s.explode) {
+        const t = clamp((scrollY - s.top) / Math.max(1, s.h - vh));
+        p.explode = smooth(clamp((t - 0.1) / 0.4)) * (1 - smooth(clamp((t - 0.92) / 0.08)));
+        p.yaw += t * 30;
+      }
       return p;
     }
     let left = r.left, w = r.width;
@@ -206,6 +226,46 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     s.x = p.x + offset.x; s.y = p.y; s.scale = p.scale; s.pitch = p.pitch; s.yaw = p.yaw + offset.yaw; s.roll = p.roll;
     s.spin = p.spin; s.explode = p.explode; s.light = p.light; s.upper = p.upper; s.day = p.day; s.opacity = a;
     s.r = p.r; s.g = p.g; s.b = p.b;
+    drawLabels(scenes[lead], p.explode * a);
+  }
+
+  /** Part labels for a scene that takes the fan apart: a line from each part to its name. */
+  let labelled: Scene | null = null;
+  function drawLabels(sc: Scene | undefined, on: number) {
+    if (labelled && (labelled !== sc || on < 0.01)) {
+      labelled.labels.forEach((l) => (l.style.opacity = '0'));
+      if (labelled.svg) labelled.svg.innerHTML = '';
+      labelled = null;
+    }
+    if (!fan || !sc || !sc.labels.length || on < 0.01) return;
+    labelled = sc;
+    const A = fan.anchors() as Record<string, { x: number; y: number } | undefined>;
+    const ph = isPhone();
+    const box = (sc.pin ?? sc.el).getBoundingClientRect();
+    let svg = '';
+    // top to bottom, alternating sides, each side keeping its labels a line apart and inside the screen
+    const prev: Record<number, number> = { [-1]: -1e9, [1]: -1e9 };
+    const list = [...sc.labels].sort((p, q) => (A[p.dataset.k!]?.y ?? 0) - (A[q.dataset.k!]?.y ?? 0));
+    list.forEach((li, i) => {
+      const a0 = A[li.dataset.k!];
+      if (!a0) return;
+      const a = { x: a0.x - box.left, y: a0.y - box.top };
+      const side = ph ? 1 : i % 2 ? 1 : -1;
+      const w = li.offsetWidth;
+      // on a phone every name lines up just right of the fan's spine, so none lands on a blade
+      const spine = (A.canopy?.x ?? a0.x) - box.left;
+      let lx = ph ? Math.max(a.x, spine) + 46 : a.x + side * 150;
+      lx = side > 0 ? Math.min(lx, box.width - w - 24) : Math.max(lx, w + 24);
+      let ly = Math.max(a.y - 10, prev[side] + (ph ? 30 : 52));
+      prev[side] = ly;
+      const show = clamp(on * 1.6 - i * 0.1);
+      li.style.opacity = String(show);
+      li.style.transform = `translate(${side > 0 ? lx + 8 : lx - li.offsetWidth - 8}px, ${ly - 12}px)`;
+      li.style.textAlign = side > 0 ? 'left' : 'right';
+      const len = Math.hypot(lx - a.x, ly - a.y);
+      svg += `<circle cx="${a.x}" cy="${a.y}" r="${2.5 * show}"/><path d="M${a.x} ${a.y} L${lx} ${ly}" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - show)}"/>`;
+    });
+    if (sc.svg) sc.svg.innerHTML = svg;
   }
 
   (async () => {

@@ -28,6 +28,22 @@ export function specGroups(): [string, [string, string][]][] {
 }
 export const specTable = (groups = specGroups()) => `<table class="spec-t">${groups.map(([g, rows]) => `<tbody><tr class="spec-g"><th colspan="2" scope="colgroup">${g}</th></tr>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody>`).join('')}</table>`;
 
+/** The details as cards, as a marketplace lays out product information: the specification and what the
+ *  law asks to be printed on the box, with nothing said twice. */
+export function specCards(): string {
+  const g = Object.fromEntries(specGroups());
+  const money = COMMERCE.mrp ? `${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(COMMERCE.mrp)} (inclusive of all taxes)` : TBA;
+  const cards: [string, [string, string][]][] = [
+    ['Size', g['Size']],
+    ['Motor and air', g['Motor and air']],
+    ['Light and control', [...g['Light'], ...g['Control']]],
+    ['On the box', [['Common name', 'Ceiling fan (with LED light)'], ['Net quantity', '1 N (one fan)'], ['MRP', money], ['Manufacturer', val(COMPANY.manufacturer)],
+      ...(COMPANY.packerOrImporter ? [['Packer / importer', esc(COMPANY.packerOrImporter)] as [string, string]] : []), ['Country of origin', val(COMPANY.countryOfOrigin)], ['Consumer care', esc(COMPANY.email) + (COMPANY.phone ? ` · ${esc(COMPANY.phone)}` : '')]]],
+    ['Warranty and certification', g['Assurance']],
+  ];
+  return cards.map(([t, rows]) => `<article class="spec-card" data-reveal><h3>${t}</h3><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></article>`).join('');
+}
+
 export const PRODUCT_FAQ: [string, string][] = [
   ['What size is HaloWing 1200?', 'Its three blades sweep 1200 mm, the most common size for Indian bedrooms and living rooms. From the ceiling to its lowest point it measures 414 mm with the 300 mm down rod it comes with.'],
   ['How do the two rings of light work?', 'A lower ring of 36 LEDs lights the room beneath the fan, and an upper ring of 15 LEDs washes the ceiling above it. Warm white comes first, with three further colours chosen to suit each finish.'],
@@ -133,7 +149,7 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<nav class="anchors" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#light">Light</a><a href="#design">Design</a><a href="#box">In the box</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a></div></nav>
+<nav class="anchors" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#light">Light</a><a href="#box">In the box</a><a href="#specs">Details</a><a href="#app">The app</a><a href="#faq">FAQ</a></div></nav>
 
 <section class="sec" id="overview" aria-labelledby="ovH">
   <div class="wrap split">
@@ -157,68 +173,58 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<section class="sec" id="design" aria-labelledby="deH">
-  <div class="wrap">
-    <h2 class="sec-h" id="deH" data-reveal>One finish, <em>every part.</em></h2>
-    <div class="trio">
-      <figure data-reveal><img data-fimg="canopy" src="${r(img(f0.id, 'canopy', true))}" width="600" height="600" alt="${esc(VIEWS[4].alt(f0.name))}" loading="lazy" decoding="async"><figcaption><b>Canopy and rod</b><span>A slim canopy and a 300 mm rod in the body’s finish.</span></figcaption></figure>
-      <figure data-reveal><img data-fimg="motor" src="${r(img(f0.id, 'motor', true))}" width="600" height="600" alt="${esc(VIEWS[3].alt(f0.name))}" loading="lazy" decoding="async"><figcaption><b>The body</b><span>The BLDC motor and both rings of light, held in one form.</span></figcaption></figure>
-      <figure data-reveal><img data-fimg="under" src="${r(img(f0.id, 'under', true))}" width="800" height="600" alt="${esc(VIEWS[1].alt(f0.name))}" loading="lazy" decoding="async"><figcaption><b>Three blades</b><span>Sculpted and balanced, 1200 mm from tip to tip.</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="box" aria-labelledby="boxH">
-  <div class="wrap split top">
-    <div data-reveal><h2 class="sec-h" id="boxH">Everything to hang it, <em>nothing extra.</em></h2>
-      <p class="sec-p">We recommend installation by a qualified electrician. Our <a class="text-link" href="${r('/support/installation/')}">installation guide</a> covers ceiling hooks, heights and safety.</p></div>
-    <ul class="box-list" data-reveal>
-      <li><b>Fan body</b><span>With the BLDC motor and both rings of light</span></li>
-      <li><b>Three blades</b><span>In your chosen finish</span></li>
-      <li><b>Down rod</b><span>300 mm</span></li>
-      <li><b>Ceiling canopy</b><span>In the body’s finish</span></li>
-      <li><b>Remote</b><span>To control speed and light</span></li>
-      <li class="box-tbc"><b>Fittings and manual</b><span class="tbc">Full list to be announced</span></li>
+<!-- In the box: the fan glides down from the light and comes apart as you scroll, each part named -->
+<section class="inside lux pinside" id="box" aria-labelledby="boxH" data-fan="pitch:10 yaw:25 spin:0 light:.45 upper:.35 day:.8" data-fan-pose="x:-.34 y:-.02 s:1.15" data-fan-pose-m="x:-.38 y:.16 s:1.25" data-fan-explode>
+  <div class="inside-pin" data-fan-pin>
+    <svg class="labels-svg" data-labels-svg aria-hidden="true"></svg>
+    <ul class="labels" data-labels aria-hidden="true">
+      <li data-k="canopy"><b>Ceiling canopy</b><span>Fixes the fan to the ceiling</span></li>
+      <li data-k="upper"><b>Upper ring</b><span>Washes the ceiling with light</span></li>
+      <li data-k="rod"><b>Down rod</b><span>Keeps the blades clear of the ceiling</span></li>
+      <li data-k="motor"><b>Brushless motor</b><span>Hidden within the body</span></li>
+      <li data-k="blade"><b>Three blades</b><span>Sculpted and balanced</span></li>
+      <li data-k="lower"><b>Lower ring</b><span>Lights the room</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="sec deep" id="specs" aria-labelledby="spH">
-  <div class="wrap split top">
-    <div data-reveal>
-      <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
-      <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them here, with the BEE star label and BIS licence, before sales open.</p>
-      <figure class="spec-fig" data-fan="s:1 pitch:4 yaw:0 spin:.18 light:.85 upper:.7 day:.55"><img src="${r('/img/products/halowing-1200-' + f0.id + '-hero-cut.webp')}" alt="HaloWing 1200 seen from the side" width="800" height="600" loading="lazy"></figure>
+    <div class="inside-text lux-head">
+      <h2 class="lux-h" id="boxH">Everything to hang it, <em>nothing extra.</em></h2>
+      <p class="lux-p">Each part arrives in your finish, with the remote that runs speed and light. Fittings and a manual complete the box; we will list them in full before sales open.</p>
+      <p class="lux-p"><a class="text-link" href="${r('/support/installation/')}">Installation guide</a></p>
     </div>
-    <div data-reveal>${specTable()}</div>
   </div>
 </section>
 
-<section class="sec" id="declarations" aria-labelledby="dcH">
-  <div class="wrap split top">
-    <div><h2 class="sec-h small-h" id="dcH">As printed on the box.</h2></div>
-    <table class="spec-t">
-      <tbody>
-        <tr><th scope="row">Common name</th><td>Ceiling fan (with LED light)</td></tr>
-        <tr><th scope="row">Net quantity</th><td>1 N (one fan)</td></tr>
-        <tr><th scope="row">MRP</th><td>${COMMERCE.mrp ? `${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(COMMERCE.mrp)} (inclusive of all taxes)` : TBA}</td></tr>
-        <tr><th scope="row">Manufacturer</th><td>${val(COMPANY.manufacturer)}</td></tr>
-        ${COMPANY.packerOrImporter ? `<tr><th scope="row">Packer / importer</th><td>${esc(COMPANY.packerOrImporter)}</td></tr>` : ''}
-        <tr><th scope="row">Country of origin</th><td>${val(COMPANY.countryOfOrigin)}</td></tr>
-        <tr><th scope="row">Dimensions</th><td>1200 mm sweep; 414 mm ceiling to lowest point</td></tr>
-        <tr><th scope="row">Consumer care</th><td>${esc(COMPANY.email)}${COMPANY.phone ? ` · ${esc(COMPANY.phone)}` : ''}</td></tr>
-        ${SPECS_TBC.beeLabelImage ? `<tr><th scope="row">BEE label</th><td><img src="${r('/' + SPECS_TBC.beeLabelImage)}" alt="BEE star label for HaloWing 1200" width="240" loading="lazy"></td></tr>` : ''}
-      </tbody>
-    </table>
+<!-- The details: the specification and the box declarations in one place, each fact once -->
+<section class="sec" id="specs" aria-labelledby="spH">
+  <div class="wrap">
+    <div class="spec-head" data-reveal>
+      <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
+      <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them, with the BEE star label and BIS licence, before sales open.</p>
+    </div>
+    <div class="spec-cards">${specCards()}</div>
   </div>
 </section>
 
-<section class="sec" id="app" aria-labelledby="apH">
-  <div class="wrap split">
-    <div data-reveal><h2 class="sec-h" id="apH">Your fan, <em>in your hand.</em></h2>
-      <p class="sec-p">The Anenoid app will set speed and light, slow the fan as you fall asleep with Good Night, and keep the air gentle for the ones who stay home with Pet Mode. Miro, its voice, will listen for how you feel.</p>
-      <p class="sec-p"><a class="text-link" href="${r('/the-app/')}">A look at the app</a></p></div>
-    <div class="phones" data-reveal><img src="${r('/img/app/fan.webp')}" width="368" height="796" alt="The Anenoid app’s fan screen: a speed dial with Breeze, Boost and Auto modes" loading="lazy" decoding="async"><img src="${r('/img/app/light.webp')}" width="368" height="796" alt="The Anenoid app’s light screen: ring brightness and colour scenes" loading="lazy" decoding="async"></div>
+<!-- The app: as on the home page, a pinned phone whose screen follows the step you are reading -->
+<section class="control lux pcontrol" id="app" aria-labelledby="apH">
+  <div class="control-pin wrap">
+    <div class="control-text lux-head">
+      <h2 class="lux-h" id="apH">Your fan, <em>in your hand.</em></h2>
+      <ol class="control-steps" id="controlSteps">
+        <li class="is-on"><b>Speed</b><span>From a whisper to a full breeze, with Summer and Winter modes.</span></li>
+        <li><b>Light</b><span>Brightness and colour for both rings.</span></li>
+        <li><b>Good Night</b><span>Eases the fan down as you fall asleep.</span></li>
+        <li><b>Pet Mode</b><span>A gentle top speed, and a warning if the room runs hot.</span></li>
+      </ol>
+      <p class="soon">The remote comes in the box; the app follows soon. <a class="text-link" href="${r('/the-app/')}">A look at the app</a></p>
+    </div>
+    <div class="phone" aria-label="Screens from the Anenoid app">
+      <div class="phone-screen">
+        <img class="scr is-on" src="${r('/img/app/fan.webp')}" alt="The app’s fan screen: a speed dial set to 3, with Breeze, Boost and Auto modes" width="780" height="1688" loading="lazy">
+        <img class="scr" src="${r('/img/app/light.webp')}" alt="The app’s light screen: the ring at 72% warm white, with scenes" width="780" height="1688" loading="lazy">
+        <img class="scr" src="${r('/img/app/goodnight.webp')}" alt="The app’s Good Night screen: the fan slowing from speed 3 to 1 overnight" width="780" height="1688" loading="lazy">
+        <img class="scr" src="${r('/img/app/pet.webp')}" alt="The app’s Pet Mode screen: a gentle top speed and a heat warning" width="780" height="1688" loading="lazy">
+      </div>
+    </div>
   </div>
 </section>
 

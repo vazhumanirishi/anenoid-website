@@ -22,7 +22,8 @@ const pending = (label: string) => `<span class="pending">${label} to be announc
 function about(): Built {
   const path = '/about/';
   const from = (to: string) => rel(path, to);
-  const shots = [['walnut', 'hero', 'HaloWing 1200 in Walnut & Black'], ['midnight', 'glow', 'Both rings of light glowing, seen from below'], ['champagne', 'motor', 'The body that hides the motor, in Champagne'], ['olive', 'under', 'HaloWing 1200 from below, in Deep Olive & Brass'], ['chalk', 'canopy', 'The ceiling canopy in Chalk White']];
+  // one finish on a page: every picture here is Midnight Black, the finish the page wears
+  const shots = [['midnight', 'hero', 'HaloWing 1200 in Midnight Black'], ['midnight', 'glow', 'Both rings of light glowing, seen from below'], ['midnight', 'motor', 'The body that hides the motor'], ['midnight', 'under', 'HaloWing 1200 seen from below'], ['midnight', 'canopy', 'The ceiling canopy']];
   const principles: [string, string][] = [
     ['One finish, canopy to blade tip', 'The canopy, the down rod and the motor body share one finish; the three blades wear another chosen to sit with it. Nothing is left plain, nothing is an afterthought.'],
     ['Two rings of light', 'A ring of 36 LEDs beneath the blades lights the room; a ring of 15 washes the ceiling above. Warm white to unwind, or a colour chosen for each finish.'],
@@ -36,7 +37,7 @@ function about(): Built {
   </section>
   <section class="sec"><div class="wrap split top">
     <div><h2 class="sec-h">For rooms that are <em>thought about.</em></h2>
-      <figure class="ab-fig" data-fan="pitch:20 yaw:24 spin:.22 light:.4" data-fan-finish="walnut"><img src="${from('/img/products/halowing-1200-walnut-hero-sm.webp')}" alt="HaloWing 1200 in Walnut & Black" width="800" height="600" loading="lazy"></figure></div>
+      <figure class="ab-fig" data-fan="pitch:20 yaw:24 spin:.22 light:.4"><img src="${from('/img/products/halowing-1200-midnight-hero-sm.webp')}" alt="HaloWing 1200 in Midnight Black" width="800" height="600" loading="lazy"></figure></div>
     <div class="sec-p ab-copy"><p>Most ceiling fans are chosen last and noticed least. Yet in an Indian home a fan turns for most of the year, above the bed and the sofa, in the middle of every ceiling.</p><p>HaloWing 1200 is for people who would rather it belonged there: who chose the walls, the timber and the lamps with care, and want the thing above them to be part of the same idea.</p></div>
   </div></section>
   <section class="sec deep" aria-labelledby="prTitle"><div class="wrap">

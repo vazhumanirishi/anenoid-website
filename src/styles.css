@@ -190,7 +190,11 @@ main, .footer { position: relative; z-index: 2; }
 .card-clip::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s var(--out);
   background: radial-gradient(80% 62% at 50% 40%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(0,0,0,.28) 100%),
     radial-gradient(55% 8% at 50% 72%, rgba(0,0,0,.22), transparent 70%); }
-.card:hover .card-clip::after, .card:focus-visible .card-clip::after { opacity: 1; }
+.card:hover .card-clip::after, .card:focus-visible .card-clip::after { opacity: 1; animation: sweep 7s ease-in-out infinite alternate; }
+/* the light inside the colour drifts slowly while the card is held, so the flood never sits flat */
+.card-clip::after { inset: -18%; }
+@keyframes sweep { 0% { transform: translate(-6%, -4%) scale(1); } 50% { transform: translate(5%, 3%) scale(1.06); } 100% { transform: translate(-3%, 6%) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .card:hover .card-clip::after { animation: none; } }
 .card-fill { position: absolute; z-index: 0; left: var(--mx, 50%); top: var(--my, 50%); width: 40px; height: 40px; margin: -20px 0 0 -20px; background: var(--cw); transform: scale(0);
   border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: blob var(--spin, 10s) linear infinite paused; transition: transform .9s cubic-bezier(.22,1,.36,1); }
 @keyframes blob { 0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 0deg; } 50% { border-radius: 61% 39% 35% 65% / 55% 62% 38% 45%; } 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 360deg; } }
