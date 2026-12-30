@@ -84,13 +84,9 @@ body.pdp-page .nav:not(.is-hidden) ~ main .anchors { top: 0; }
 .spec-t .spec-g th { padding-top: 30px; font: 500 11.5px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--champ); border-bottom-color: color-mix(in oklab, var(--champ) 30%, transparent); }
 .spec-t tbody:first-child .spec-g th { padding-top: 0; }
 .small-h { font-size: clamp(30px, 3vw, 44px); }
-.dims { width: 100%; max-width: 440px; margin-top: 40px; color: var(--soft); }
-.dims rect, .dims path { fill: color-mix(in oklab, var(--ivory) 14%, transparent); stroke: color-mix(in oklab, var(--ivory) 50%, transparent); stroke-width: 1; }
-.dims .ring { fill: color-mix(in oklab, var(--champ) 60%, transparent); }
-.dims .ceil { stroke: color-mix(in oklab, var(--ivory) 40%, transparent); stroke-width: 1; stroke-dasharray: 4 4; }
-.dims .dim { stroke: var(--champ); stroke-width: 1; }
-.dims text { fill: var(--soft); font: 400 12px var(--sans); text-anchor: middle; }
-.dims text.l { text-anchor: start; } .dims text.r { text-anchor: end; }
+.spec-fig { margin: 48px 0 0; aspect-ratio: 4 / 3; max-width: 560px; border-radius: 22px; display: grid; place-items: center;
+  background: radial-gradient(70% 60% at 50% 42%, color-mix(in oklab, var(--champ) 22%, transparent), transparent 70%), color-mix(in oklab, var(--ink) 70%, #000); }
+.spec-fig img { width: 92%; height: auto; transition: opacity .5s; }
 .phones { display: flex; justify-content: center; gap: 22px; }
 .phones img { width: min(220px, 40%); border-radius: 30px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px var(--line); }
 .phones img:last-child { margin-top: 60px; }

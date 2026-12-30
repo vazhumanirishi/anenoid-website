@@ -183,7 +183,14 @@ main, .footer { position: relative; z-index: 2; }
 .card { position: relative; flex: none; width: clamp(240px, 22vw, 320px); aspect-ratio: 3/4.1; scroll-snap-align: start; border-radius: 16px; background: #fff; color: #1b1512; text-align: left; isolation: isolate;
   box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -28px rgba(0,0,0,.35); transition: transform .6s var(--out), box-shadow .6s var(--out); }
 .card:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(0,0,0,.5); }
-.card-clip { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
+.card-clip { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden;
+  /* at rest, as in the reference: white paper that settles into a soft grey floor under the object */
+  background: radial-gradient(60% 9% at 50% 70%, rgba(20,16,30,.10), transparent 70%), linear-gradient(180deg, #fff 0%, #fff 52%, #f3f1f3 80%, #ebe8ec 100%); }
+/* the colour, once it floods in, is lit from the centre and falls darker to the edges, like a studio sweep */
+.card-clip::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s var(--out);
+  background: radial-gradient(80% 62% at 50% 40%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(0,0,0,.28) 100%),
+    radial-gradient(55% 8% at 50% 72%, rgba(0,0,0,.22), transparent 70%); }
+.card:hover .card-clip::after, .card:focus-visible .card-clip::after { opacity: 1; }
 .card-fill { position: absolute; z-index: 0; left: var(--mx, 50%); top: var(--my, 50%); width: 40px; height: 40px; margin: -20px 0 0 -20px; background: var(--cw); transform: scale(0);
   border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: blob var(--spin, 10s) linear infinite paused; transition: transform .9s cubic-bezier(.22,1,.36,1); }
 @keyframes blob { 0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 0deg; } 50% { border-radius: 61% 39% 35% 65% / 55% 62% 38% 45%; } 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; rotate: 360deg; } }

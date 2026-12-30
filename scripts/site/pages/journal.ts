@@ -102,7 +102,7 @@ function indexPage(list: Article[]): Built {
     <h1 class="page-h" data-reveal>Notes on air, light <em>and living well.</em></h1>
     <p class="page-lede" data-reveal>Plain guides to choosing, hanging and living with a ceiling fan, written by the people who make HaloWing 1200. Answers first, no jargon.</p>
   </section>
-  <section class="wrap jr-lead" aria-label="Latest article">${lead ? card(lead, path, true) : ''}</section>
+  <section class="wrap jr-lead" aria-labelledby="leadTitle"><h2 class="sr-only" id="leadTitle">Latest article</h2>${lead ? card(lead, path, true) : ''}</section>
   <section class="wrap jr-list" aria-labelledby="allTitle">
     <div class="jr-bar">
       <h2 class="sr-only" id="allTitle">All articles</h2>

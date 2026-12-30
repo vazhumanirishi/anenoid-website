@@ -196,11 +196,13 @@ body.sub .footer.lux { --ink: var(--d); --ivory: var(--p); --champ: var(--glint)
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 18px; counter-reset: card; }
 .card-l { --cw: var(--w); --cx: var(--x); --ct: var(--t); --mx: 50%; --my: 100%;
   position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 12px; min-height: 260px;
-  padding: 26px 26px 22px; border-radius: 18px; background: color-mix(in oklab, var(--p), #fff 72%); color: var(--d);
+  padding: 26px 26px 22px; border-radius: 18px; color: var(--d);
+  background: radial-gradient(70% 10% at 50% 100%, color-mix(in oklab, var(--d) 10%, transparent), transparent 70%), linear-gradient(180deg, #fff 0%, #fff 48%, color-mix(in oklab, var(--p), #fff 55%) 100%);
   box-shadow: 0 1px 0 color-mix(in oklab, var(--d) 6%, transparent), 0 24px 50px -34px color-mix(in oklab, var(--d) 45%, transparent);
   text-decoration: none; counter-increment: card; transition: transform .6s var(--out), box-shadow .6s var(--out), color .5s; }
 .card-l::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cw);
-  background-image: repeating-radial-gradient(circle at 18% 118%, transparent 0 26px, color-mix(in oklab, var(--cx) 16%, transparent) 26px 27px);
+  /* lit from the centre, falling darker to the edges, as the cards in the reference */
+  background-image: radial-gradient(80% 70% at 50% 35%, rgba(255,255,255,.2), rgba(255,255,255,0) 60%), radial-gradient(140% 110% at 50% 40%, transparent 55%, rgba(0,0,0,.26) 100%);
   clip-path: circle(0% at var(--mx) var(--my)); transition: clip-path .9s var(--out); }
 .card-l::after { content: counter(card); position: absolute; z-index: -1; right: 14px; top: -6px; font: 400 clamp(120px, 11vw, 170px)/1 var(--giant);
   color: color-mix(in oklab, var(--d) 6%, transparent); transition: color .6s var(--out), transform .9s var(--out); pointer-events: none; }
@@ -397,6 +399,9 @@ body.sub .parts h3, body.sub .glow-grid b, body.sub .strip b, body.sub .trio fig
 body.sub .price b { font: 300 34px/1.05 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; text-transform: none; }
 /* figures: narrow Archivo, equal widths, so 1200 / 414 / 300 line up and read like the hero's quiet cousin */
 body.sub .facts b { font: 500 clamp(44px, 4.2vw, 62px)/.92 var(--sans); font-stretch: 75%; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+body.sub .facts b small { font-size: .34em; font-stretch: 90%; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-left: .2em; color: var(--champ); }
+.facts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+.facts:has(> :nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
 body.sub .spec-t td, body.sub .spec-t th, body.sub table { font-variant-numeric: tabular-nums lining-nums; }
 .menu nav a { font: 300 clamp(40px, 11vw, 64px)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; text-transform: none; }
 /* reading */

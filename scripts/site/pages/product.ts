@@ -188,17 +188,7 @@ export function productPages(): Built[] {
     <div data-reveal>
       <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
       <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them here, with the BEE star label and BIS licence, before sales open.</p>
-      <svg class="dims" viewBox="0 0 420 300" role="img" aria-label="Dimensions: 1200 mm blade sweep, 414 mm from the ceiling to the lowest point">
-        <line x1="20" y1="22" x2="400" y2="22" class="ceil"/>
-        <rect x="190" y="22" width="40" height="12" rx="3"/><rect x="206" y="34" width="8" height="86"/>
-        <path d="M184 120h52l-6 34h-40z"/><rect x="186" y="154" width="48" height="10" rx="3" class="ring"/>
-        <path d="M60 140c40-6 90-6 126 2l-4 8c-38-4-84-2-122 0z"/><path d="M360 140c-40-6-90-6-126 2l4 8c38-4 84-2 122 0z"/>
-        <line x1="60" y1="210" x2="360" y2="210" class="dim"/><line x1="60" y1="200" x2="60" y2="220" class="dim"/><line x1="360" y1="200" x2="360" y2="220" class="dim"/>
-        <text x="210" y="236">1200 mm sweep</text>
-        <line x1="290" y1="22" x2="290" y2="164" class="dim"/><line x1="282" y1="164" x2="298" y2="164" class="dim"/>
-        <text x="300" y="98" class="l">414 mm</text>
-        <text x="150" y="80" class="r">300 mm rod</text>
-      </svg>
+      <figure class="spec-fig" data-fan="s:1 pitch:4 yaw:0 spin:.18 light:.85 upper:.7 day:.55"><img src="${r('/img/products/halowing-1200-' + f0.id + '-hero-cut.webp')}" alt="HaloWing 1200 seen from the side" width="800" height="600" loading="lazy"></figure>
     </div>
     <div data-reveal>${specTable()}</div>
   </div>

@@ -189,7 +189,8 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     return { p: null, lead: n - 1 };
   }
 
-  let shown = false;
+  // start as 'shown' so the very first empty frame hides the canvas (a page with no scenes never shows the fan)
+  let shown = true;
   function frame() {
     if (!fan) return;
     const { p, lead, a = 1 } = poseAt(scrollY);
@@ -209,8 +210,10 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
 
   (async () => {
     try {
-      const { createFan } = await import('../fan/fan');
       measure();
+      // a page with no scene for the fan (an article, a policy) loads no 3D at all
+      if (!document.querySelector('[data-fan]')) { canvas.remove(); resolve(null); return; }
+      const { createFan } = await import('../fan/fan');
       const first = scenes[0]?.finish ?? pageFinish;
       worn = first;
       fan = createFan({ canvas, finish: first, maxDpr: isPhone() ? 1.5 : 2, reduceMotion: false,

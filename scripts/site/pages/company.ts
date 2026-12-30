@@ -22,11 +22,12 @@ const pending = (label: string) => `<span class="pending">${label} to be announc
 function about(): Built {
   const path = '/about/';
   const from = (to: string) => rel(path, to);
+  const shots = [['walnut', 'hero', 'HaloWing 1200 in Walnut & Black'], ['midnight', 'glow', 'Both rings of light glowing, seen from below'], ['champagne', 'motor', 'The body that hides the motor, in Champagne'], ['olive', 'under', 'HaloWing 1200 from below, in Deep Olive & Brass'], ['chalk', 'canopy', 'The ceiling canopy in Chalk White']];
   const principles: [string, string][] = [
     ['One finish, canopy to blade tip', 'The canopy, the down rod and the motor body share one finish; the three blades wear another chosen to sit with it. Nothing is left plain, nothing is an afterthought.'],
     ['Two rings of light', 'A ring of 36 LEDs beneath the blades lights the room; a ring of 15 washes the ceiling above. Warm white to unwind, or a colour chosen for each finish.'],
     ['A quiet motor, out of sight', 'A brushless DC motor sits hidden within the body. You hear moving air rather than a machine, and control speed in fine steps.'],
-    ['Made to be looked at', 'A ceiling fan is the largest object most rooms hang in the air. We treat it as something you will look at every day, from every angle.'],
+    ['Drawn for every angle', 'A ceiling fan is the largest object most rooms hang in the air. We treat it as something you will look at every day, from every angle.'],
     ['Honest pictures', 'The images on this site are computer renders of the 3D design, and we say so. Screens show colour differently, so we recommend choosing a finish from a physical sample.'],
   ];
   const body = `<section class="page-head wrap" id="top">
@@ -34,12 +35,13 @@ function about(): Built {
     <p class="page-lede" data-reveal>Anenoid makes ceiling fans for people who care how a room looks and feels. Our first, HaloWing 1200, is a 1200 mm fan with a brushless DC motor, two rings of light and eight finishes, designed for Indian homes.</p>
   </section>
   <section class="sec"><div class="wrap split top">
-    <div><h2 class="sec-h">For rooms that are <em>thought about.</em></h2></div>
+    <div><h2 class="sec-h">For rooms that are <em>thought about.</em></h2>
+      <figure class="ab-fig" data-fan="pitch:20 yaw:24 spin:.22 light:.4" data-fan-finish="walnut"><img src="${from('/img/products/halowing-1200-walnut-hero-sm.webp')}" alt="HaloWing 1200 in Walnut & Black" width="800" height="600" loading="lazy"></figure></div>
     <div class="sec-p ab-copy"><p>Most ceiling fans are chosen last and noticed least. Yet in an Indian home a fan turns for most of the year, above the bed and the sofa, in the middle of every ceiling.</p><p>HaloWing 1200 is for people who would rather it belonged there: who chose the walls, the timber and the lamps with care, and want the thing above them to be part of the same idea.</p></div>
   </div></section>
   <section class="sec deep" aria-labelledby="prTitle"><div class="wrap">
     <h2 class="sec-h" id="prTitle">Five things you can <em>see in the fan.</em></h2>
-    <ol class="ab-list">${principles.map(([h, p], i) => `<li data-reveal><span class="ab-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
+    <ol class="ab-list">${principles.map(([h, p], i) => `<li data-reveal><figure class="ab-shot"><img src="${from('/img/products/halowing-1200-' + shots[i][0] + '-' + shots[i][1] + '-sm.webp')}" alt="${shots[i][2]}" loading="lazy" width="600" height="${shots[i][1] === 'hero' || shots[i][1] === 'under' ? 450 : 600}"></figure><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
   </div></section>
   <section class="sec" aria-labelledby="pubTitle"><div class="wrap split top">
     <div><h2 class="sec-h" id="pubTitle">What we will <em>publish.</em></h2><p class="sec-p">We would rather tell you something is not confirmed than guess. Before we take a single order, these will be on this site:</p></div>

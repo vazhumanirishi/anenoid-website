@@ -66,7 +66,7 @@ function hub(faq: Group[]): Built {
     <h1 class="page-h" data-reveal>Help <em>centre.</em></h1>
     <p class="page-lede" data-reveal>Everything about owning HaloWing 1200, from the ceiling fixing to the last rotation of the night. If you can't find an answer here, write to us and a person will reply.</p>
   </section>
-  <section class="wrap sup-grid" aria-label="Help topics">
+  <section class="wrap sup-grid" aria-labelledby="topicsTitle"><h2 class="sr-only" id="topicsTitle">Help topics</h2>
     <div class="cards">${cards.map(([p, t, d]) => `<a class="card-l" href="${from(p)}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Read ${ICON.arrow}</span></a>`).join('')}</div>
   </section>
   ${quick.length ? `<section class="sec deep" aria-labelledby="quickTitle"><div class="wrap split top">

@@ -98,9 +98,9 @@ function light(): Built {
 <section class="sec">
   <div class="wrap">
     <div class="facts" data-reveal>
-      <div><b>36 LEDs</b><span>The lower ring: light for the room</span></div>
-      <div><b>15 LEDs</b><span>The upper ring: a wash across the ceiling</span></div>
-      <div><b>4 colours</b><span>Warm white, plus three chosen for your finish</span></div>
+      <div><b>36<small> LEDs</small></b><span>The lower ring: light for the room</span></div>
+      <div><b>15<small> LEDs</small></b><span>The upper ring: a wash across the ceiling</span></div>
+      <div><b>4<small> colours</small></b><span>Warm white, plus three chosen for your finish</span></div>
     </div>
   </div>
 </section>
@@ -157,9 +157,9 @@ function design(): Built {
       <p class="sec-p">The 1200 mm sweep is the most common size for bedrooms and living rooms. With its 300 mm rod, HaloWing 1200 reaches 414 mm below the ceiling.</p>
       <p class="sec-p"><a class="text-link" href="${r('/halowing-1200/#specs')}">Full specifications</a> · <a class="text-link" href="${r('/journal/ceiling-fan-size-by-room/')}">What size fan for your room?</a></p></div>
     <div class="facts" data-reveal>
-      <div><b>1200 mm</b><span>Blade sweep, three blades</span></div>
-      <div><b>414 mm</b><span>Ceiling to lowest point</span></div>
-      <div><b>300 mm</b><span>Down rod</span></div>
+      <div><b>1200<small> mm</small></b><span>Blade sweep, three blades</span></div>
+      <div><b>414<small> mm</small></b><span>Ceiling to lowest point</span></div>
+      <div><b>300<small> mm</small></b><span>Down rod</span></div>
       <div><b>8</b><span>Finishes, each one colour or pairing throughout</span></div>
     </div>
   </div>
