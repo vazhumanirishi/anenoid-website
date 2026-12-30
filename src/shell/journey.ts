@@ -51,6 +51,8 @@ interface Scene {
   pin: HTMLElement | null;
   /** the scene takes the fan apart as it scrolls (data-fan-explode), with these part labels */
   explode: boolean;
+  /** attitudes to turn through as the scene's range scrolls by (data-fan-seq="a | b | c") */
+  seq: Partial<Pose>[] | null;
   labels: HTMLLIElement[];
   svg: SVGSVGElement | null;
   top: number;
@@ -102,7 +104,10 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     scenes = els.filter((el) => !(ph && el.dataset.fanM === 'off') && el.offsetParent !== null).map((el) => {
       const attitude = { ...parse(el.dataset.fan), ...(ph ? parse(el.dataset.fanM) : {}) };
       const sl = (el.dataset.fanSlot ?? '').split(':');
-      const r = el.getBoundingClientRect();
+      // a scene can take its timing from an ancestor (data-fan-range="section"): the gallery's sticky
+      // frame holds the fan while the whole buy section scrolls past
+      const rangeEl = (el.dataset.fanRange ? el.closest<HTMLElement>(el.dataset.fanRange) : null) ?? el;
+      const r = rangeEl.getBoundingClientRect();
       const top = r.top + sy, h = r.height, cy = top + h / 2;
       let yIn = cy - 0.62 * vh, yOut = cy - 0.38 * vh;
       // a tall scene (a hero) keeps the fan for as long as most of it is on screen
@@ -114,8 +119,10 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
         finish: (el.dataset.fanFinish as FinishId) || null,
         pin: el.querySelector<HTMLElement>('[data-fan-pin]'),
         explode: el.hasAttribute('data-fan-explode'),
-        labels: [...el.querySelectorAll<HTMLLIElement>('[data-labels] li')],
-        svg: el.querySelector<SVGSVGElement>('svg[data-labels-svg]'),
+        seq: el.dataset.fanSeq ? el.dataset.fanSeq.split('|').map((x) => parse(x)) : null,
+        // labels may have been lifted out to a layer above the fan; they name their scene with data-of
+        labels: [...document.querySelectorAll<HTMLLIElement>(`[data-labels][data-of="${el.id}"] li`), ...el.querySelectorAll<HTMLLIElement>('[data-labels]:not([data-of]) li')],
+        svg: document.querySelector<SVGSVGElement>(`svg[data-labels-svg][data-of="${el.id}"]`) ?? el.querySelector<SVGSVGElement>('svg[data-labels-svg]'),
         top, h,
         yIn: Math.max(0, yIn), yOut: Math.max(1, yOut),
       };
@@ -129,6 +136,16 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     const ph = isPhone();
     const att = { ...parse(s.el.dataset.fan), ...(ph ? parse(s.el.dataset.fanM) : {}) };
     const p: Pose = { ...BASE, ...att };
+    if (s.seq && s.seq.length > 1) {
+      const n = s.seq.length - 1;
+      const held = s.el.dataset.fanAt;
+      const k = held !== undefined ? Number(held) : clamp((scrollY - s.yIn) / Math.max(1, s.yOut - s.yIn)) * n;
+      const i = Math.min(n - 1, Math.floor(k)), f = smooth(clamp(k - i));
+      const A = { ...BASE, ...att, ...s.seq[i] }, B = { ...BASE, ...att, ...s.seq[i + 1] };
+      for (const key of NUM) p[key] = A[key] + (B[key] - A[key]) * f;
+      const view = Math.round(k);
+      if (s.el.dataset.fanView !== String(view)) { s.el.dataset.fanView = String(view); s.el.dispatchEvent(new CustomEvent('fanview', { detail: view })); }
+    }
     if (s.fixed) {
       Object.assign(p, s.fixed);
       // follows its scene up the screen; a pinned scene holds it still while its sticky child is pinned
@@ -148,7 +165,7 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     p.y = 1 - (2 * cy) / vh;
     // the sweep fills the slot's width, and never more than the slot's height allows at this angle
     const fit = Math.min(w * 0.94, r.height * 1.7);
-    p.scale = (att.scale ?? 1) * fit / (0.7 * m);
+    p.scale = p.scale * fit / (0.7 * m);
     return p;
   }
   const away = (p: Pose, dir: 1 | -1): Pose => ({ ...p, y: p.y + 2.4 * dir, scale: p.scale * 0.8, yaw: p.yaw + 50 * dir, pitch: p.pitch + 10 });

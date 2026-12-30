@@ -35,3 +35,21 @@ export function mountControl(section: HTMLElement | null, reduce: boolean) {
     },
   });
 }
+
+/** The app screens are real captures in the app's warm copper theme. Turning their hue and saturation
+    towards the finish's accent shows the app dressed in the same colour as the page. */
+const APP_HSL = [24, 0.6] as const; // the app's copper accent
+function hsl(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s, l];
+}
+export function tintScreens(accent: string) {
+  const [h, s] = hsl(accent);
+  const rot = h - APP_HSL[0];
+  const sat = Math.max(0.7, Math.min(1.3, s / APP_HSL[1]));
+  document.documentElement.style.setProperty('--appf', `hue-rotate(${rot.toFixed(0)}deg) saturate(${sat.toFixed(2)})`);
+}

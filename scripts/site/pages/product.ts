@@ -10,7 +10,6 @@ export const VIEWS: { v: string; alt: (n: string) => string; w: number; h: numbe
   { v: 'under', alt: (n) => `HaloWing 1200 in ${n} from below, with the lower ring of light on`, w: 1600, h: 1200 },
   { v: 'glow', alt: (n) => `The lower ring of HaloWing 1200 in ${n}, glowing warm white`, w: 1200, h: 1200 },
   { v: 'motor', alt: (n) => `Close-up of the HaloWing 1200 motor body and light ring in ${n}`, w: 1200, h: 1200 },
-  { v: 'canopy', alt: (n) => `The ceiling canopy and down rod of HaloWing 1200 in ${n}`, w: 1200, h: 1200 },
 ];
 
 const TBA = '<span class="tbc">To be announced</span>';
@@ -70,7 +69,7 @@ export function productPages(): Built[] {
   const finishesJson = JSON.stringify(FINISHES.map((f) => ({ id: f.id, name: f.name, line: f.line, blades: f.blades, body: f.body, lights: lightsFor(f.id).map((l) => [l.name, l.hex]) })));
 
   const gallery = `<div class="gal" id="gal" aria-roledescription="gallery" aria-label="Pictures of HaloWing 1200">
-      <div class="gal-main">
+      <div class="gal-main" data-fan="spin:0 light:0" data-fan-range=".pdp" data-fan-seq="pitch:12 yaw:22 light:0 day:1 | pitch:34 yaw:12 light:1 day:.6 upper:.6 | s:.92 pitch:84 yaw:30 light:1 day:.3 upper:.9 | s:.95 pitch:3 yaw:-28 light:.6 day:.9 upper:.5">
         ${VIEWS.map((v, i) => `<figure class="gal-slide${i === 0 ? ' on' : ''}" data-view="${v.v}"><img src="${r(img(f0.id, v.v))}" srcset="${r(img(f0.id, v.v, true))} ${v.w / 2}w, ${r(img(f0.id, v.v))} ${v.w}w" sizes="(max-width: 980px) 100vw, 56vw" width="${v.w}" height="${v.h}" alt="${esc(v.alt(f0.name))}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></figure>`).join('')}
         <div class="gal-count" aria-hidden="true"><b id="galN">1</b> / ${VIEWS.length}</div>
         <button class="gal-arrow prev" type="button" data-gal="-1" aria-label="Previous picture">${ICON.arrow}</button>
@@ -132,6 +131,7 @@ export function productPages(): Built[] {
       <legend><span>Finish</span> <b id="swName">${esc(f0.name)}</b></legend>
       <div class="sw-row">${FINISHES.map(swatch).join('')}</div>
       <p class="sw-line" id="swLine">${esc(f0.line)}</p>
+      <p class="sw-more"><a class="text-link" href="#finishes">See the other seven finishes</a></p>
     </fieldset>
     <div class="lights"><span class="small">Light</span><span id="lightDots" class="light-dots">${lightsFor(f0.id).map((l) => `<i style="--c:${l.hex}" title="${esc(l.name)}"></i>`).join('')}</span><span class="small" id="lightNames">${lightsFor(f0.id).map((l) => esc(l.name)).join(', ')}</span></div>
     <div class="buy-row">
@@ -149,7 +149,7 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<nav class="anchors" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#light">Light</a><a href="#box">In the box</a><a href="#specs">Details</a><a href="#app">The app</a><a href="#faq">FAQ</a></div></nav>
+<nav class="anchors" aria-label="On this page"><div class="wrap"><a href="#overview">Overview</a><a href="#light">Light</a><a href="#box">In the box</a><a href="#app">The app</a><a href="#specs">Details</a><a href="#finishes">Finishes</a></div></nav>
 
 <section class="sec" id="overview" aria-labelledby="ovH">
   <div class="wrap split">
@@ -176,8 +176,8 @@ export function productPages(): Built[] {
 <!-- In the box: the fan glides down from the light and comes apart as you scroll, each part named -->
 <section class="inside lux pinside" id="box" aria-labelledby="boxH" data-fan="pitch:10 yaw:25 spin:0 light:.45 upper:.35 day:.8" data-fan-pose="x:-.34 y:-.02 s:1.15" data-fan-pose-m="x:-.38 y:.16 s:1.25" data-fan-explode>
   <div class="inside-pin" data-fan-pin>
-    <svg class="labels-svg" data-labels-svg aria-hidden="true"></svg>
-    <ul class="labels" data-labels aria-hidden="true">
+    <svg class="labels-svg" data-labels-svg data-of="box" aria-hidden="true"></svg>
+    <ul class="labels" data-labels data-of="box" aria-hidden="true">
       <li data-k="canopy"><b>Ceiling canopy</b><span>Fixes the fan to the ceiling</span></li>
       <li data-k="upper"><b>Upper ring</b><span>Washes the ceiling with light</span></li>
       <li data-k="rod"><b>Down rod</b><span>Keeps the blades clear of the ceiling</span></li>
@@ -190,17 +190,6 @@ export function productPages(): Built[] {
       <p class="lux-p">Each part arrives in your finish, with the remote that runs speed and light. Fittings and a manual complete the box; we will list them in full before sales open.</p>
       <p class="lux-p"><a class="text-link" href="${r('/support/installation/')}">Installation guide</a></p>
     </div>
-  </div>
-</section>
-
-<!-- The details: the specification and the box declarations in one place, each fact once -->
-<section class="sec" id="specs" aria-labelledby="spH">
-  <div class="wrap">
-    <div class="spec-head" data-reveal>
-      <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
-      <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them, with the BEE star label and BIS licence, before sales open.</p>
-    </div>
-    <div class="spec-cards">${specCards()}</div>
   </div>
 </section>
 
@@ -228,10 +217,14 @@ export function productPages(): Built[] {
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="fqH">
-  <div class="wrap split top">
-    <div><h2 class="sec-h" id="fqH">Asked <em>and answered.</em></h2><p class="sec-p">More in our <a class="text-link" href="${r('/support/faq/')}">help centre</a>.</p></div>
-    <div class="faq">${PRODUCT_FAQ.map(([q, a], i) => `<details data-group="pdp"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
+<!-- The details: the specification and the box declarations in one place, each fact once -->
+<section class="sec" id="specs" aria-labelledby="spH">
+  <div class="wrap">
+    <div class="spec-head" data-reveal>
+      <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
+      <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them, with the BEE star label and BIS licence, before sales open.</p>
+    </div>
+    <div class="spec-cards">${specCards()}</div>
   </div>
 </section>
 
@@ -287,7 +280,6 @@ export function productPages(): Built[] {
     ],
     hasVariant: FINISHES.map((f) => ({ '@type': 'Product', sku: `HW1200-${f.id.toUpperCase()}`, name: `Anenoid HaloWing 1200, ${f.name}`, color: f.name, url: `${abs(path)}?finish=${f.id}`, image: abs(img(f.id, 'hero')), ...offer(f.id) })),
   };
-  const faq = { '@type': 'FAQPage', mainEntity: PRODUCT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
   return [{
     path, title: 'HaloWing 1200: BLDC ceiling fan with two rings of light', llm: 'Product', lastmod: '2026-12-29',
@@ -298,7 +290,7 @@ export function productPages(): Built[] {
       path, title: 'HaloWing 1200: BLDC ceiling fan with two rings of light',
       description: 'HaloWing 1200 by Anenoid: a 1200 mm BLDC ceiling fan with two rings of LED light, a remote and eight finishes. Reserve your finish today.',
       crumbs: [{ name: 'HaloWing 1200', path }], ogType: 'product', ogImage: `img/og/halowing-1200-${f0.id}.jpg`,
-      entry: '/src/pages/product.ts', bodyClass: 'sub pdp-page', schema: [group, faq],
+      entry: '/src/pages/product.ts', bodyClass: 'sub pdp-page', schema: [group],
       head: `<link rel="preload" as="image" href="${r(img(f0.id, 'hero'))}" imagesrcset="${r(img(f0.id, 'hero', true))} 800w, ${r(img(f0.id, 'hero'))} 1600w" imagesizes="(max-width: 980px) 100vw, 56vw" fetchpriority="high">`,
       body,
     }),

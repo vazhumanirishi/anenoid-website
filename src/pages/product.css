@@ -149,8 +149,10 @@ body.nav-shown .anchors { top: var(--navh, 76px); }
 
 /* ------------------------------------------------------------ in the box: the fan comes apart as you scroll */
 .pinside { border-top: 1px solid var(--line); }
-/* the pin floats above the travelling fan's canvas, so the words and labels sit over the blades */
-.pinside .inside-pin { z-index: 31; }
+/* the words and labels float above the travelling fan's canvas while the scene is pinned */
+.pin-float { position: fixed; inset: 0; z-index: 31; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s var(--out), visibility 0s .6s; background: transparent; }
+.pin-float.is-on { opacity: 1; visibility: visible; transition: opacity .6s var(--out); }
+.pin-float .inside-text { pointer-events: auto; }
 
 /* ------------------------------------------------------------ the details: cards, as a marketplace lays them out */
 .spec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; margin-bottom: clamp(36px, 6vh, 64px); }
@@ -171,6 +173,11 @@ body.nav-shown .anchors { top: var(--navh, 76px); }
 }
 @media (max-width: 760px) {
   /* on a phone the fan stands to the left and only the part names sit beside it */
-  .pinside .labels li span { display: none; }
-  .pinside .labels li b { font-size: 17px; }
+  .pin-float .labels li span { display: none; }
+  .pin-float .labels li b { font-size: 17px; }
 }
+
+/* one finish on the page: only the chosen swatch shows; the other seven wait in the cards further down */
+.sws .sw:not(:has(input:checked)) { display: none; }
+.sws .sw-row { gap: 0; }
+.sw-more { margin-top: 10px; font-size: 14px; }

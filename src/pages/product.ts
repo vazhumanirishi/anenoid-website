@@ -8,7 +8,8 @@ import { COMMERCE } from '../../site.config';
 import { FINISHES } from '../data';
 import { createStage } from './stage';
 import { mountFinRow } from '../shell/finrow';
-import { mountControl } from '../shell/control';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mountControl, tintScreens } from '../shell/control';
 
 initShell();
 
@@ -29,8 +30,17 @@ function show(i: number) {
   thumbs.forEach((t, k) => { t.classList.toggle('on', k === at); t.setAttribute('aria-selected', String(k === at)); });
   $('#galN').textContent = String(at + 1);
 }
-thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.to))));
-$$('[data-gal]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.gal))));
+// with the 3D fan in the frame, the thumbnails turn it to each view; scrolling the buy column turns it too
+const galMain = $('.gal-main');
+let heldAt = 0;
+const pickView = (i: number) => {
+  show(i);
+  if (document.body.classList.contains('jfan-on')) { galMain.dataset.fanAt = String(at); heldAt = scrollY; }
+};
+galMain.addEventListener('fanview', (e) => { if (galMain.dataset.fanAt === undefined) show((e as CustomEvent<number>).detail); });
+addEventListener('scroll', () => { if (galMain.dataset.fanAt !== undefined && Math.abs(scrollY - heldAt) > 80) delete galMain.dataset.fanAt; }, { passive: true });
+thumbs.forEach((t) => t.addEventListener('click', () => pickView(Number(t.dataset.to))));
+$$('[data-gal]').forEach((b) => b.addEventListener('click', () => pickView(at + Number(b.dataset.gal))));
 $('#gal').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
 // swipe on touch screens
 {
@@ -48,6 +58,8 @@ function setFinish(id: string, push = true) {
   // the page takes on the finish's own colour world, as the home page does
   const w = FINISHES.find((x) => x.id === f.id);
   if (w) for (const k of ['w', 't', 'x', 'd', 'p', 'a', 'g'] as const) document.body.style.setProperty(`--${k}`, w[k]);
+  // the app's screens wear the page's colour too
+  if (w) tintScreens(w.a);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', w?.w ?? '#2f5bd8');
   $('#swName').textContent = f.name;
   $('#swLine').textContent = f.line;
@@ -150,3 +162,21 @@ $$<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', 
 
 // the app chapter: the phone's screen follows the step you are reading
 mountControl(document.querySelector<HTMLElement>('#app'), reduce);
+
+// In the box: the words and part labels float on a layer above the travelling fan (the page's main column
+// sits below the fan's canvas), shown while the scene is pinned, as the home page floats its words
+{
+  const box = document.querySelector<HTMLElement>('#box');
+  if (box) {
+    const layer = document.createElement('div');
+    layer.className = 'pin-float lux';
+    box.querySelectorAll('.labels-svg, .labels, .inside-text').forEach((n) => layer.appendChild(n));
+    document.body.appendChild(layer);
+    ScrollTrigger.create({ trigger: box, start: 'top 30%', end: 'bottom 70%', toggleClass: { targets: layer, className: 'is-on' } });
+  }
+}
+// the app's screens wear the page's colour from the first paint
+{
+  const f0 = FINISHES.find((x) => x.id === (new URLSearchParams(location.search).get('finish') ?? 'midnight')) ?? FINISHES[0];
+  tintScreens(f0.a);
+}
