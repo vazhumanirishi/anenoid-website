@@ -126,6 +126,16 @@ function light(): Built {
     </div>
   </div>
 </section>
+<section class="sec deep rings-duo" aria-labelledby="ringsH">
+  <div class="wrap">
+    <h2 class="sec-h" id="ringsH">Above and <em>below.</em></h2>
+    <p class="sec-p">Both rings take colour. The upper one washes the ceiling, the lower one lights the room, and in a flow the colours travel slowly round the ring.</p>
+    <div class="duo">
+      <figure><img src="${r('/img/hd/rgb-ceiling.webp')}" srcset="${r('/img/hd/rgb-ceiling-sm.webp')} 800w, ${r('/img/hd/rgb-ceiling.webp')} 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="900" alt="HaloWing 1200 in Midnight Black at night, its upper ring washing the ceiling in blue and violet" loading="lazy" decoding="async"></figure>
+      <figure><img src="${r('/img/hd/rgb-below.webp')}" srcset="${r('/img/hd/rgb-below-sm.webp')} 800w, ${r('/img/hd/rgb-below.webp')} 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="900" alt="HaloWing 1200 seen from below, its lower ring glowing in a flow of colours" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap">
     <div class="facts" data-reveal>
@@ -163,8 +173,9 @@ function design(): Built {
   const f = FINISHES.find((x) => x.id === 'walnut')!;
   const parts: [string, string, string, string][] = [
     ['canopy', 'Ceiling canopy', 'A slim, rounded canopy that sits close to the ceiling, finished like the body.', 'canopy'],
-    ['rod', 'Down rod', 'A 300 mm rod: it keeps the blades well clear of the ceiling, so air can move.', 'canopy'],
+    ['rod', 'Down rod', 'A 300 mm rod: it keeps the blades well clear of the ceiling, so air can move.', 'rod'],
     ['body', 'The body', 'It holds the brushless DC motor out of sight, and both rings of light.', 'motor'],
+    ['comb', 'Gold honeycomb', 'A gold honeycomb at the root of every blade, catching the light as they turn.', 'comb'],
     ['rings', 'Two rings of light', '36 LEDs below for the room, 15 above for the ceiling.', 'glow'],
     ['blades', 'Three blades', 'Sculpted and balanced, sweeping 1200 mm from tip to tip.', 'under'],
   ];
@@ -179,7 +190,7 @@ function design(): Built {
 <section class="sec" aria-labelledby="partsH">
   <div class="wrap">
     <h2 class="sec-h" id="partsH">Nothing <em>left plain.</em></h2>
-    <ol class="parts">${parts.map(([id, n, t, v], i) => `<li data-reveal id="${id}"><figure><img src="${r(img(f.id, v, true))}" width="${v === 'under' ? 800 : 600}" height="600" alt="${esc(n)} of HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></figure><span class="part-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
+    <ol class="parts">${parts.map(([id, n, t, v], i) => `<li data-reveal id="${id}"><figure><img src="${r(v.startsWith('HD:') ? `/img/hd/${v.slice(3)}-sm.webp` : img(f.id, v, true))}" width="${v.startsWith('HD:') ? 800 : v === 'under' || v === 'hero' ? 800 : 600}" height="${v.startsWith('HD:') ? 450 : 600}" alt="${esc(n)} of HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></figure><span class="part-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
   </div>
 </section>
 <section class="sec deep" aria-labelledby="dimH">

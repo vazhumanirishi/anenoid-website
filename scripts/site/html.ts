@@ -219,6 +219,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="preload" href="${r('/fonts/fraunces-latin-full-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/onest-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/models/halowing-1200.glb')}" as="fetch" crossorigin data-fan-model>
 ${o.head ?? ''}
 ${ld}
 <style>html{background:var(--ptc,#f5f2ef)}body{opacity:0;animation:ab-show 0s 3s forwards}@keyframes ab-show{to{opacity:1}}</style><noscript><style>body{opacity:1;animation:none}</style></noscript>

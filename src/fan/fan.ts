@@ -340,13 +340,17 @@ async function loadModel(url: string): Promise<ModelParts> {
     parts[m.name] = g;
   });
   for (const k of ['Ceiling_cup', 'Downrod', 'Hub', 'Blade_1', 'Blade_2', 'Blade_3']) if (!parts[k]) throw new Error('model: missing ' + k);
+  // v5 (Muons Lab, smooth CAD normals): the two RGB rings carry new names; one name each from here on
+  if (!parts.Uplight_lens && parts.Uplight_ring) parts.Uplight_lens = parts.Uplight_ring;
+  if (!parts.Downlight_diffuser && parts.Ring_light) parts.Downlight_diffuser = parts.Ring_light;
+  delete parts.Uplight_ring; delete parts.Ring_light;
   // the ceiling cup's top face is the ceiling
   parts.Ceiling_cup.computeBoundingBox();
   const ceil = parts.Ceiling_cup.boundingBox!.max.y;
   for (const [name, g] of Object.entries(parts)) {
     g.translate(0, -ceil, 0);
     const pos = g.attributes.position, n = pos.count, uv = new Float32Array(n * 2);
-    if (name.startsWith('Blade_')) {
+    if (/^Blade_\d$/.test(name)) {
       // u from root (57 mm) to tip (600 mm); v across the blade, about its own centre line
       g.computeBoundingBox();
       const c = g.boundingBox!.getCenter(new THREE.Vector3());
@@ -433,6 +437,10 @@ export function createFan(opts: FanOptions): FanApi {
   });
   const matPcb = new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: 0.55, metalness: 0.2, side: THREE.DoubleSide });
   const matSensor = new THREE.MeshPhysicalMaterial({ color: 0x030304, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
+  // the gold honeycomb on each blade root (Rev K), and the black interior seen through the running gap
+  const matGold = new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.28, clearcoat: 0.3, clearcoatRoughness: 0.2 });
+  matGold.color.setRGB(0.578, 0.371, 0.102); // linear, as the CAD file gives it
+  const matInterior = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.9, metalness: 0 });
 
   /* ---------------- parts (each group moves on its own in the exploded view) */
   const root = new THREE.Group(); // placement: yaw / roll / lean
@@ -588,9 +596,13 @@ export function createFan(opts: FanOptions): FanApi {
     for (const k of [1, 2, 3]) {
       const m = add(gBlades, `Blade_${k}`, matBlade)!;
       bladeMeshes.push(m); bladeDirs.push(m.geometry.userData.dir as THREE.Vector2);
+      // the honeycomb is part of the blade: it turns, and in the exploded view slides out, with it
+      const hc = parts[`Blade_${k}_honeycomb`];
+      if (hc) m.add(new THREE.Mesh(hc, matGold));
     }
     add(gLower, 'Light_kit_frame', matBody);
     add(gLower, 'Down_plate', matBody);
+    add(gLower, 'Interior_cover', matInterior);
     add(gLower, 'Downlight_diffuser', matLensLo);
     // the film's glow close-up reads the sensor window as a hole in the light, so the film leaves it out
     if (!opts.studio) add(gLower, 'Sensor_window', matSensor);
@@ -627,7 +639,9 @@ export function createFan(opts: FanOptions): FanApi {
     model = true;
   }
 
-  const modelUrl = new URL('./halowing-1200.glb', import.meta.url).href;
+  // the page preloads the model from its head (so the download starts before any script runs); test pages
+  // without that link take it from the dev server's root
+  const modelUrl = document.querySelector<HTMLLinkElement>('link[data-fan-model]')?.href ?? '/models/halowing-1200.glb';
   const bladeUrl = new URL('./blade.bin', import.meta.url).href;
   const ready = loadModel(modelUrl).then((parts) => { if (!disposed) buildModel(parts); }).catch((err) => {
     console.warn('[fan] model unavailable, using the built-in fan', err);
@@ -672,7 +686,9 @@ export function createFan(opts: FanOptions): FanApi {
 
   /* ---------------- per-frame state */
   let w = 0, h = 0;
-  let bladeAngle = 0, omega = 0;
+  let bladeAngle = 0, omega = 0, swing = 0, swingV = 0;
+  // the lights as an LED driver runs them: a soft start, a slower fade out, colours cross-fading
+  let loS = 0, upS = 0; const ledGoal = new THREE.Color(1, 0.78, 0.52); let ledInit = false;
   const lean = { x: 0, y: 0 }, leanGoal = { x: 0, y: 0 };
   let t = 0, last = 0, active = true, firstFrame = false, lastOpacity = -1;
   const ledColor = new THREE.Color(), tmpC = new THREE.Color(), white = new THREE.Color(1, 1, 1);
@@ -728,8 +744,30 @@ export function createFan(opts: FanOptions): FanApi {
     root.rotation.x = drift * 0.9 * Math.sin(t * 0.13 + 0.4) * DEG - lean.y * 2.5 * DEG;
 
     // blades: ease toward the target speed (anticlockwise seen from below)
+    // blades as a real rotor: the motor pulls with a torque that fades as speed builds, the air pushes back
+    // (drag grows with the square of the speed) and the bearings add a little friction, so it spins up
+    // in a second or two and, switched down, slows quickly at first and then coasts on a long gentle tail
     const target = state.spin * TAU;
-    omega = opts.reduceMotion ? target : omega + (target - omega) * damp(dt, 1.1);
+    const w0 = omega;
+    if (opts.reduceMotion) omega = target;
+    else if (omega < target) {
+      // the speed controller drives harder for a higher setting, so the drag never holds it short
+      const torque = (3.2 + 0.11 * target * target) * (1 - omega / (target * 2.5 + 2)) - 0.09 * omega * omega + 0.09 * target * target * 0.6;
+      omega = Math.min(target, omega + Math.max(0.05, Math.min(torque, (target - omega) * 2.6)) * dt);
+    } else if (omega > target) {
+      // taken apart, the motor brakes: blades sliding out of the hub never keep turning
+      const drag = 0.07 + 0.09 * omega * omega + 0.35 * (omega - target) + (state.explode > 0.02 ? 2.2 * omega : 0);
+      omega = Math.max(target, omega - drag * dt);
+    }
+    // (with reduced motion the speed jumps straight to its setting, so there is no swing to answer it)
+    const alpha = dt > 0 && !opts.reduceMotion ? (omega - w0) / dt : 0;
+    // the body answers the motor: a small twist on the rod as it speeds up (a damped spring), and the faint
+    // once-a-turn wobble every real rotor has, growing with speed
+    swingV += (-14 * swing - 2.4 * swingV - alpha * 0.9) * dt; swing += swingV * dt;
+    const wob = opts.reduceMotion ? 0 : Math.min(0.32, 0.05 * omega * omega) * DEG;
+    root.rotation.y += swing * DEG;
+    root.rotation.x += wob * Math.sin(bladeAngle);
+    root.rotation.z += wob * Math.cos(bladeAngle);
     const step = omega * dt;
     bladeAngle = (bladeAngle - step) % TAU;
     gBlades.rotation.y = bladeAngle;
@@ -787,8 +825,15 @@ export function createFan(opts: FanOptions): FanApi {
       renderer.toneMappingExposure = 1.05;
     }
 
-    ledColor.setRGB(clamp(state.r, 0, 1), clamp(state.g, 0, 1), clamp(state.b, 0, 1), THREE.SRGBColorSpace);
-    const lo = clamp(state.light, 0, 1), up = clamp(state.upper, 0, 1);
+    ledGoal.setRGB(clamp(state.r, 0, 1), clamp(state.g, 0, 1), clamp(state.b, 0, 1), THREE.SRGBColorSpace);
+    const loT = clamp(state.light, 0, 1), upT = clamp(state.upper, 0, 1);
+    if (opts.reduceMotion || !ledInit) { ledColor.copy(ledGoal); loS = loT; upS = upT; ledInit = true; }
+    else {
+      ledColor.lerp(ledGoal, damp(dt, 4.5));
+      loS += (loT - loS) * damp(dt, loT > loS ? 7 : 4);
+      upS += (upT - upS) * damp(dt, upT > upS ? 7 : 4);
+    }
+    const lo = loS, up = upS;
     const glowK = 0.5 + 1.1 * night;
     const off = 0.035;
     const ledCore = (m: THREE.MeshBasicMaterial, b: number) => {
@@ -809,9 +854,15 @@ export function createFan(opts: FanOptions): FanApi {
     if (model) {
       // the opal lenses glow evenly in the light's colour; the LED dots belong to the hand-built fan only
       ptsLo.visible = ptsUp.visible = false;
+      const c = bodyLook.color, lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+      const smoke = 1 - ss(0.03, 0.14, lum);
+      const opal = Math.pow(0.62 + 0.3 * day, 2.2);
       const lens = (m: THREE.MeshPhysicalMaterial, b: number) => {
-        m.emissive.copy(ledColor).lerp(white, 0.2 * b).multiplyScalar(b * (0.9 + 1.8 * night));
-        m.color.setScalar(0.62 + 0.3 * day).convertSRGBToLinear();
+        m.emissive.copy(ledColor).lerp(white, 0.2 * b).multiplyScalar(b * (0.9 + 1.8 * night) * (1 + 0.35 * smoke));
+        m.color.setScalar(opal + (0.0056 - opal) * smoke);
+        m.roughness = 0.32 + (0.08 - 0.32) * smoke;
+        m.clearcoat = Math.max(0.001, smoke); m.clearcoatRoughness = 0.04;
+        m.sheen = Math.max(0.001, 0.3 * (1 - smoke));
       };
       lens(matLensUp, up); lens(matLensLo, lo);
     } else {
@@ -880,7 +931,7 @@ export function createFan(opts: FanOptions): FanApi {
       document.removeEventListener('visibilitychange', onVis);
       ro.disconnect();
       const textures = new Set<THREE.Texture>([wood, grainBody, grainBlade, dot]);
-      const mats = new Set<THREE.Material>([matBlade, matBody, matCover, matPcb, matSensor, matLensUp, matLensLo, ledMatLo, ledMatUp, ...ghostMats]);
+      const mats = new Set<THREE.Material>([matGold, matInterior, matBlade, matBody, matCover, matPcb, matSensor, matLensUp, matLensLo, ledMatLo, ledMatUp, ...ghostMats]);
       const geos = new Set<THREE.BufferGeometry>();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;

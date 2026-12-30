@@ -230,7 +230,12 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
           const t = smooth(clamp((y - a.yOut) / gap));
           return { p: mix(live(a), live(b), t), lead: t < 0.5 ? i : i + 1, also: t < 0.5 ? i + 1 : i, t };
         }
-        if (y < a.yOut + fly) return { p: mix(live(a), away(live(a), 1), smooth(clamp((y - a.yOut) / fly))), lead: i };
+        if (y < a.yOut + fly) {
+          const t = clamp((y - a.yOut) / fly);
+          // a band's fan leaves with its band: it rises and fades within the first third of a screen, never over the text
+          if (a.el.hasAttribute('data-fan-leave')) return { p: mix(live(a), away(live(a), 1), smooth(t)), lead: i, a: 1 - smooth(clamp(t * 1.7)) };
+          return { p: mix(live(a), away(live(a), 1), smooth(t)), lead: i };
+        }
         if (y > b.yIn - fly) return { p: mix(away(live(b), -1), live(b), smooth(clamp((y - (b.yIn - fly)) / fly))), lead: i + 1 };
         return { p: null, lead: i };
       }

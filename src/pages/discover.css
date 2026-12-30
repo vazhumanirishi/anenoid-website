@@ -40,9 +40,10 @@
 /* ---------------------------------------------------------------- /design/ */
 .design-hero figure { margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--w); }
 .design-hero img { width: 100%; height: auto; }
-.parts { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; counter-reset: p; }
+.parts { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 22px; counter-reset: p; }
+.parts figure { aspect-ratio: 1 / 1; }
 .parts li { display: grid; align-content: start; gap: 10px; scroll-margin-top: 110px; }
-.parts figure { margin: 0 0 6px; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--w); }
+.parts figure { margin: 0 0 6px; border-radius: 18px; overflow: hidden; background: var(--w); }
 .parts img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
 .parts li:hover img { transform: scale(1.04); }
 .part-n { font: 300 14px/1 var(--serif); letter-spacing: .1em; color: var(--champ); }
@@ -234,3 +235,13 @@
 .miro-langs b { font-weight: 400; font-size: 14px; padding: 6px 12px; border-radius: 99px; background: color-mix(in oklab, var(--p) 8%, transparent); color: var(--p); }
 @media (max-width: 700px) { .miro-can { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .miro-halo { animation: none; } }
+
+/* light: the two rings, rendered by Muons Lab, side by side on the night ground */
+.rings-duo .sec-p { max-width: 54ch; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(28px, 4vw, 48px); }
+.duo figure { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10; background: #0d0b12; box-shadow: 0 30px 60px -36px rgb(0 0 0 / .8), inset 0 0 0 1px rgb(255 255 255 / .06); }
+.duo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
+.duo figure:hover img { transform: scale(1.03); }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+/* the honeycomb close-up: keep the gold in frame when the square crop cuts the sides */
+.parts #comb img { object-position: 50% 38%; }
