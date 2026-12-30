@@ -6,14 +6,14 @@
 
 /* The inner pages' world (the home page sets these per finish from main.ts; the product page per swatch) */
 body.sub {
-  --w: #2f5bd8; --t: #d4e0ff; --x: #ffffff; --d: #11235c; --p: #ecf1fc; --a: #2f5bd8; --g: #c9d6ff;
+  --w: #4a2a86; --t: #dcc8ff; --x: #ffffff; --d: #2a1846; --p: #f5f2ef; --a: #6c43c8; --g: #d6baff; /* the app's brand purple */
   --ink: var(--p); --ivory: var(--d); --champ: var(--a); --line: color-mix(in oklab, var(--d) 13%, transparent);
   --glint: color-mix(in oklab, var(--w), #fff 28%); --deep: color-mix(in oklab, var(--d), #000 48%);
   --soft: color-mix(in oklab, var(--d) 74%, transparent); --faint: color-mix(in oklab, var(--d) 56%, transparent);
   --panel: color-mix(in oklab, var(--p), #fff 62%); --panel-2: color-mix(in oklab, var(--p), var(--d) 5%);
   background: var(--ink); color: var(--ivory); transition: background-color .6s;
 }
-html:has(body.sub) { background: #ecf1fc; color: #11235c; }
+html:has(body.sub) { background: #f5f2ef; color: #2a1846; }
 body.locked { overflow: hidden; }
 [hidden] { display: none !important; }
 

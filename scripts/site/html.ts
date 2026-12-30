@@ -221,6 +221,7 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="preload" href="${r('/fonts/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
 ${ld}
+<style>html{background:var(--ptc,#f5f2ef)}body{opacity:0;animation:ab-show 0s 3s forwards}@keyframes ab-show{to{opacity:1}}</style><noscript><style>body{opacity:1;animation:none}</style></noscript>
 <script>(function(h){h.classList.add('js');try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches,p=sessionStorage.getItem('ab-pt');if(m)return;if(p){h.style.setProperty('--ptc',JSON.parse(p)[0]);h.classList.add('pt-in');}else if(h.dataset.page==='sub'&&!sessionStorage.getItem('ab-intro')){h.classList.add('pt-in');}}catch(e){}})(document.documentElement);</script>
 </head>
 <body class="${o.bodyClass ?? 'sub'}">

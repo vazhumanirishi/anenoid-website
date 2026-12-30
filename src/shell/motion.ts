@@ -74,7 +74,7 @@ function initLeave() {
     if (u.pathname === location.pathname && u.search === location.search) return; // same page (#links scroll)
     if (/\.(xml|txt|webmanifest|pdf|png|jpe?g|webp|svg)$/i.test(u.pathname)) return;
     e.preventDefault();
-    const ww = cssVar('--w') || '#2f5bd8', wt = cssVar('--t') || '#d4e0ff';
+    const ww = cssVar('--w') || '#4a2a86', wt = cssVar('--t') || '#dcc8ff';
     try { sessionStorage.setItem(PT, JSON.stringify([ww, wt])); } catch { /* private mode */ }
     const el = makeCurtain(ww, wt);
     const W = innerWidth;

@@ -37,6 +37,8 @@
 html { background: var(--bg); color: var(--fg); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; transition: background-color .6s; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { min-height: 100vh; overflow-x: clip; }
+/* the head hides the page until this sheet arrives (no flash of bare content); this lets it show */
+html body { opacity: 1; animation: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 a { color: inherit; }
@@ -402,3 +404,16 @@ main, .footer { position: relative; z-index: 2; }
 }
 
 .nav.is-away { opacity: 0; pointer-events: none; transform: translateY(-12px); transition: opacity .4s, transform .4s var(--out); }
+
+/* ------------------------------------------------------------ the app's fill
+   The Anenoid app never paints its purple flat: deep at the top left, rising lighter, with a soft glow of its
+   light tint in the lower right (web/src/styles.css, .wl --on-fill). The same recipe, built from the world colours,
+   so it holds for every finish. Declared on body too, where the inner pages set their world. */
+:root, body {
+  --fill: radial-gradient(110% 85% at 88% 92%, color-mix(in oklch, var(--w), var(--g) 58%) 0%, color-mix(in oklch, var(--w), var(--g) 30%) 30%, transparent 70%),
+          linear-gradient(160deg, color-mix(in oklch, var(--w), #000 10%) 0%, color-mix(in oklch, var(--w), var(--g) 20%) 100%);
+  --fill-night: radial-gradient(90% 70% at 86% 100%, color-mix(in oklch, var(--d), var(--w) 60%) 0%, transparent 66%),
+                linear-gradient(170deg, var(--deep), var(--d));
+}
+html .band, html .world, html .menu, html .intro, html .hero, html .gal-main, html .gal-th, html .pic, html .fin-pic, html .design-hero figure, html .parts figure, html .ab-fig, html .cmp thead img { background: var(--fill); }
+html .deep, html .deep-run, html body.sub .footer.lux { background: var(--fill-night); }

@@ -64,7 +64,7 @@ function setFinish(id: string, push = true) {
   if (w) for (const k of ['w', 't', 'x', 'd', 'p', 'a', 'g'] as const) document.body.style.setProperty(`--${k}`, w[k]);
   // the app's screens wear the page's colour too
   if (w) tintScreens(w.a);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', w?.w ?? '#2f5bd8');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', w?.w ?? '#4a2a86');
   $('#swName').textContent = f.name;
   $('#swLine').textContent = f.line;
   $('#lightDots').innerHTML = f.lights.map(([n, c]) => `<i style="--c:${c}" title="${n}"></i>`).join('');
