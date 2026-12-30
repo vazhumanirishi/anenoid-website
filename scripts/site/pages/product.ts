@@ -94,7 +94,7 @@ export function productPages(): Built[] {
 
 
   const stage = `
-<section class="hero pstage" id="stage" aria-label="HaloWing 1200 in eight finishes" data-fan="pitch:17 yaw:-8 spin:.3 light:.35" data-fan-pose="x:0 y:-.1 s:1.62" data-fan-pose-m="x:0 y:.1 s:1.2">
+<section class="hero pstage" id="stage" aria-label="HaloWing 1200 in eight finishes" data-fan="pitch:17 yaw:-8 spin:.3 light:0" data-fan-pose="x:0 y:-.1 s:1.62" data-fan-pose-m="x:0 y:.1 s:1.2">
   <div class="hero-bg" aria-hidden="true">
     <div class="wipe" id="wipe"></div>
     <div class="floor"></div>

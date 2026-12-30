@@ -259,7 +259,7 @@ function intro(): Promise<void> {
   return new Promise((done) => {
     const tl = gsap.timeline({ onComplete: () => { el.remove(); done(); } });
     // the name alone is the logo: it settles from wide spacing while a hairline draws beneath it
-    tl.from('.intro-word', { opacity: 0, letterSpacing: '0.35em', filter: 'blur(8px)', duration: 1.1, ease: 'expo.out' })
+    tl.from('.intro-word', { opacity: 0, '--ls': 0.35, filter: 'blur(8px)', duration: 1.1, ease: 'expo.out' })
       .from('.intro-line', { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, 0.3)
       .to(el, { opacity: 0, duration: 0.5, ease: 'power2.out' }, 1.45);
     const skip = () => tl.progress(1);
@@ -290,7 +290,7 @@ function navTick(y: number) {
 type Pose = Partial<FanState> & { night?: number; halo?: number; hue?: number; lw?: number; labels?: number };
 const BASE: Required<Pose> = {
   x: 0, y: -0.1, scale: 1.62, pitch: 17, yaw: -8, roll: 0, spin: 0.3, explode: 0,
-  light: 0.35, r: 1, g: 0.78, b: 0.52, upper: 0, day: 1, opacity: 1,
+  light: 0, r: 1, g: 0.78, b: 0.52, upper: 0, day: 1, opacity: 1,
   night: 0, halo: 0, hue: 0, lw: 0, labels: 0,
 };
 const KEYS_N = Object.keys(BASE) as (keyof Pose)[];
@@ -309,23 +309,26 @@ function keys(): Key[] {
   // it steps aside for the app and Miro, then returns beside the details.
   return [
     { y: () => 0, pose: ph ? { y: 0.1, scale: 1.2 } : {} },
-    { y: () => top('.detail')() - vh(0.1), pose: { x: ph ? 0 : 0.3, y: ph ? 0.3 : 0.0, scale: ph ? 0.9 : 1.15, pitch: 26, yaw: 32, spin: 0.22 } },
-    { y: () => top('.detail')() + vh(0.25), pose: ph ? { pitch: 30, yaw: 38, y: 0.95, scale: 0.8 } : { pitch: 30, yaw: 38 } },
-    // into the night: it drifts to the centre and tilts until we look up at it from below
+    // it stays with its finish until the hero's own controls have scrolled away, then glides beside the details
+    { y: () => vh(0.32), pose: {} },
+    { y: () => top('.detail')() + vh(0.08), pose: { x: ph ? 0 : 0.3, y: ph ? 0.3 : 0.0, scale: ph ? 0.9 : 1.15, pitch: 26, yaw: 32, spin: 0.22 } },
+    { y: () => top('.detail')() + vh(0.45), pose: ph ? { pitch: 30, yaw: 38, y: 0.95, scale: 0.8 } : { pitch: 30, yaw: 38 } },
+    // into the night: it drifts to the centre and tilts until we look up at it from below; each change gets about a screen
     { y: span('.light', 0.0), pose: { x: 0, y: ph ? -0.1 : -0.2, scale: ph ? 0.85 : 0.98, pitch: 55, yaw: 12, night: 0.6, day: 0.55, light: 0.5 } },
-    { y: span('.light', 0.1), pose: { y: ph ? -0.24 : -0.36, scale: ph ? 0.74 : 0.84, pitch: 72, yaw: 0, night: 0.9, day: 0.3, light: 0.8, spin: 0.14 } },
-    { y: span('.light', 0.24), pose: { night: 1, day: 0.12, light: 1, upper: 0.9, halo: 0.6, lw: 0.6 } },
-    { y: span('.light', 0.4), pose: { halo: 1, lw: 1, hue: 0 } },
-    { y: span('.light', 0.95), pose: { hue: 2 } },
-    { y: span('.light', 1.0), pose: { hue: 2, halo: 1 } },
-    // the craft: it comes down from the ceiling and opens up
-    { y: span('.inside', 0.0), pose: { night: 0.4, day: 0.55, halo: 0, lw: 0, hue: 0, light: 0.45, upper: 0.3, pitch: 10, scale: ph ? 1.0 : 1.5, x: ph ? -0.25 : -0.3, y: ph ? 0.14 : 0.0, spin: 0 } },
-    { y: span('.inside', 0.12), pose: { night: 0, day: 0.8 } },
-    { y: span('.inside', 0.55), pose: { explode: 1, labels: 1, yaw: 25, scale: ph ? 1.75 : 1.8, y: ph ? 0.1 : -0.06 } },
-    { y: span('.inside', 0.9), pose: { explode: 1, labels: 1 } },
-    { y: span('.inside', 1.0), pose: { explode: 0, labels: 0, opacity: 1 } },
+    { y: span('.light', 0.2), pose: { y: ph ? -0.24 : -0.36, scale: ph ? 0.74 : 0.84, pitch: 72, yaw: 0, night: 0.9, day: 0.3, light: 0.8, spin: 0.14 } },
+    { y: span('.light', 0.38), pose: { night: 1, day: 0.12, light: 1, upper: 0.9, halo: 0.6, lw: 0.6 } },
+    { y: span('.light', 0.5), pose: { halo: 1, lw: 1, hue: 0 } },
+    { y: span('.light', 0.86), pose: { hue: 2 } },
+    { y: span('.light', 0.9), pose: { hue: 2, halo: 1 } },
+    // the craft: it comes down from the ceiling and opens up (from the end of the night, over half a screen and more)
+    { y: span('.inside', 0.1), pose: { night: 0.4, day: 0.55, halo: 0, lw: 0, hue: 0, light: 0.45, upper: 0.3, pitch: 10, scale: ph ? 1.0 : 1.5, x: ph ? -0.25 : -0.3, y: ph ? 0.14 : 0.0, spin: 0 } },
+    { y: span('.inside', 0.24), pose: { night: 0, day: 0.8 } },
+    // opened up it is tall: on a short laptop screen it shrinks so the canopy clears the header and the blades stay in view
+    { y: span('.inside', 0.56), pose: { explode: 1, labels: 1, yaw: 25, scale: ph ? 1.75 : 1.8 * Math.min(1, innerHeight / 860), x: ph ? -0.25 : -0.36, y: ph ? 0.1 : -0.1 } },
+    { y: span('.inside', 0.76), pose: { explode: 1, labels: 1 } },
+    { y: span('.inside', 0.97), pose: { explode: 0, labels: 0, opacity: 1 } },
     // it rises out of the way as the phone arrives
-    { y: () => top('.control')() - vh(0.15), pose: { opacity: 0, y: 0.7, scale: 0.6, yaw: 60, spin: 0.3 } },
+    { y: () => top('.control')() + vh(0.35), pose: { opacity: 0, y: 0.7, scale: 0.6, yaw: 60, spin: 0.3 } },
   ];
 }
 
@@ -404,17 +407,26 @@ function drawLabels() {
   const ph = isPhone();
   let svg = '';
   let prevY = -1e9;
-  const list = ph ? [...labelEls].sort((p, q) => (A[p.dataset.k as keyof typeof A]?.y ?? 0) - (A[q.dataset.k as keyof typeof A]?.y ?? 0)) : labelEls;
-  list.forEach((li, i) => {
+  const prevSide: Record<number, number> = { [-1]: -1e9, [1]: -1e9 };
+  // placed top to bottom, so a label only ever moves down to clear the one above it on its side
+  const byY = [...labelEls].sort((p, q) => (A[p.dataset.k as keyof typeof A]?.y ?? 0) - (A[q.dataset.k as keyof typeof A]?.y ?? 0));
+  const order = new Map(labelEls.map((l, i) => [l, i]));
+  byY.forEach((li) => {
+    const i = order.get(li)!;
     const a = A[li.dataset.k as keyof typeof A];
     if (!a) return;
     const side = ph ? 1 : i % 2 ? 1 : -1;
-    const lx = a.x + side * (ph ? 46 : 150);
-    let ly = a.y - 10;
+    const reach = ph ? 46 : 150, w = li.offsetWidth;
+    let lx = a.x + side * reach;
+    // a label near the screen's edge draws a shorter line rather than leave the screen
+    if (!ph) lx = side < 0 ? Math.max(lx, 16 + w + 8) : Math.min(lx, innerWidth - 16 - w - 8);
+    // a blade lies flat across the picture: its label sits just under it, never on it
+    let ly = a.y - 10 + (!ph && li.dataset.k === 'blade' ? 46 : 0);
     if (ph) { ly = Math.max(ly, prevY + 40); prevY = ly; }
+    else { ly = Math.max(ly, prevSide[side] + 54); prevSide[side] = ly; }
     const show = clamp(labelsOn * 1.6 - i * 0.1);
     li.style.opacity = String(show);
-    li.style.transform = `translate(${side > 0 ? lx + 8 : lx - li.offsetWidth - 8}px, ${ly - 12}px)`;
+    li.style.transform = `translate(${side > 0 ? lx + 8 : lx - w - 8}px, ${ly - 12}px)`;
     li.style.textAlign = side > 0 ? 'left' : 'right';
     const len = Math.hypot(lx - a.x, ly - a.y);
     svg += `<circle cx="${a.x}" cy="${a.y}" r="${2.5 * show}"/><path d="M${a.x} ${a.y} L${lx} ${ly}" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - show)}"/>`;

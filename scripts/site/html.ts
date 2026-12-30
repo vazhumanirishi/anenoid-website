@@ -3,6 +3,7 @@
  * mobile menu, bag drawer, footer and cookie notice. Pages hand in their body and metadata.
  */
 import { SITE, COMPANY } from '../../site.config';
+import { logo, logoLetters } from '../../src/brand/logo';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -66,7 +67,8 @@ const icon = {
 };
 export const ICON = icon;
 
-export const wordmark = '<span class="wm-name">Anenoid</span>';
+/** the Anenoid wordmark, drawn from the owner's logo */
+export const wordmark = logo('logo');
 
 function header(o: PageOpts): string {
   const r = (p: string) => rel(o.path, p);
@@ -112,7 +114,7 @@ function footer(o: PageOpts): string {
       <a class="foot-top magnetic" href="#top" aria-label="Back to the top">${icon.up}</a>
     </div>
   </div>
-  <a class="foot-field" href="${r('/')}" aria-label="Anenoid home" data-foot-field>${wordmark}</a>
+  <a class="foot-field" href="${r('/')}" aria-label="Anenoid home" data-foot-field>${logoLetters()}</a>
   <div class="wrap">
     <div class="foot-news">
       <div><p class="foot-k">Letters from Anenoid</p><p class="foot-muted">Launch dates, new finishes and the occasional essay on air and light. A few times a year.</p></div>

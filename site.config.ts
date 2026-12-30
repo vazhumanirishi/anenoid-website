@@ -128,6 +128,11 @@ export const SPECS_TBC = {
  */
 export const FORMS = {
   web3formsKey: null as string | null,
+  /** Supabase: reservations, messages and newsletter sign-ups are stored there. Set at build time
+   *  (Vercel env VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY). The anon key is public by design:
+   *  row-level security lets visitors add rows and never read them. */
+  supabaseUrl: (import.meta.env?.VITE_SUPABASE_URL as string | undefined) ?? null,
+  supabaseKey: (import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined) ?? null,
 };
 
 /** Privacy-friendly analytics, loaded only after consent. CLIENT: e.g. a Plausible or GA4 id. */

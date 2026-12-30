@@ -27,3 +27,7 @@ public/llms.txt
 public/llms-full.txt
 public/journal-feed.xml
 public/manifest.webmanifest
+.env
+.env.*
+!.env.example
+.vercel

@@ -1,7 +1,8 @@
 /** The home page: the finish-by-finish 3D story (templates/home.html), inside the shared shell. */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { layout, abs, esc } from '../html';
+import { layout, abs, esc, wordmark } from '../html';
+import { logoLetters } from '../../../src/brand/logo';
 import type { Built } from '../types';
 import { SITE, COMPANY } from '../../../site.config';
 import { ROOT } from '../md';
@@ -10,7 +11,7 @@ import { FINISHES } from '../../../src/data';
 
 export function homePages(): Built[] {
   const t = readFileSync(join(ROOT, 'templates/home.html'), 'utf8');
-  const pre = t.slice(t.indexOf('<!--PRE-->') + 10, t.indexOf('<!--/PRE-->'));
+  const pre = t.slice(t.indexOf('<!--PRE-->') + 10, t.indexOf('<!--/PRE-->')).replace('<!--LOGO-->', logoLetters('il'));
   let body = t.slice(t.indexOf('<!--/PRE-->') + 11);
   const latest = journalList().slice(0, 3);
   body = body.replace('<!--JOURNAL-->', latest.length ? `<div class="reg-journal"><p class="foot-k">From the journal</p>${latest.map((a) => `<a href="journal/${a.slug}/">${esc(a.title)}</a>`).join('')}</div>` : '');

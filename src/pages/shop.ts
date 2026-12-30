@@ -72,11 +72,11 @@ if (form) {
     try {
       if (live()) {
         // tell us who is buying (so nothing is lost if the payment page is closed), then hand over to the payment partner
-        await send(`HaloWing 1200 checkout started ${ref}`, { reference: ref, items, total: String(total() ?? ''), ...fields }).catch(() => 'skip');
+        await send(`HaloWing 1200 checkout started ${ref}`, { reference: ref, items, total: String(total() ?? ''), page: location.pathname, ...fields }, 'reservation').catch(() => 'skip');
         await handOff(ref, fields);
         return;
       }
-      const how = await send(`HaloWing 1200 reservation ${ref}`, { reference: ref, items, ...fields });
+      const how = await send(`HaloWing 1200 reservation ${ref}`, { reference: ref, items, page: location.pathname, ...fields }, 'reservation');
       sessionStorage.setItem('ab-ref', ref);
       if (how === 'sent') { bag.clear(); location.href = link('/order/thank-you/'); }
       else note.textContent = 'Your mail app should open with your reservation filled in. Send it to finish, and we will confirm by email.';

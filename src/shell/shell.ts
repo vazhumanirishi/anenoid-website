@@ -154,8 +154,27 @@ function initBag() {
   });
 }
 
-/* ---------------------------------------------------------------- forms: Web3Forms, or the visitor's mail app */
-export async function send(subject: string, fields: Record<string, string>): Promise<'sent' | 'mail'> {
+/* ---------------------------------------------------------------- forms: Supabase, Web3Forms, or the visitor's mail app */
+/** Where each form's rows go in Supabase. Known columns are lifted out; everything else rides in `details`. */
+function row(kind: string, fields: Record<string, string>) {
+  const { name, email, phone, pincode, reference, items, message, page, form, ...rest } = fields;
+  if (kind === 'newsletter') return ['subscribers', { email, page }] as const;
+  if (kind === 'reservation') return ['reservations', { reference, items, name, email, phone, pincode, page, details: rest }] as const;
+  return ['messages', { kind: form || kind, name, email, phone, message, page, details: rest }] as const;
+}
+async function toSupabase(kind: string, fields: Record<string, string>) {
+  const [table, body] = row(kind, fields);
+  const r = await fetch(`${FORMS.supabaseUrl}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: { apikey: FORMS.supabaseKey!, Authorization: `Bearer ${FORMS.supabaseKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body),
+  });
+  // a second sign-up with the same email is already on the list: that is a success for the visitor
+  if (r.status === 409 && table === 'subscribers') return;
+  if (!r.ok) throw new Error('The message could not be sent.');
+}
+export async function send(subject: string, fields: Record<string, string>, kind = fields.form || 'message'): Promise<'sent' | 'mail'> {
+  if (FORMS.supabaseUrl && FORMS.supabaseKey) { await toSupabase(kind, fields); return 'sent'; }
   if (FORMS.web3formsKey) {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -262,10 +281,6 @@ function initCookies() {
 /* ---------------------------------------------------------------- footer: logo letters lean to the pointer; magnetic buttons */
 function initFooter() {
   const field = $('[data-foot-field]');
-  if (field && !field.querySelector('.fl')) {
-    const word = (w: string, cls: string) => w.split('').map((c) => `<span class="fl ${cls}" aria-hidden="true">${c}</span>`).join('');
-    field.innerHTML = word('Anenoid', 'wm-name');
-  }
   if (reduce) return;
   if (field) {
     const letters = $$<HTMLElement>('.fl', field);

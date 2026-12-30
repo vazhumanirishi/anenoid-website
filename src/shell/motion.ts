@@ -7,6 +7,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { logoLetters } from '../brand/logo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,12 +108,12 @@ function arrive(): Promise<void> {
     const el = document.createElement('div');
     el.className = 'intro is-on';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="intro-word"><span class="wm-name">Anenoid</span></div><i class="intro-line"></i>';
+    el.innerHTML = `<div class="intro-word">${logoLetters('il')}</div><i class="intro-line"></i>`;
     document.body.appendChild(el);
     html.classList.remove('pt-in');
     return new Promise((done) => {
       const tl = gsap.timeline({ onComplete: () => { el.remove(); done(); } });
-      tl.from($('.intro-word', el), { opacity: 0, letterSpacing: '0.35em', filter: 'blur(8px)', duration: 1.1, ease: 'expo.out' })
+      tl.from($('.intro-word', el), { opacity: 0, '--ls': 0.35, filter: 'blur(8px)', duration: 1.1, ease: 'expo.out' })
         .from($('.intro-line', el), { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, 0.3)
         .to(el, { opacity: 0, duration: 0.5, ease: 'power2.out' }, 1.45);
       const skip = () => tl.progress(1);
