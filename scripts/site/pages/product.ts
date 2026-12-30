@@ -69,7 +69,7 @@ export function productPages(): Built[] {
   const finishesJson = JSON.stringify(FINISHES.map((f) => ({ id: f.id, name: f.name, line: f.line, blades: f.blades, body: f.body, lights: lightsFor(f.id).map((l) => [l.name, l.hex]) })));
 
   const gallery = `<div class="gal" id="gal" aria-roledescription="gallery" aria-label="Pictures of HaloWing 1200">
-      <div class="gal-main" data-fan="spin:0 light:0" data-fan-range=".pdp" data-fan-seq-range=".views" data-fan-clip data-fan-seq="pitch:12 yaw:22 light:0 day:1 | pitch:34 yaw:12 light:1 day:.6 upper:.6 | s:.92 pitch:84 yaw:30 light:1 day:.3 upper:.9 | s:.95 pitch:3 yaw:-28 light:.6 day:.9 upper:.5">
+      <div class="gal-main" data-fan="spin:0 light:0" data-fan-range=".pdp" data-fan-seq-range=".views" data-fan-clip data-fan-seq="pitch:12 yaw:22 light:0 upper:0 day:1 | pitch:34 yaw:12 light:0 upper:0 day:.85 | s:.92 pitch:84 yaw:30 light:0 upper:0 day:.8 | s:.95 pitch:3 yaw:-28 light:0 upper:0 day:.9">
         ${VIEWS.map((v, i) => `<figure class="gal-slide${i === 0 ? ' on' : ''}" data-view="${v.v}"><img src="${r(img(f0.id, v.v))}" srcset="${r(img(f0.id, v.v, true))} ${v.w / 2}w, ${r(img(f0.id, v.v))} ${v.w}w" sizes="(max-width: 980px) 100vw, 56vw" width="${v.w}" height="${v.h}" alt="${esc(v.alt(f0.name))}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></figure>`).join('')}
         <div class="gal-count" aria-hidden="true"><b id="galN">1</b> / ${VIEWS.length}</div>
         <button class="gal-arrow prev" type="button" data-gal="-1" aria-label="Previous picture">${ICON.arrow}</button>
@@ -165,7 +165,7 @@ export function productPages(): Built[] {
       <p class="sec-p">HaloWing 1200 turns on a brushless DC motor kept out of sight inside its body, so all you see is form: a slender canopy and rod, three sculpted blades, and two thin rings that glow when the evening comes.</p>
       <p class="sec-p"><a class="text-link" href="${r('/design/')}">The design, part by part</a></p>
     </div>
-    <figure class="pic" data-reveal data-fan="pitch:22 yaw:30 spin:.22 light:.25" data-fan-clip><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
+    <figure class="pic" data-reveal data-fan="pitch:22 yaw:30 spin:.22 light:0 upper:0" data-fan-clip><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 

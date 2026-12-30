@@ -204,6 +204,16 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
     return { p, lead: best, a: k };
   }
 
+  /** the picture frame a scene's fan is cut to (data-fan-clip), if any */
+  const frameEl = (sc: Scene | undefined): HTMLElement | null => {
+    const el = sc?.el;
+    if (!el || !el.hasAttribute('data-fan-clip')) return null;
+    return (el.dataset.fanClip ? el.closest<HTMLElement>(el.dataset.fanClip) : null) ?? el;
+  };
+  const framed = (sc: Scene) => !!frameEl(sc) && !sc.fixed;
+  /** how much of a scene's frame is on screen, in pixels of height */
+  const seen = (sc: Scene) => { const r = frameEl(sc)!.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); };
+
   /** The pose for this scroll position, and which scene leads (for the finish). */
   function poseAt(y: number): { p: Pose | null; lead: number; a?: number; also?: number; t?: number } {
     const vh = innerHeight, n = scenes.length;
@@ -224,6 +234,9 @@ export function initJourney(opts: { finish: FinishId; reduce: boolean }): Journe
         return t >= 1 ? { p: null, lead: i } : { p: mix(live(a), away(live(a), 1), smooth(clamp(t))), lead: i };
       }
       if (y < b.yIn) {
+        // two framed pictures in a row: the fan never flies across the text between them. It stays inside
+        // whichever picture shows more of itself, scrolling with it like a photograph, and the other shows its still
+        if (framed(a) && framed(b)) return seen(b) > seen(a) ? { p: live(b), lead: i + 1 } : { p: live(a), lead: i };
         const gap = b.yIn - a.yOut;
         // a scene marked data-fan-leave lets the fan fly off rather than glide on over the text below it
         if (gap <= 1.3 * vh && !a.el.hasAttribute('data-fan-leave')) {
