@@ -55,15 +55,19 @@ body.locked { overflow: hidden; }
 .bag-count.has { transform: scale(1); }
 .menu-btn { display: none; }
 body.sub .nav { color: var(--navc, var(--d)); transition: transform .6s var(--out), color .4s, opacity .4s, background-color .5s; }
-/* the header, once the page moves under it: a clear liquid-glass plate floating just inside the page edges.
-   The page shows through, softly blurred and brightened, with a bright rim on top and a faint one below. */
-.nav::before { content: ''; position: absolute; z-index: -1; inset: 8px calc(var(--pad) * .5); border-radius: 22px; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%, rgba(255,255,255,.1)), color-mix(in oklab, var(--navbg, var(--p)) 60%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.06); backdrop-filter: blur(18px) saturate(1.9) brightness(1.06);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.22), 0 12px 32px -18px rgba(20,10,40,.45);
-  transition: opacity .45s var(--out); }
-.nav.is-solid::before { opacity: 1; }
-body.sub .nav.is-solid { background: transparent; box-shadow: none; }
+/* the header: full width and clear at the top of the page; once the page moves, it draws in to a solid white
+   bar centred near the top (1024px at most, 16px corners) and stays there, never hiding */
+.nav { transition: top .5s var(--out), left .5s var(--out), right .5s var(--out), padding .5s var(--out), border-radius .5s var(--out), background-color .4s, color .4s, opacity .4s; }
+.nav.is-solid, body.sub .nav.is-solid { top: 24px; left: max(24px, calc((100vw - 1024px) / 2)); right: max(24px, calc((100vw - 1024px) / 2)); padding: 8px 8px 8px 20px; border-radius: 16px;
+  background: #fff; color: #1d1630; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nav-links { gap: 0; }
+.nav-links a { padding: 12px 16px; border-radius: 8px; opacity: 1; transition: background-color .3s, color .3s; }
+.nav-links a::after { display: none; }
+.nav-links a:hover, .nav-links a[aria-current] { background: color-mix(in oklab, currentColor 9%, transparent); }
+.nav.is-solid .nav-buy { height: 40px; }
+@media (max-width: 900px) {
+  .nav.is-solid, body.sub .nav.is-solid { top: 12px; left: 12px; right: 12px; padding: 4px 4px 4px 14px; border-radius: 14px; }
+}
 body.menu-open .nav { transform: none !important; opacity: 1 !important; pointer-events: auto !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--x) !important; }
 
 /* mobile menu: a full screen of large serif links */
@@ -447,4 +451,4 @@ html body.sub .prose thead th { background: color-mix(in oklab, var(--w) 7%, #ff
 html body.sub .prose tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 620px) { html body.sub .prose table { display: block; max-width: 100%; width: 100%; overflow-x: auto; } html body.sub .prose th, html body.sub .prose td { padding: 12px 14px; } }
 .wrap.article > * { min-width: 0; }
-body.menu-open .nav::before { opacity: 0; }
+body.menu-open .nav.is-solid { top: 0; left: 0; right: 0; border-radius: 0; padding: 12px var(--pad); }

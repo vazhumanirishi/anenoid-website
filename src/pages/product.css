@@ -19,7 +19,7 @@
 .gal-th.on { opacity: 1; box-shadow: 0 0 0 1.5px var(--champ); }
 .gal-note { font-size: 12.5px; color: var(--faint); }
 
-.buy { display: grid; gap: 22px; }
+.buy { display: grid; gap: 22px; scroll-margin-top: calc(var(--navh, 86px) + 16px); }
 .buy-h { font: 400 clamp(64px, 7.4vw, 118px)/.88 var(--giant); text-transform: uppercase; letter-spacing: -.005em; margin-top: -.04em; color: var(--w); transition: color .6s; }
 .buy-promise { font-size: 17px; line-height: 1.65; color: var(--soft); max-width: 40ch; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

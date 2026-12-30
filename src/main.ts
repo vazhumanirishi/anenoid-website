@@ -273,15 +273,13 @@ function intro(): Promise<void> {
 let lastY = 0;
 const nav = $('#nav');
 function navTick(y: number) {
-  nav.classList.toggle('is-hidden', y > innerHeight * 0.8 && y > lastY + 2);
-  if (y < lastY - 2) nav.classList.remove('is-hidden');
+  // the header never hides: it stays on screen the whole way down, as a compact bar
   // text colour follows what is under the nav: the world, the deep section, or the pale page
   const under = [...document.querySelectorAll<HTMLElement>('main > section, footer')].find((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
   const dark = under && under.matches('.detail, .light, .footer') && !(under.matches('.light') && under.getBoundingClientRect().bottom < innerHeight * 0.6);
   const c = !under || under.matches('.hero, .register') ? 'var(--x)' : dark ? 'var(--p)' : 'var(--d)';
   nav.style.setProperty('--navc', c);
   // the footer carries its own logo and links, so the floating bar steps aside over it
-  nav.classList.toggle('is-away', !!under && under.matches('.footer'));
   lastY = y;
 }
 

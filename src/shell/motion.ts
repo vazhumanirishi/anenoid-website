@@ -35,7 +35,7 @@ function initScroll() {
     const el = id === '#top' || id === '#' ? document.body : $(id);
     if (!el) return;
     e.preventDefault();
-    lenis!.scrollTo(el, { duration: 1.5, offset: id === '#top' ? 0 : -90 });
+    lenis!.scrollTo(el, { duration: 1.5, offset: id === '#top' ? 0 : -((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh')) || 86) + 16) });
   });
 }
 
@@ -174,16 +174,13 @@ let lastY = 0;
 function navTick(y: number) {
   const nav = $('#nav');
   if (!nav || nav.classList.contains('nav-world')) return;
-  const locked = document.body.classList.contains('locked') || document.body.classList.contains('menu-open');
-  nav.classList.toggle('is-hidden', !locked && y > innerHeight * 0.5 && y > lastY + 2);
-  if (y < lastY - 2) nav.classList.remove('is-hidden');
+  // the header never hides: it stays on screen the whole way down, as a compact bar
   const under = [...document.querySelectorAll<HTMLElement>('.band, .hero, .world, .deep, main > section, main > div, footer')].reverse().find((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
   const onWorld = !!under && under.matches('.band, .hero, .world');
   const onDeep = !!under && under.matches('.deep');
   if (under?.matches('.world:not(.band):not(.hero)')) nav.style.setProperty('--navc', getComputedStyle(under).color);
   else nav.style.setProperty('--navc', onWorld ? 'var(--x)' : onDeep ? 'var(--p)' : 'var(--d)');
   nav.classList.toggle('on-world', onWorld);
-  nav.classList.toggle('is-away', !!under && under.matches('.footer'));
   // once the page has moved, the bar takes a frosted ground in the colour of what is under it, so its
   // words never sit on top of the page's own words
   nav.classList.toggle('is-solid', y > 24);
@@ -199,7 +196,8 @@ function navTick(y: number) {
   // in-page bars that stick to the top (the product page's section tabs) sit under the bar while it shows
   const shown = !nav.classList.contains('is-hidden') && !nav.classList.contains('is-away');
   document.body.classList.toggle('nav-shown', shown);
-  document.documentElement.style.setProperty('--navh', `${nav.offsetHeight}px`);
+  // how much of the top the bar covers (it floats 24px down once the page moves), for sticky things below it
+  document.documentElement.style.setProperty('--navh', `${Math.round(nav.classList.contains('is-solid') ? (innerWidth > 900 ? 24 : 12) + nav.offsetHeight : nav.offsetHeight)}px`);
   lastY = y;
 }
 

@@ -110,7 +110,7 @@ function footer(o: PageOpts): string {
   <div class="wrap foot-head">
     <p class="foot-tag">${SITE.tagline}</p>
     <div class="foot-acts">
-      ${closer(o) ? '' : `<a class="foot-cta magnetic" href="${r('/halowing-1200/')}"><span>Reserve HaloWing 1200</span></a>`}
+      ${closer(o) ? '' : `<a class="foot-cta magnetic" href="${o.path === '/halowing-1200/' ? '#buy' : r('/halowing-1200/') + '#buy'}"><span>Reserve HaloWing 1200</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`}
       <a class="foot-top magnetic" href="#top" aria-label="Back to the top">${icon.up}</a>
     </div>
   </div>

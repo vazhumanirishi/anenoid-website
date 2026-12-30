@@ -171,3 +171,6 @@ mountControl(document.querySelector<HTMLElement>('#app'), reduce);
   addEventListener('resize', fit);
   new ResizeObserver(fit).observe(document.body);
 }
+
+// arriving from a Reserve link elsewhere (/halowing-1200/#buy): settle on the buy box once the page has laid out
+if (location.hash === '#buy') addEventListener('load', () => requestAnimationFrame(() => document.querySelector('#buy')?.scrollIntoView({ block: 'start' })));
