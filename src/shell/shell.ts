@@ -166,7 +166,8 @@ async function toSupabase(kind: string, fields: Record<string, string>) {
   const [table, body] = row(kind, fields);
   const r = await fetch(`${FORMS.supabaseUrl}/rest/v1/${table}`, {
     method: 'POST',
-    headers: { apikey: FORMS.supabaseKey!, Authorization: `Bearer ${FORMS.supabaseKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    // a publishable key (sb_publishable_…) goes only in apikey; an older anon key is a JWT and is also sent as the bearer
+    headers: { apikey: FORMS.supabaseKey!, ...(FORMS.supabaseKey!.startsWith('eyJ') ? { Authorization: `Bearer ${FORMS.supabaseKey}` } : {}), 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify(body),
   });
   // a second sign-up with the same email is already on the list: that is a success for the visitor
