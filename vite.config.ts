@@ -23,6 +23,27 @@ function absolute404(): Plugin {
   };
 }
 
+/**
+ * The forms' Supabase key goes into the browser, so only a key made for browsers may pass:
+ * a publishable key (sb_publishable_…) or a legacy JWT whose role is "anon".
+ * A secret or service_role key stops the build instead of being published.
+ * Read from VITE_SUPABASE_ANON_KEY, or SUPABASE_ANON_KEY as it is named on Vercel.
+ */
+function browserKey(): void {
+  const key = (process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '').trim();
+  if (!key) return;
+  let ok = key.startsWith('sb_publishable_');
+  if (!ok && key.startsWith('eyJ')) {
+    try {
+      const claims = JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString('utf8'));
+      ok = claims.role === 'anon';
+    } catch { ok = false; }
+  }
+  if (!ok) throw new Error('Supabase key refused: only a publishable key or an anon key may go into the website. Never use a secret or service_role key here.');
+  process.env.VITE_SUPABASE_ANON_KEY = key;
+}
+browserKey();
+
 // base './' so the built site works from any folder: a GitHub Pages sub-path or a custom domain
 export default defineConfig({
   base: './',
