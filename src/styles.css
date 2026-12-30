@@ -1,10 +1,12 @@
 @font-face { font-family: 'Anton'; src: url(/fonts/anton-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Bodoni Moda'; src: url(/fonts/bodoni-moda-latin-opsz-normal.woff2) format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Bodoni Moda'; src: url(/fonts/bodoni-moda-latin-opsz-italic.woff2) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Jost'; src: url(/fonts/jost-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
-/* neither face carries the rupee sign: it comes from these two small files, matched in weight */
-@font-face { font-family: 'Bodoni Moda'; src: url(/fonts/newsreader-latin-ext-opsz-normal.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+20B9; }
-@font-face { font-family: 'Jost'; src: url(/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Oswald'; src: url(/fonts/oswald-latin-wght-normal.woff2) format('woff2'); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces-latin-full-normal.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(/fonts/fraunces-latin-full-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url(/fonts/newsreader-latin-opsz-normal.woff2) format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url(/fonts/newsreader-latin-opsz-italic.woff2) format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url(/fonts/newsreader-latin-ext-opsz-normal.woff2) format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Archivo'; src: url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url(/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+20B9; }
 
 /*
  * Each finish is its own world (set from main.ts):
@@ -23,11 +25,11 @@
   --ac: color-mix(in oklab, var(--a), var(--lc) calc(var(--night) * 100%));
   --mute: color-mix(in oklab, var(--fg) 62%, var(--bg));
   --hair: color-mix(in oklab, var(--fg) 16%, transparent);
-  --giant: 'Anton', 'Arial Narrow', sans-serif;
-  --display: 'Jost', system-ui, sans-serif;
-  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
-  --brand: 'Bodoni Moda', 'Didot', Georgia, serif; /* the Anenoid wordmark: the same Bodoni, in italic */
-  --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --giant: 'Anton', 'Oswald', 'Arial Narrow', sans-serif;
+  --display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --brand: 'Fraunces', Georgia, serif; /* the Anenoid wordmark only */
+  --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --out: cubic-bezier(.16, 1, .3, 1);
   --pad: clamp(18px, 2.6vw, 40px);
 }
@@ -45,15 +47,15 @@ a { color: inherit; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: #fff; color: #111; padding: 10px 14px; border-radius: 6px; text-decoration: none; transition: top .3s var(--out); }
 .skip:focus { top: 12px; }
 .wrap { width: min(1360px, 100% - var(--pad) * 2); margin-inline: auto; }
-.cap { font: 500 11.5px/1.3 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.cap { font: 600 11.5px/1.3 var(--sans); font-stretch: 80%; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
 .h2 { font: 400 clamp(44px, 5.4vw, 84px)/.95 var(--giant); text-transform: uppercase; letter-spacing: -.005em; margin-top: 14px; text-wrap: balance; }
 .h2 em { font-style: normal; color: var(--ac); }
 
-/* wordmark: Anenoid in Bodoni italic */
+/* wordmark (our own: Fraunces, as in the app) */
 .wm, .intro-word { font-family: var(--brand); font-optical-sizing: auto; text-decoration: none; letter-spacing: -.01em; display: inline-flex; align-items: center; }
 .wm-air { font-weight: 300; }
 .wm-blades { font-style: italic; font-weight: 400; }
-/* Anenoid: one word in Bodoni italic, the brand's voice */
+/* Anenoid: one word in Fraunces italic, the brand's voice */
 .wm-name { font-family: var(--brand); font-style: italic; font-weight: 400; letter-spacing: -.012em; }
 
 /* buttons */
@@ -123,7 +125,7 @@ main, .footer { position: relative; z-index: 2; }
   background: linear-gradient(170deg, color-mix(in oklab, var(--g), #fff 30%) 0%, var(--g) 45%, color-mix(in oklab, var(--g), var(--d) 10%) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .giant .ch .b { position: absolute; inset: 0; color: var(--ex); transform: translateZ(calc(var(--i) * var(--gs, 300px) * -0.0045)); }
 .giant .ch .b.last { color: var(--ex2); text-shadow: 0 calc(var(--gs, 300px) * .06) calc(var(--gs, 300px) * .1) rgba(0,0,0,.25); }
-.side { position: absolute; top: 50%; z-index: 4; font: 500 clamp(14px, 1.2vw, 18px)/1 var(--display); text-transform: uppercase; letter-spacing: .32em; writing-mode: vertical-rl;
+.side { position: absolute; top: 50%; z-index: 4; font: 600 clamp(20px, 2vw, 30px)/1 var(--display); text-transform: uppercase; letter-spacing: .06em; writing-mode: vertical-rl;
   color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--x) 70%, transparent); transition: color .35s; padding: 8px; }
 .side:hover { color: var(--x); }
 .side-l { left: calc(var(--pad) - 8px); transform: translateY(-50%) rotate(180deg); }
@@ -340,10 +342,10 @@ main, .footer { position: relative; z-index: 2; }
 .foot-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .foot-top:hover { background: var(--ivory); color: var(--d); }
 .foot-field { display: flex; justify-content: center; align-items: center; margin: 7vh 0 4vh; text-decoration: none; perspective: 1200px; user-select: none; color: var(--glint); }
-.foot-field .fl { position: relative; display: inline-block; font: italic 400 calc((100vw - 2 * var(--pad)) / 2.95)/1 var(--brand); font-optical-sizing: auto; letter-spacing: -.02em; color: var(--glint);
+.foot-field .fl { position: relative; display: inline-block; font: 300 calc((100vw - 2 * var(--pad)) / 2.95)/1 var(--brand); font-optical-sizing: auto; letter-spacing: -.02em; color: var(--glint);
   transform: translateY(var(--ly, 0px)) rotateX(var(--lx, 0deg)) rotateY(var(--lr, 0deg)); transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .foot-field .fl.wm-blades, .foot-field .fl.wm-name { font-style: italic; font-weight: 400; }
-/* Anenoid: one word in Bodoni italic, the brand's voice */
+/* Anenoid: one word in Fraunces italic, the brand's voice */
 .wm-name { font-family: var(--brand); font-style: italic; font-weight: 400; letter-spacing: -.012em; }
 .foot-k { font: 500 11.5px/1.3 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--champ); margin-bottom: 8px; }
 .foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-top: 36px; border-top: 1px solid var(--line); }

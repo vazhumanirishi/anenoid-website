@@ -33,7 +33,7 @@ export function homePages(): Built[] {
     html: layout({
       path: '/', title, fullTitle: true, description, bodyClass: 'home', header: 'world', beforeHeader: pre,
       entry: '/src/main.ts', schema: [org, site], ogImage: 'img/og/default.jpg',
-      head: '<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
+      head: '<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>',
       body,
     }),
   }];

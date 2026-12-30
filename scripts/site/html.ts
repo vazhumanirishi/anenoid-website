@@ -216,8 +216,8 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="apple-touch-icon" href="${r('/img/icon-180.png')}">
 <link rel="manifest" href="${r('/manifest.webmanifest')}">
 <link rel="alternate" type="application/rss+xml" title="Anenoid Journal" href="${abs('journal-feed.xml')}">
-<link rel="preload" href="${r('/fonts/bodoni-moda-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${r('/fonts/jost-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/fonts/newsreader-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/fonts/archivo-latin-wdth-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
 ${ld}

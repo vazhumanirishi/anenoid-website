@@ -124,7 +124,7 @@ export function productPages(): Built[] {
 <section class="pdp wrap" aria-labelledby="pdpTitle">
   ${gallery}
   <div class="buy" id="buy">
-    <h1 class="buy-h" id="pdpTitle">HaloWing <em>1200</em></h1>
+    <h1 class="buy-h" id="pdpTitle">HaloWing 1200</h1>
     <p class="buy-promise">A BLDC ceiling fan with two rings of soft light, in eight finishes.</p>
     ${priceBlock}
     <fieldset class="sws" aria-describedby="swName">
