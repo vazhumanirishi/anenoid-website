@@ -26,12 +26,17 @@ const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = documen
   if (!data) return;
   const D = JSON.parse(data.textContent || '{}') as Record<string, { name: string; img: string; lights: [string, string][] }>;
   const pic = $('#glowPic')!, im = $<HTMLImageElement>('#glowImg')!, sw = $('#glowSw')!, sel = $<HTMLSelectElement>('#glowFinish')!;
+  const BASE_FAN = 's:.95 pitch:64 yaw:0 spin:.12 light:1 upper:.9 day:.28';
   const pick = (hex: string) => {
     pic.style.setProperty('--tint', hex);
+    // the live fan glows in the chosen colour (the journey reads these each frame)
+    const n = parseInt(hex.slice(1), 16), c = (v: number) => (v / 255).toFixed(3);
+    pic.dataset.fan = `${BASE_FAN} r:${c(n >> 16)} g:${c((n >> 8) & 255)} b:${c(n & 255)}`;
     $$('button', sw).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.hex === hex)));
   };
   const setFinish = (id: string) => {
     const f = D[id];
+    pic.dataset.fanFinish = id;
     im.src = f.img;
     im.alt = `The lower ring of HaloWing 1200 in ${f.name}, glowing`;
     sw.innerHTML = f.lights.map(([n, h], i) => `<button type="button" role="radio" aria-checked="${i === 0}" style="--c:${h}" data-hex="${h}"><i aria-hidden="true"></i>${n}</button>`).join('');

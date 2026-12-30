@@ -72,14 +72,14 @@ export function productPages(): Built[] {
 
   const trust = [
     ['Remote included', 'Every fan ships with its own remote.'],
-    ['Brushless DC motor', 'Quiet, efficient, hidden within the body.'],
-    [priced ? 'Secure checkout' : 'Free to reserve', priced ? 'Pay by UPI, card or EMI on our payment partner’s page.' : 'Nothing is charged until you confirm the final price.'],
+    // reserving is already explained beside the price; a priced shop adds how payment works
+    ...(priced ? [['Secure checkout', 'Pay by UPI, card or EMI on our payment partner’s page.']] : []),
     ['Help when you need it', 'Installation and care guides, and real people behind our inbox.'],
   ];
 
 
   const stage = `
-<section class="hero pstage" id="stage" aria-label="HaloWing 1200 in eight finishes">
+<section class="hero pstage" id="stage" aria-label="HaloWing 1200 in eight finishes" data-fan="pitch:17 yaw:-8 spin:.3 light:.35" data-fan-pose="x:0 y:-.1 s:1.62" data-fan-pose-m="x:0 y:.1 s:1.2">
   <div class="hero-bg" aria-hidden="true">
     <div class="wipe" id="wipe"></div>
     <div class="floor"></div>
@@ -109,9 +109,8 @@ export function productPages(): Built[] {
 <section class="pdp wrap" aria-labelledby="pdpTitle">
   ${gallery}
   <div class="buy" id="buy">
-    <p class="eyebrow">Designer ceiling fan · 1200 mm</p>
     <h1 class="buy-h" id="pdpTitle">HaloWing 1200</h1>
-    <p class="buy-promise">A BLDC ceiling fan with two rings of soft light, in eight finishes made to be looked at.</p>
+    <p class="buy-promise">A BLDC ceiling fan with two rings of soft light, in eight finishes.</p>
     ${priceBlock}
     <fieldset class="sws" aria-describedby="swName">
       <legend><span>Finish</span> <b id="swName">${esc(f0.name)}</b></legend>
@@ -131,9 +130,6 @@ export function productPages(): Built[] {
       <p class="pin-out small" id="pinOut" aria-live="polite"></p>
     </form>
     <ul class="trust">${trust.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>
-    <ul class="quick">
-      <li>1200 mm sweep, three sculpted blades</li><li>Brushless DC motor, hidden within the body</li><li>Two rings of light: 36 LEDs below, 15 above</li><li>414 mm ceiling to lowest point, 300 mm down rod</li><li>Remote included · app and voice coming</li>
-    </ul>
   </div>
 </section>
 
@@ -142,20 +138,18 @@ export function productPages(): Built[] {
 <section class="sec" id="overview" aria-labelledby="ovH">
   <div class="wrap split">
     <div data-reveal>
-      <p class="eyebrow">Overview</p>
       <h2 class="sec-h" id="ovH">Quiet air, <em>soft light,</em> one clean line.</h2>
       <p class="sec-p">HaloWing 1200 turns on a brushless DC motor kept out of sight inside its body, so all you see is form: a slender canopy and rod, three sculpted blades, and two thin rings that glow when the evening comes. Every part shares one finish, chosen from eight, from the ceiling to the blade tips.</p>
       <p class="sec-p"><a class="text-link" href="${r('/design/')}">The design, part by part</a></p>
     </div>
-    <figure class="pic" data-reveal><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
+    <figure class="pic" data-reveal data-fan="pitch:22 yaw:30 spin:.22 light:.25"><img data-fimg="hero" src="${r(img(f0.id, 'hero', true))}" width="800" height="600" alt="${esc(VIEWS[0].alt(f0.name))}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
 <section class="sec deep" id="light" aria-labelledby="liH">
   <div class="wrap split">
-    <figure class="pic sq" data-reveal><img data-fimg="glow" src="${r(img(f0.id, 'glow', true))}" width="600" height="600" alt="${esc(VIEWS[2].alt(f0.name))}" loading="lazy" decoding="async"></figure>
+    <figure class="pic sq" data-reveal data-fan="s:.95 pitch:66 yaw:0 spin:.14 light:1 upper:.9 day:.3"><img data-fimg="glow" src="${r(img(f0.id, 'glow', true))}" width="600" height="600" alt="${esc(VIEWS[2].alt(f0.name))}" loading="lazy" decoding="async"></figure>
     <div data-reveal>
-      <p class="eyebrow">Two rings of light</p>
       <h2 class="sec-h" id="liH">Light for the room, <em>and for the ceiling.</em></h2>
       <p class="sec-p">A lower ring of 36 LEDs lights the room beneath the blades. An upper ring of 15 LEDs washes the ceiling with a soft glow, so the room feels taller at night. Warm white to unwind, or one of three colours chosen to suit your finish.</p>
       <p class="sec-p"><a class="text-link" href="${r('/light/')}">See the light in every finish</a></p>
@@ -165,8 +159,7 @@ export function productPages(): Built[] {
 
 <section class="sec" id="design" aria-labelledby="deH">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>Design</p>
-    <h2 class="sec-h" id="deH" data-reveal>Made to be <em>looked at.</em></h2>
+    <h2 class="sec-h" id="deH" data-reveal>One finish, <em>every part.</em></h2>
     <div class="trio">
       <figure data-reveal><img data-fimg="canopy" src="${r(img(f0.id, 'canopy', true))}" width="600" height="600" alt="${esc(VIEWS[4].alt(f0.name))}" loading="lazy" decoding="async"><figcaption><b>Canopy and rod</b><span>A slim canopy and a 300 mm rod in the body’s finish.</span></figcaption></figure>
       <figure data-reveal><img data-fimg="motor" src="${r(img(f0.id, 'motor', true))}" width="600" height="600" alt="${esc(VIEWS[3].alt(f0.name))}" loading="lazy" decoding="async"><figcaption><b>The body</b><span>The BLDC motor and both rings of light, held in one form.</span></figcaption></figure>
@@ -177,7 +170,7 @@ export function productPages(): Built[] {
 
 <section class="sec" id="box" aria-labelledby="boxH">
   <div class="wrap split top">
-    <div data-reveal><p class="eyebrow">In the box</p><h2 class="sec-h" id="boxH">Everything to hang it, <em>nothing extra.</em></h2>
+    <div data-reveal><h2 class="sec-h" id="boxH">Everything to hang it, <em>nothing extra.</em></h2>
       <p class="sec-p">We recommend installation by a qualified electrician. Our <a class="text-link" href="${r('/support/installation/')}">installation guide</a> covers ceiling hooks, heights and safety.</p></div>
     <ul class="box-list" data-reveal>
       <li><b>Fan body</b><span>With the BLDC motor and both rings of light</span></li>
@@ -193,7 +186,6 @@ export function productPages(): Built[] {
 <section class="sec deep" id="specs" aria-labelledby="spH">
   <div class="wrap split top">
     <div data-reveal>
-      <p class="eyebrow">Specifications</p>
       <h2 class="sec-h" id="spH">The details, <em>in full.</em></h2>
       <p class="sec-p">Figures we have not yet published are marked “to be announced”. We will add them here, with the BEE star label and BIS licence, before sales open.</p>
       <svg class="dims" viewBox="0 0 420 300" role="img" aria-label="Dimensions: 1200 mm blade sweep, 414 mm from the ceiling to the lowest point">
@@ -214,7 +206,7 @@ export function productPages(): Built[] {
 
 <section class="sec" id="declarations" aria-labelledby="dcH">
   <div class="wrap split top">
-    <div><p class="eyebrow">Legal declarations</p><h2 class="sec-h small-h" id="dcH">As printed on the box.</h2></div>
+    <div><h2 class="sec-h small-h" id="dcH">As printed on the box.</h2></div>
     <table class="spec-t">
       <tbody>
         <tr><th scope="row">Common name</th><td>Ceiling fan (with LED light)</td></tr>
@@ -233,7 +225,7 @@ export function productPages(): Built[] {
 
 <section class="sec" id="app" aria-labelledby="apH">
   <div class="wrap split">
-    <div data-reveal><p class="eyebrow">Coming soon</p><h2 class="sec-h" id="apH">Your fan, <em>in your hand.</em></h2>
+    <div data-reveal><h2 class="sec-h" id="apH">Your fan, <em>in your hand.</em></h2>
       <p class="sec-p">The Anenoid app will set speed and light, slow the fan as you fall asleep with Good Night, and keep the air gentle for the ones who stay home with Pet Mode. Miro, its voice, will listen for how you feel.</p>
       <p class="sec-p"><a class="text-link" href="${r('/the-app/')}">A look at the app</a></p></div>
     <div class="phones" data-reveal><img src="${r('/img/app/fan.webp')}" width="368" height="796" alt="The Anenoid app’s fan screen: a speed dial with Breeze, Boost and Auto modes" loading="lazy" decoding="async"><img src="${r('/img/app/light.webp')}" width="368" height="796" alt="The Anenoid app’s light screen: ring brightness and colour scenes" loading="lazy" decoding="async"></div>
@@ -242,7 +234,7 @@ export function productPages(): Built[] {
 
 <section class="sec" id="faq" aria-labelledby="fqH">
   <div class="wrap split top">
-    <div><p class="eyebrow">Questions</p><h2 class="sec-h" id="fqH">Asked <em>and answered.</em></h2><p class="sec-p">More in our <a class="text-link" href="${r('/support/faq/')}">help centre</a>.</p></div>
+    <div><h2 class="sec-h" id="fqH">Asked <em>and answered.</em></h2><p class="sec-p">More in our <a class="text-link" href="${r('/support/faq/')}">help centre</a>.</p></div>
     <div class="faq">${PRODUCT_FAQ.map(([q, a], i) => `<details data-group="pdp"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
   </div>
 </section>

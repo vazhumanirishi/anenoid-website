@@ -3,6 +3,9 @@
  * add-to-bag buttons, forms with no server of our own, cookie choices, toasts and the footer's logo field.
  */
 import { initMotion } from './motion';
+import { journey } from './journey';
+import { FINISHES } from '../data';
+import type { FinishId } from '../fan/types';
 import { COMMERCE, COMPANY, FORMS, ANALYTICS } from '../../site.config';
 import { bag, finishOf, priceOf, inr, total, live } from './store';
 import { SWATCHES } from '../data';
@@ -313,6 +316,11 @@ function initTop() {
 
 export function initShell() {
   initMotion();
+  // the travelling fan, on every page that marks scenes for it (it wears the finish the address asks for)
+  if (!document.body.classList.contains('home')) {
+    const q = new URLSearchParams(location.search).get('finish');
+    journey((FINISHES.some((f) => f.id === q) ? q : 'midnight') as FinishId);
+  }
   initMenu();
   initBag();
   initForms();

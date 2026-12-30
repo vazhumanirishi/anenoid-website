@@ -24,7 +24,7 @@ function questions(path: string): string {
   const r = (p: string) => rel(path, p);
   return `<section class="sec legal-q">
   <div class="wrap split">
-    <div><p class="eyebrow">Questions?</p><h2 class="sec-h">We're happy to <em>explain.</em></h2></div>
+    <div><h2 class="sec-h">We're happy to <em>explain.</em></h2></div>
     <div><p class="sec-p">If anything here is unclear, write to us and a person will reply. If something has gone wrong, our grievance officer will put it right.</p>
       <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" href="${r('/contact/')}">Contact us</a><a class="btn ghost" href="${r('/legal/grievance/')}">Grievance redressal</a></p></div>
   </div>
@@ -40,7 +40,6 @@ function policyPage(slug: string, doc: Doc): Built {
   const others = POLICIES.filter(([s]) => s !== slug);
   const body = `
 <header class="page-head doc wrap">
-  <p class="eyebrow">Policies</p>
   <h1 class="page-h">${esc(d.title)}</h1>
   <p class="page-lede">${esc(d.description)}</p>
   <p class="byline"><span>Last updated <time datetime="${updated}">${human(updated)}</time></span><span>${esc(d.title)} · Anenoid</span></p>
@@ -74,7 +73,6 @@ export function legalPages(): Built[] {
   const description = 'Every Anenoid policy in one place: privacy, terms of sale, shipping, returns and refunds, warranty, cookies and grievance redressal.';
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">Policies</p>
   <h1 class="page-h">The fine print, <em>plainly.</em></h1>
   <p class="page-lede">How we sell, deliver, guarantee and look after your data, written to be read. Each policy starts with a short summary.</p>
 </header>

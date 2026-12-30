@@ -61,7 +61,7 @@ html.jr-js .jr-cat { display: none; }
 .faq-nav a { padding: 7px 0; font-size: 14.5px; color: var(--faint); text-decoration: none; }
 .faq-nav a:hover { color: var(--ivory); }
 .faq-groups { display: grid; gap: clamp(50px, 8vh, 90px); max-width: 860px; }
-.faq-gh { font: 300 clamp(30px, 3vw, 42px)/1.1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.015em; margin-bottom: 18px; scroll-margin-top: 100px; }
+.faq-gh { font: 300 clamp(30px, 3vw, 42px)/1.1 var(--serif); font-optical-sizing: auto; letter-spacing: -.015em; margin-bottom: 18px; scroll-margin-top: 100px; }
 .faq .ans p { margin: 0; }
 .faq .ans p + p { margin-top: .8em; }
 .page-lede p { margin: 0; }
@@ -75,7 +75,7 @@ html.jr-js .jr-cat { display: none; }
 .ab-list li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; padding: clamp(26px, 4vh, 40px) 0; border-bottom: 1px solid var(--line); }
 .ab-list li > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px 60px; }
 .ab-n { font: italic 300 22px/1.3 var(--serif); color: var(--champ); }
-.ab-list h3 { font: 300 clamp(24px, 2.4vw, 32px)/1.2 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.01em; }
+.ab-list h3 { font: 300 clamp(24px, 2.4vw, 32px)/1.2 var(--serif); font-optical-sizing: auto; letter-spacing: -.01em; }
 .ab-list p { font-size: 16px; line-height: 1.75; color: var(--soft); }
 .ab-pub { list-style: none; display: grid; border-top: 1px solid var(--line); }
 .ab-pub li { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }

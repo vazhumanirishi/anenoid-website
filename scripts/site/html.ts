@@ -106,7 +106,7 @@ function footer(o: PageOpts): string {
   <div class="wrap foot-head">
     <p class="foot-tag">${SITE.tagline}</p>
     <div class="foot-acts">
-      <a class="foot-cta magnetic" href="${r('/halowing-1200/')}"><span>Reserve HaloWing 1200</span></a>
+      ${closer(o) ? '' : `<a class="foot-cta magnetic" href="${r('/halowing-1200/')}"><span>Reserve HaloWing 1200</span></a>`}
       <a class="foot-top magnetic" href="#top" aria-label="Back to the top">${icon.up}</a>
     </div>
   </div>
@@ -146,7 +146,8 @@ function withBand(crumbs: string, body: string): string {
   if (st) return st[1] + crumbs + body.slice(st[0].length);
   const m = body.match(/^\s*(<(header|section) class="page-head[^"]*"[^>]*>[\s\S]*?<\/\2>)/);
   if (!m) return crumbs + body;
-  return `<div class="band">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
+  // the travelling fan hangs in the band's free right side, then rises away as the page scrolls
+  return `<div class="band" data-fan="pitch:16 yaw:-16 spin:.28 light:.3" data-fan-slot="right:.4" data-fan-m="off">${crumbs}${m[1]}</div>` + body.slice(m[0].length);
 }
 
 /** The closing chapter on content pages: the world colour, the product's name set huge, one action. */
@@ -155,10 +156,9 @@ function closer(o: PageOpts): string {
   const r = (p: string) => rel(o.path, p);
   return `<section class="closer world" aria-labelledby="closerH">
   <div class="wrap closer-in">
-    <p class="eyebrow">Eight finishes · Reserve yours</p>
-    <h2 class="closer-giant" id="closerH">HaloWing <em>1200</em></h2>
+    <h2 class="closer-giant" id="closerH" data-fan="s:1.35 pitch:15 yaw:-10 spin:.3 light:.35" data-fan-m="s:1.2 pitch:15 yaw:-10 spin:.3 light:.35">HaloWing <em>1200</em></h2>
     <div class="closer-row">
-      <p class="closer-p">A ceiling fan made to be looked at, in the finish you choose. <em>Reserve now, and pay nothing until you confirm the price.</em></p>
+      <p class="closer-p">Choose the finish for your room. <em>Reserving costs nothing until you confirm the price.</em></p>
       <a class="pill" href="${r('/halowing-1200/')}"><span class="pill-t">Choose your finish</span><span class="pill-tag">8 finishes</span></a>
     </div>
   </div>
@@ -214,8 +214,8 @@ ${o.modified ? `<meta property="article:modified_time" content="${o.modified}">`
 <link rel="apple-touch-icon" href="${r('/img/icon-180.png')}">
 <link rel="manifest" href="${r('/manifest.webmanifest')}">
 <link rel="alternate" type="application/rss+xml" title="Anenoid Journal" href="${abs('journal-feed.xml')}">
-<link rel="preload" href="${r('/fonts/fraunces-latin-full-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${r('/fonts/onest-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/fonts/newsreader-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r('/fonts/archivo-latin-wdth-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r('/fonts/anton-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 ${o.head ?? ''}
 ${ld}

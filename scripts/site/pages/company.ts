@@ -30,20 +30,19 @@ function about(): Built {
     ['Honest pictures', 'The images on this site are computer renders of the 3D design, and we say so. Screens show colour differently, so we recommend choosing a finish from a physical sample.'],
   ];
   const body = `<section class="page-head wrap" id="top">
-    <p class="eyebrow" data-reveal>About Anenoid</p>
     <h1 class="page-h" data-reveal>The art of <em>moving air.</em></h1>
     <p class="page-lede" data-reveal>Anenoid makes ceiling fans for people who care how a room looks and feels. Our first, HaloWing 1200, is a 1200 mm fan with a brushless DC motor, two rings of light and eight finishes, designed for Indian homes.</p>
   </section>
   <section class="sec"><div class="wrap split top">
-    <div><p class="eyebrow">Who it is for</p><h2 class="sec-h">For rooms that are <em>thought about.</em></h2></div>
+    <div><h2 class="sec-h">For rooms that are <em>thought about.</em></h2></div>
     <div class="sec-p ab-copy"><p>Most ceiling fans are chosen last and noticed least. Yet in an Indian home a fan turns for most of the year, above the bed and the sofa, in the middle of every ceiling.</p><p>HaloWing 1200 is for people who would rather it belonged there: who chose the walls, the timber and the lamps with care, and want the thing above them to be part of the same idea.</p></div>
   </div></section>
   <section class="sec deep" aria-labelledby="prTitle"><div class="wrap">
-    <p class="eyebrow">What we believe</p><h2 class="sec-h" id="prTitle">Five things you can <em>see in the fan.</em></h2>
+    <h2 class="sec-h" id="prTitle">Five things you can <em>see in the fan.</em></h2>
     <ol class="ab-list">${principles.map(([h, p], i) => `<li data-reveal><span class="ab-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
   </div></section>
   <section class="sec" aria-labelledby="pubTitle"><div class="wrap split top">
-    <div><p class="eyebrow">Before sales open</p><h2 class="sec-h" id="pubTitle">What we will <em>publish.</em></h2><p class="sec-p">We would rather tell you something is not confirmed than guess. Before we take a single order, these will be on this site:</p></div>
+    <div><h2 class="sec-h" id="pubTitle">What we will <em>publish.</em></h2><p class="sec-p">We would rather tell you something is not confirmed than guess. Before we take a single order, these will be on this site:</p></div>
     <ul class="ab-pub">
       <li><b>Price</b><span>The full price including GST, and the MRP.</span></li>
       <li><b>Tested performance</b><span>Rated power, air delivery and speed.</span></li>
@@ -54,7 +53,7 @@ function about(): Built {
     </ul>
   </div></section>
   <section class="sec"><div class="wrap cta-card">
-    <div><p class="eyebrow">Read on</p><h2 class="sec-h">See how it is <em>made.</em></h2><p class="sec-p">The design story of HaloWing 1200, and our journal of plain guides to living with a ceiling fan.</p></div>
+    <div><h2 class="sec-h">See how it is <em>made.</em></h2><p class="sec-p">The design story of HaloWing 1200, and our journal of plain guides to living with a ceiling fan.</p></div>
     <div class="cta-acts"><a class="btn" href="${from('/design/')}">Design and materials ${ICON.arrow}</a><a class="btn ghost" href="${from('/journal/')}">The journal</a></div>
   </div></section>`;
   const title = 'About Anenoid: makers of the HaloWing 1200 fan';
@@ -69,7 +68,6 @@ function contact(): Built {
   const from = (to: string) => rel(path, to);
   const topics = ['Ordering', 'Installation', 'Product question', 'Partnership / trade', 'Press', 'Other'];
   const body = `<section class="page-head wrap" id="top">
-    <p class="eyebrow" data-reveal>Contact</p>
     <h1 class="page-h" data-reveal>Write to <em>us.</em></h1>
     <p class="page-lede" data-reveal>Questions about HaloWing 1200, an order, an installation or a project: send us a note and a person will reply by email.</p>
   </section>

@@ -21,7 +21,6 @@ export function errorPages(): Built[] {
   ];
   const body = `
 <section class="nf wrap" aria-labelledby="nfH">
-  <p class="eyebrow">404 · Page not found</p>
   <h1 class="page-h" id="nfH">This page has <em>drifted away.</em></h1>
   <p class="page-lede">The page you were looking for has moved, or never existed. These will take you somewhere good.</p>
   <ul class="nf-links">${links.map(([p, t, s]) => `<li><a href="${a(p)}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>

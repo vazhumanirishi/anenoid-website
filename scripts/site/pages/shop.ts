@@ -75,7 +75,6 @@ export function shopPages(): Built[] {
       html: layout({
         path, title: 'Thank you', description: 'Your HaloWing 1200 reservation is in.', noindex: true, entry: '/src/pages/shop.ts', bodyClass: 'sub shop-page',
         body: `<section class="wrap thanks">
-  <p class="eyebrow">${live ? 'Order received' : 'Reservation received'}</p>
   <h1 class="page-h">Thank you. <em>It’s yours to wait for.</em></h1>
   <p class="page-lede" id="thanksLine">We have your ${live ? 'order' : 'reservation'}. A confirmation is on its way to your inbox; if it hasn’t arrived in a few minutes, please check your spam folder or write to <a class="text-link" href="mailto:${COMPANY.email}">${COMPANY.email}</a>.</p>
   <ol class="next">

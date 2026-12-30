@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FINISHES, type Finish } from '../data';
 import type { FanApi } from '../fan/types';
 import { wipeSVG, motionReady } from '../shell/motion';
+import { journey } from '../shell/journey';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isPhone = () => innerWidth < 900;
@@ -29,7 +30,9 @@ export function createStage(onSwap: (id: string) => void): Stage | null {
   wipe.innerHTML = wipeSVG();
   let cur = Math.max(0, FINISHES.findIndex((f) => f.id === (new URLSearchParams(location.search).get('finish') || 'midnight')));
   let fan: FanApi | null = null;
-  const slide = { x: 0, yaw: 0 };
+  // the page's travelling fan starts here: the stage poses it and slides it, the journey carries it down the page
+  const j = journey(FINISHES[cur].id as Finish['id']);
+  const slide = j ? j.offset : { x: 0, yaw: 0 };
   let busy = false;
   let visible = true;
 
@@ -93,7 +96,7 @@ export function createStage(onSwap: (id: string) => void): Stage | null {
   function swap(i: number) {
     cur = i;
     fill(i);
-    fan?.setFinish(FINISHES[i].id as Finish['id'], true);
+    if (j) j.setFinish(FINISHES[i].id as Finish['id'], true); else fan?.setFinish(FINISHES[i].id as Finish['id'], true);
     onSwap(FINISHES[i].id);
   }
 
@@ -153,19 +156,20 @@ export function createStage(onSwap: (id: string) => void): Stage | null {
     tilt.x += (tilt.tx - tilt.x) * 0.06; tilt.y += (tilt.ty - tilt.y) * 0.06;
     const w = giant.firstElementChild as HTMLElement | null;
     if (w && !busy) { w.style.setProperty('--ry', `${(tilt.x * 9).toFixed(2)}deg`); w.style.setProperty('--rx', `${(-tilt.y * 5 + 4).toFixed(2)}deg`); }
-    const s = fan?.state;
+    const s = j ? null : fan?.state;
     if (s) {
       const ph = isPhone();
       s.x = slide.x; s.y = ph ? 0.1 : -0.1; s.scale = ph ? 1.2 : 1.62; s.pitch = 17; s.yaw = -8 + slide.yaw; s.roll = 0;
       s.spin = 0.3; s.explode = 0; s.light = 0.35; s.r = 1; s.g = 0.78; s.b = 0.52; s.upper = 0; s.day = 1; s.opacity = 1;
-    } else if (fallback) {
+    } else if (fallback && !j) {
       fallback.style.transform = `translate(calc(-50% + ${slide.x * 50}vw), -50%)`;
     }
   }
   gsap.ticker.add(frame);
-  ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onToggle: (st) => { visible = st.isActive; fan?.setActive(st.isActive); } });
+  ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onToggle: (st) => { visible = st.isActive; if (!j) fan?.setActive(st.isActive); } });
 
-  (async () => {
+  if (j) j.ready.then((f) => { fan = f; stage.classList.add(f ? 'has-fan' : 'no-fan'); });
+  else (async () => {
     let ok = false;
     try {
       const c = document.createElement('canvas');

@@ -63,7 +63,6 @@ function hub(faq: Group[]): Built {
     ['/contact/', 'Contact us', 'Write to us about an order, an installation or anything else.'],
   ];
   const body = `<section class="page-head wrap" id="top">
-    <p class="eyebrow" data-reveal>Support</p>
     <h1 class="page-h" data-reveal>Help <em>centre.</em></h1>
     <p class="page-lede" data-reveal>Everything about owning HaloWing 1200, from the ceiling fixing to the last rotation of the night. If you can't find an answer here, write to us and a person will reply.</p>
   </section>
@@ -71,11 +70,11 @@ function hub(faq: Group[]): Built {
     <div class="cards">${cards.map(([p, t, d]) => `<a class="card-l" href="${from(p)}"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Read ${ICON.arrow}</span></a>`).join('')}</div>
   </section>
   ${quick.length ? `<section class="sec deep" aria-labelledby="quickTitle"><div class="wrap split top">
-    <div><p class="eyebrow">Quick answers</p><h2 class="sec-h" id="quickTitle">The questions we hear <em>most.</em></h2><p class="sec-p">More in the <a class="text-link" href="${from('/support/faq/')}">full FAQ</a>.</p></div>
+    <div><h2 class="sec-h" id="quickTitle">The questions we hear <em>most.</em></h2><p class="sec-p">More in the <a class="text-link" href="${from('/support/faq/')}">full FAQ</a>.</p></div>
     ${qaList(quick, 'quick', from)}
   </div></section>` : ''}
   <section class="sec"><div class="wrap sup-contact">
-    <div><p class="eyebrow">Still need help?</p><h2 class="sec-h">Write to <em>us.</em></h2></div>
+    <div><h2 class="sec-h">Write to <em>us.</em></h2></div>
     <div class="sup-contact-r"><p class="sec-p">Email <a class="text-link" href="mailto:${COMPANY.email}">${COMPANY.email}</a>${COMPANY.phone ? ` or call ${esc(COMPANY.phone)}` : ''}${COMPANY.hours ? `, ${esc(COMPANY.hours)}` : ''}. For a complaint, see <a class="text-link" href="${from('/legal/grievance/')}">grievance redressal</a>.</p><a class="btn" href="${from('/contact/')}">Contact us ${ICON.arrow}</a></div>
   </div></section>`;
   const title = 'Help centre: HaloWing 1200 support and answers';
@@ -88,7 +87,6 @@ function faqPage(faq: ReturnType<typeof readFaq>): Built {
   const from = (to: string) => rel(path, to);
   const all = faq.groups.flatMap((g) => g.items);
   const body = `<section class="page-head wrap" id="top">
-    <p class="eyebrow">Support</p>
     <h1 class="page-h">Frequently asked <em>questions.</em></h1>
     <div class="page-lede">${relLinks(faq.intro, from)}</div>
   </section>
@@ -117,7 +115,7 @@ function docPage(d: (typeof DOCS)[number]): Built | null {
   const rest = lede ? html.slice(html.indexOf(lede) + lede.length) : html;
   const updated = doc.data.updated instanceof Date ? doc.data.updated.toISOString().slice(0, 10) : String(doc.data.updated ?? '').slice(0, 10) || undefined;
   const body = `<article class="wrap" id="top">
-    <header class="art-head"><p class="eyebrow">Support</p><h1 class="page-h art-h">${esc(h1)}</h1>${lede ? `<div class="page-lede">${relLinks(lede, from)}</div>` : ''}
+    <header class="art-head"><h1 class="page-h art-h">${esc(h1)}</h1>${lede ? `<div class="page-lede">${relLinks(lede, from)}</div>` : ''}
     ${updated ? `<p class="byline"><span>Anenoid Studio</span><span>Updated <time datetime="${updated}">${new Date(updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></p>` : ''}</header>
     <div class="article"><div class="art-body">${shortBox(short)}<div class="prose">${relLinks(rest, from)}</div>
       <p class="sup-more">More help: ${DOCS.filter((x) => x.slug !== d.slug).map((x) => `<a class="text-link" href="${from(`/support/${x.slug}/`)}">${x.name}</a>`).join(' · ')} · <a class="text-link" href="${from('/support/faq/')}">FAQ</a> · <a class="text-link" href="${from('/contact/')}">Contact</a></p>

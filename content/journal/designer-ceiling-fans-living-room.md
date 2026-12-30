@@ -1,7 +1,7 @@
 ---
 title: "Designer ceiling fans for the living room: a buyer's guide"
 slug: "designer-ceiling-fans-living-room"
-description: "Choose a living-room fan for its silhouette, finish, light and quietness as much as its airflow. A buyer's guide to designer ceiling fans."
+description: "Choose a living-room fan for its silhouette, finish, light and quietness as much as its airflow. Here is what to weigh before you buy."
 date: 2026-12-29
 updated: 2026-12-29
 author: "Anenoid Studio"

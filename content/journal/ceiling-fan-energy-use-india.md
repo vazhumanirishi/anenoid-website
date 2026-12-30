@@ -1,7 +1,7 @@
 ---
 title: "How much electricity does a ceiling fan use? A plain guide for Indian homes"
 slug: "ceiling-fan-energy-use-india"
-description: "Multiply a fan's wattage by hours of use and divide by 1,000 for units (kWh), then multiply by your tariff. A plain guide for Indian homes."
+description: "Multiply a fan's wattage by hours of use and divide by 1,000 for units (kWh), then multiply by your tariff. Worked examples inside, with BLDC and induction fans compared."
 date: 2026-12-29
 updated: 2026-12-29
 author: "Anenoid Studio"

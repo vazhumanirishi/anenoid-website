@@ -88,7 +88,7 @@ function card(a: Article, from: string, lead = false) {
     <span class="eyebrow">${esc(a.category)}</span>
     <h3>${esc(a.title)}</h3>
     <p>${esc(a.description)}</p>
-    <span class="card-meta"><time datetime="${a.date}">${human(a.date)}</time>${a.readingTime ? `<span>${esc(a.readingTime)} read</span>` : ''}</span>
+    <span class="card-meta">${a.readingTime ? `<span>${esc(a.readingTime)} read</span>` : ''}</span>
   </a>`;
 }
 
@@ -99,7 +99,6 @@ function indexPage(list: Article[]): Built {
   const cats = [...new Set(list.map((a) => a.category))];
   const [lead, ...rest] = list;
   const body = `<section class="page-head wrap" id="top">
-    <p class="eyebrow" data-reveal>Journal</p>
     <h1 class="page-h" data-reveal>Notes on air, light <em>and living well.</em></h1>
     <p class="page-lede" data-reveal>Plain guides to choosing, hanging and living with a ceiling fan, written by the people who make HaloWing 1200. Answers first, no jargon.</p>
   </section>
@@ -146,7 +145,6 @@ function articlePage(a: Article, list: Article[]): Built {
   const more = related.length ? related : list.filter((x) => x.slug !== a.slug && x.category === a.category).slice(0, 3);
   const body = `<article class="wrap" id="top">
     <header class="art-head">
-      <p class="eyebrow">${esc(a.category)}</p>
       <h1 class="page-h art-h">${esc(a.title)}</h1>
       <p class="page-lede">${esc(a.description)}</p>
       <p class="byline"><span>By Anenoid Studio</span><span>Published <time datetime="${a.date}">${human(a.date)}</time></span>${a.updated !== a.date ? `<span>Updated <time datetime="${a.updated}">${human(a.updated)}</time></span>` : ''}${a.readingTime ? `<span>${esc(a.readingTime)} read</span>` : ''}</p>
@@ -160,9 +158,9 @@ function articlePage(a: Article, list: Article[]): Built {
       ${tocNav(a.toc)}
     </div>
   </article>
-  ${more.length ? `<section class="sec" aria-labelledby="moreTitle"><div class="wrap"><p class="eyebrow">Keep reading</p><h2 class="sec-h" id="moreTitle">More from the <em>journal</em></h2><div class="cards jr-more">${more.map((m) => card(m, path)).join('')}</div></div></section>` : ''}
+  ${more.length ? `<section class="sec" aria-labelledby="moreTitle"><div class="wrap"><h2 class="sec-h" id="moreTitle">More from the <em>journal</em></h2><div class="cards jr-more">${more.map((m) => card(m, path)).join('')}</div></div></section>` : ''}
   <section class="sec art-cta"><div class="wrap"><div class="cta-card">
-    <div><p class="eyebrow">HaloWing 1200</p><h2 class="sec-h">A ceiling fan with <em>two rings of light.</em></h2><p class="sec-p">1200 mm sweep, a brushless DC motor hidden in the body, and one finish from canopy to blade tip, in eight finishes.</p></div>
+    <div><h2 class="sec-h">A ceiling fan with <em>two rings of light.</em></h2><p class="sec-p">1200 mm sweep, a brushless DC motor hidden in the body, and one finish from canopy to blade tip, in eight finishes.</p></div>
     <a class="btn" href="${from('/halowing-1200/')}">Discover HaloWing 1200 ${ICON.arrow}</a>
   </div></div></section>`;
   const schema: object[] = [{

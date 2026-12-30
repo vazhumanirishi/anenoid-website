@@ -24,16 +24,16 @@ function finishes(): Built {
   const rows = FINISHES.map((f, i) => `
   <section class="fin-row world${i % 2 ? ' flip' : ''}" id="${f.id}" aria-labelledby="fin-${f.id}" style="--w:${f.w};--t:${f.t};--x:${f.x};--d:${f.d};--p:${f.p};--a:${f.a};--g:${f.g};--fw:${f.w};--fd:${f.d};--fg:${f.g}">
     <div class="wrap fin-row-in">
-      <figure class="fin-pic" data-reveal>
+      <figure class="fin-pic" data-reveal data-fan="pitch:16 yaw:${i % 2 ? 14 : -14} spin:.26 light:.3" data-fan-finish="${f.id}">
         <img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="(max-width: 980px) 100vw, 58vw" width="1600" height="1200" alt="HaloWing 1200 ceiling fan in ${esc(f.name)}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>
         <span class="fin-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       </figure>
       <div class="fin-txt" data-reveal>
-        <p class="eyebrow">${two(f)}</p>
         <h2 class="sec-h" id="fin-${f.id}">${esc(f.name)}</h2>
         <p class="fin-line">${esc(f.line)}</p>
         <p class="sec-p">${esc(f.desc)}</p>
         <dl class="fin-dl">
+          <div><dt>Finish</dt><dd>${two(f)}</dd></div>
           <div><dt>Goes with</dt><dd>${esc(f.goes)}</dd></div>
           <div><dt>Light colours</dt><dd><ul class="ldots">${dots(f.id)}</ul></dd></div>
         </dl>
@@ -46,9 +46,8 @@ function finishes(): Built {
   </section>`).join('');
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">The finishes</p>
   <h1 class="page-h">Eight finishes. <em>Pick one.</em></h1>
-  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three ring colours chosen to suit it. Pictures are computer renders; see a physical sample before you choose.</p>
+  <p class="page-lede">HaloWing 1200 comes in eight finishes. Each runs as one colour, or one considered pairing, from the ceiling canopy to the tip of every blade, with three ring colours chosen to suit it.</p>
 </header>
 ${index}
 <div class="fin-rows">${rows}</div>
@@ -76,13 +75,12 @@ function light(): Built {
   const lights0 = lightsFor(f0.id);
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">Light</p>
   <h1 class="page-h">Two rings of <em>soft light.</em></h1>
   <p class="page-lede">HaloWing 1200 carries two rings of LEDs. The lower ring, 36 LEDs, lights the room beneath the blades; the upper ring, 15 LEDs, washes the ceiling above, so the room feels taller at night. Warm white always comes first, with three more colours chosen to suit each finish.</p>
 </header>
 <section class="glow-stage" aria-labelledby="tryH">
   <div class="wrap split">
-    <figure class="glow-pic" id="glowPic" style="--tint:${lights0[0].hex}">
+    <figure class="glow-pic" id="glowPic" style="--tint:${lights0[0].hex}" data-fan="s:.95 pitch:64 yaw:0 spin:.12 light:1 upper:.9 day:.28" data-fan-finish="${f0.id}">
       <img id="glowImg" src="${r(img(f0.id, 'glow'))}" width="1200" height="1200" alt="The lower ring of HaloWing 1200 in ${esc(f0.name)}, glowing" fetchpriority="high">
       <span class="glow-tint" aria-hidden="true"></span>
     </figure>
@@ -108,7 +106,6 @@ function light(): Built {
 </section>
 <section class="sec" aria-labelledby="allH">
   <div class="wrap">
-    <p class="eyebrow">Every finish</p>
     <h2 class="sec-h" id="allH">The same light, <em>eight moods.</em></h2>
     <ul class="glow-grid">${FINISHES.map((f) => `<li data-reveal><a href="${r(finishUrl(f.id))}"><img src="${r(img(f.id, 'glow', true))}" width="600" height="600" alt="HaloWing 1200 in ${esc(f.name)}, lower ring glowing" loading="lazy" decoding="async"><b>${esc(f.name)}</b><ul class="ldots">${dots(f.id)}</ul></a></li>`).join('')}</ul>
   </div>
@@ -142,23 +139,21 @@ function design(): Built {
   ];
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">Design</p>
   <h1 class="page-h">Made to be <em>looked at.</em></h1>
   <p class="page-lede">A ceiling fan hangs in the middle of a room, so HaloWing 1200 was drawn to be seen from every angle. The motor is hidden within the body, every part shares one finish from the canopy to the blade tips, and two thin rings of light give it form at night.</p>
 </header>
 <section class="design-hero">
-  <figure class="wrap"><img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="100vw" width="1600" height="1200" alt="HaloWing 1200 in ${esc(f.name)}, seen from the side" fetchpriority="high"></figure>
+  <figure class="wrap" data-fan="s:.8 pitch:14 yaw:-14 spin:.26 light:.3"><img src="${r(img(f.id, 'hero'))}" srcset="${r(img(f.id, 'hero', true))} 800w, ${r(img(f.id, 'hero'))} 1600w" sizes="100vw" width="1600" height="1200" alt="HaloWing 1200 in ${esc(f.name)}, seen from the side" fetchpriority="high"></figure>
 </section>
 <section class="sec" aria-labelledby="partsH">
   <div class="wrap">
-    <p class="eyebrow">Part by part</p>
     <h2 class="sec-h" id="partsH">Nothing <em>left plain.</em></h2>
     <ol class="parts">${parts.map(([id, n, t, v], i) => `<li data-reveal id="${id}"><figure><img src="${r(img(f.id, v, true))}" width="${v === 'under' ? 800 : 600}" height="600" alt="${esc(n)} of HaloWing 1200 in ${esc(f.name)}" loading="lazy" decoding="async"></figure><span class="part-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol>
   </div>
 </section>
 <section class="sec deep" aria-labelledby="dimH">
   <div class="wrap split top">
-    <div data-reveal><p class="eyebrow">Proportion</p><h2 class="sec-h" id="dimH">Sized for <em>Indian rooms.</em></h2>
+    <div data-reveal><h2 class="sec-h" id="dimH">Sized for <em>Indian rooms.</em></h2>
       <p class="sec-p">The 1200 mm sweep is the most common size for bedrooms and living rooms. With its 300 mm rod, HaloWing 1200 reaches 414 mm below the ceiling.</p>
       <p class="sec-p"><a class="text-link" href="${r('/halowing-1200/#specs')}">Full specifications</a> · <a class="text-link" href="${r('/journal/ceiling-fan-size-by-room/')}">What size fan for your room?</a></p></div>
     <div class="facts" data-reveal>
@@ -202,7 +197,6 @@ function theApp(): Built {
   ];
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">The app <span class="pending">Coming</span></p>
   <h1 class="page-h">Your fan, <em>in your hand.</em></h1>
   <p class="page-lede">Every HaloWing 1200 comes with its own remote today. The Anenoid app is coming: speed and light in your hand, a fan that slows as you fall asleep, gentle air for pets, and Miro, a voice that listens for how you feel. These are real screens from the app in development.</p>
 </header>
@@ -218,7 +212,6 @@ function theApp(): Built {
   <div class="wrap split">
     <div class="miro-orb" aria-hidden="true"><i></i><i></i><i></i></div>
     <div data-reveal>
-      <p class="eyebrow">Miro <span class="pending">Coming</span></p>
       <h2 class="sec-h" id="miroH">Just say <em>how you feel.</em></h2>
       <p class="sec-p">Meet Miro, the voice that will live inside the Anenoid app. Ask for a speed or a colour, or simply tell it about your day (“it’s stuffy in here”, “time to sleep”) and the air and the light respond.</p>
     </div>
@@ -226,7 +219,7 @@ function theApp(): Built {
 </section>
 <section class="sec" aria-labelledby="remH">
   <div class="wrap split">
-    <div data-reveal><p class="eyebrow">Included today</p><h2 class="sec-h" id="remH">A remote <em>in every box.</em></h2>
+    <div data-reveal><h2 class="sec-h" id="remH">A remote <em>in every box.</em></h2>
       <p class="sec-p">You don’t have to wait for anything. Each HaloWing 1200 ships with its own remote to set the speed and the light.</p>
       <p class="sec-p"><a class="text-link" href="${r('/support/app-and-remote/')}">The remote and the app, in detail</a> · <a class="text-link" href="${r('/journal/smart-ceiling-fans-app-voice/')}">What smart fans are really good for</a></p></div>
     <div>${faqHtml(faq, 'app')}</div>
@@ -263,7 +256,6 @@ function compare(): Built {
   const name = (id: string) => FINISHES.find((f) => f.id === id)!.name;
   const body = `
 <header class="page-head wrap">
-  <p class="eyebrow">Compare</p>
   <h1 class="page-h">Compare the <em>finishes.</em></h1>
   <p class="page-lede">Every HaloWing 1200 is the same fan: a 1200 mm BLDC fan with two rings of light and a remote. Only the finish changes, and with it the three ring colours. Here are all eight side by side.</p>
 </header>
@@ -285,7 +277,6 @@ function compare(): Built {
 </section>
 <section class="sec deep" aria-labelledby="roomH">
   <div class="wrap">
-    <p class="eyebrow">A quick guide</p>
     <h2 class="sec-h" id="roomH">Which finish <em>for which room?</em></h2>
     <div class="cards rooms">${rooms.map(([t, s, ids]) => `<div class="card-l" data-reveal><h3>${esc(t)}</h3><p>${esc(s)}</p><p class="room-picks">${ids.map((id) => `<a class="text-link" href="${r(`/finishes/#${id}`)}">${esc(name(id))}</a>`).join(' · ')}</p></div>`).join('')}</div>
     <p class="sec-p"><a class="text-link" href="${r('/journal/choosing-a-fan-finish/')}">The full guide to choosing a finish</a></p>
