@@ -168,7 +168,7 @@ function write(p, html, { sitemap = true, priority = 0.7 } = {}) {
   h = h.replace(/<nav aria-label="Shop">[\s\S]*?<\/nav><small>/, footerNav(true) + '<small>');
   h = h.replace('<div class="tools">', '<div class="tools">').replace(/(<b id="count">0<\/b><\/a>)<\/div>/, `$1${menuButton}</div>`);
   h = h.replace('</header>', '</header>\n' + menu);
-  h = h.replace('<form id="form" novalidate>', '<form id="form" novalidate action="/api/submit" method="post"><input type="hidden" name="kind" value="register">')
+  h = h.replace('<form id="form" novalidate>', '<form id="form" novalidate action="/api/submit/" method="post"><input type="hidden" name="kind" value="register">')
     .replace('<input id="email" type="email" required', '<input id="email" name="email" type="email" required')
     .replace('<input type="checkbox" id="adult" required>', '<input type="checkbox" id="adult" name="adult" required>')
     .replace('<input type="checkbox" id="agree" required>', '<input type="checkbox" id="agree" name="agree" required>')
@@ -230,7 +230,7 @@ const vercel = {
   functions: { 'api/submit.js': { maxDuration: 10 } },
   redirects: [
     ...REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
-    ...(posts.length ? [] : [{ source: '/journal/:path*', destination: '/', permanent: false }]),
+    ...(posts.length ? [] : [{ source: '/journal/(.*)', destination: '/', permanent: false }]),
     { source: '/halowing-1200/light/', destination: '/light/', permanent: true },
   ],
   headers: [

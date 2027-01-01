@@ -164,7 +164,7 @@ export const PAGES = [
     description: 'Write to Anenoid about HaloWing 1200, your reservation, a grievance or your data. Email info@anenoid.com or use the form; a person will reply.',
     h1: 'Write to us', lede: 'About HaloWing 1200, your reservation, a complaint or your data. A person will reply.', contact: true,
     body: () => [sec('', two(`<h2>Customer care</h2><p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>, or use the form.</p><p>Complaints are acknowledged within ${TERMS.grievanceAck} and resolved within ${TERMS.grievanceFix}. See <a href="/business-details/">Business details and grievances</a>.</p><p>To delete, correct or see your data, use <a href="/your-data/">Your data</a>.</p>`,
-      `<form id="contactForm" class="card" novalidate>
+      `<form id="contactForm" class="card" novalidate action="/api/submit/" method="post"><input type="hidden" name="kind" value="contact">
         <label for="cName">Your name</label><input id="cName" name="name" autocomplete="name" maxlength="120" required>
         <label for="cEmail">Email address</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
         <label for="cPhone">Phone <span class="opt">(optional)</span></label><input id="cPhone" name="phone" type="tel" autocomplete="tel" maxlength="20" inputmode="tel">

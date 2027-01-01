@@ -13,8 +13,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), p = decodeURIComponent(url.pathname);
-  if (p === '/api/submit') return submit(req, res);
-  const rd = vercel.redirects.find((r) => (r.source.endsWith(':path*') ? p.startsWith(r.source.replace(':path*', '')) : r.source === p));
+  if (p === '/api/submit' || p === '/api/submit/') return submit(req, res);
+  const rd = vercel.redirects.find((r) => (r.source.endsWith('(.*)') ? p.startsWith(r.source.replace('(.*)', '')) : r.source === p));
   if (rd) { res.writeHead(rd.permanent ? 308 : 307, { Location: rd.destination }); return res.end(); }
   if (!p.endsWith('/') && !path.extname(p)) { res.writeHead(308, { Location: p + '/' + url.search }); return res.end(); }
   let f = path.join(OUT, p.endsWith('/') ? p + 'index.html' : p);

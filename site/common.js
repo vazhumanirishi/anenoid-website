@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 /* Send one form. Resolves to { ok, error, field }. */
 async function send(kind, data) {
   try {
-    const r = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, page: location.pathname, elapsed: Date.now() - t0, ...data }) });
+    const r = await fetch('/api/submit/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, page: location.pathname, elapsed: Date.now() - t0, ...data }) });
     const j = await r.json().catch(() => ({}));
     return r.ok && j.ok ? { ok: true, already: j.already } : { ok: false, error: j.error || 'Something went wrong. Please try again, or write to info@anenoid.com.', field: j.field };
   } catch { return { ok: false, error: 'No connection. Please check your internet and try again.' }; }

@@ -104,7 +104,7 @@ export const POLICIES = [
     <p role="status" id="forgot"></p>` },
   { id: 'data', name: 'Your data', title: 'Manage your personal data', description: 'Ask Anenoid to delete, correct or show your personal data, or unsubscribe from launch emails. Free of charge, no reason needed.', body: `
     <p>Submit a request using the email address you registered. Requests are free of charge and no reason is required.</p>
-    <form id="dataForm" novalidate>
+    <form id="dataForm" novalidate action="/api/submit/" method="post"><input type="hidden" name="kind" value="data">
       <fieldset><legend>Request type</legend>
         <label><input type="radio" name="want" value="delete" checked> Delete my data</label>
         <label><input type="radio" name="want" value="stop"> Unsubscribe from emails</label>
