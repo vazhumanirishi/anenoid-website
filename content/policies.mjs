@@ -10,7 +10,9 @@ const rows = (...r) => `<dl>${r.join('')}</dl>`;
 const link = (id, text) => `<a href="/${PATHS[id]}/" data-policy="${id}">${text}</a>`;
 const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 const filled = BUSINESS.filter(([, v]) => v);
-const contact = rows(...filled.map(([t, v]) => row(t, v)));
+const COMPANY = ['Legal name', 'Registered address', 'GSTIN', 'Country of origin of HaloWing 1200'];
+const company = filled.filter(([t]) => COMPANY.includes(t)).map(([t, v]) => row(t, v));
+const contact = rows(...filled.filter(([t]) => !COMPANY.includes(t)).map(([t, v]) => row(t, v)));
 
 export const PATHS = { privacy: 'privacy', terms: 'terms', refunds: 'refunds', cookies: 'cookies', data: 'your-data', business: 'business-details' };
 
@@ -116,7 +118,7 @@ export const POLICIES = [
     </form>
     <p>Deletion requests are completed within ${TERMS.deletion}, unless retention is required by law. You can also write to ${mail}.</p>` },
   { id: 'business', name: 'Business details', title: 'Business details and grievances', description: 'Anenoid business details, customer care and grievance redressal, with the National Consumer Helpline.', body: `
-    ${rows(row('Business name', '<b>Anenoid</b>'), row('Industry', 'Connected home appliances'), row('First product', 'HaloWing 1200 ceiling fan'), row('Market', `${SITE.market}, from ${SITE.launch}`))}
+    ${rows(row('Business name', '<b>Anenoid</b>'), row('Industry', 'Connected home appliances'), row('First product', 'HaloWing 1200 ceiling fan'), row('Market', `${SITE.market}, from ${SITE.launch}`), ...company)}
     <h3>Contact</h3>${contact}
     <h3>Grievance redressal</h3>
     <p>Write to ${mail} with your complaint. Complaints are acknowledged within ${TERMS.grievanceAck} and resolved within ${TERMS.grievanceFix}. You may also contact the National Consumer Helpline on <a href="tel:1915">1915</a> or at <a href="https://consumerhelpline.gov.in">consumerhelpline.gov.in</a>.</p>

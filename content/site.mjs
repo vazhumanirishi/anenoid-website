@@ -32,7 +32,7 @@ export const BUSINESS = [
   ['Grievance officer', ''], // name and designation
   ['Grievance officer contact', ''],
   ['GSTIN', ''],
-  ['Country of origin of HaloWing 1200', ''],
+  ['Country of origin of HaloWing 1200', 'India'],
 ];
 
 /* The main navigation and the footer columns. Paths are site paths with a trailing slash. */
