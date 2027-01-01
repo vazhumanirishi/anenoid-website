@@ -1,0 +1,185 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --omit=dev",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "regions": [
+    "bom1"
+  ],
+  "functions": {
+    "api/submit.js": {
+      "maxDuration": 10
+    }
+  },
+  "redirects": [
+    {
+      "source": "/design/",
+      "destination": "/halowing-1200/#design",
+      "permanent": true
+    },
+    {
+      "source": "/the-app/",
+      "destination": "/app/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/",
+      "destination": "/halowing-1200/#specifications",
+      "permanent": true
+    },
+    {
+      "source": "/support/faq/",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/support/installation/",
+      "destination": "/support/",
+      "permanent": true
+    },
+    {
+      "source": "/support/care/",
+      "destination": "/support/",
+      "permanent": true
+    },
+    {
+      "source": "/support/app-and-remote/",
+      "destination": "/remote/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/privacy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/terms/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/shipping/",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/returns/",
+      "destination": "/refunds/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/warranty/",
+      "destination": "/warranty/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/cookies/",
+      "destination": "/cookies/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/grievance/",
+      "destination": "/business-details/",
+      "permanent": true
+    },
+    {
+      "source": "/bag/",
+      "destination": "/#join",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/#join",
+      "permanent": true
+    },
+    {
+      "source": "/order/",
+      "destination": "/#join",
+      "permanent": true
+    },
+    {
+      "source": "/journal/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/halowing-1200/light/",
+      "destination": "/light/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|jpg|png|svg|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}

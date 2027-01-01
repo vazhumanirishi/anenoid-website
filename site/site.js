@@ -214,7 +214,11 @@ $('#form').addEventListener('submit', (e) => {
   if (wrong.length) { wrong.forEach((f) => { f.parentElement.classList.add('bad'); f.setAttribute('aria-invalid', 'true'); }); $('#sent').textContent = 'Please enter a complete email address.'; return wrong[0].focus(); }
   const un = ticks.find((t) => !t.checked); if (un) { $('#sent').textContent = un.id === 'adult' ? 'Please confirm that you are 18 or older.' : 'Please tick the box so that we may email you.'; un.setAttribute('aria-invalid', 'true'); return un.focus(); }
   b.classList.add('going'); b.firstElementChild.textContent = 'Sending'; $('#sent').textContent = '';
-  setTimeout(() => { b.classList.replace('going', 'done'); b.firstElementChild.textContent = 'Sent'; $('#sent').textContent = 'Preview only: your details were not saved or sent.'; }, 1100);
+  const started = Date.now(), trap = $('#form [name=website]');
+  window.anenoidSend('register', { email: $('#email').value.trim(), finish: inBasket || finish.name, adult: $('#adult').checked, agree: $('#agree').checked, website: trap ? trap.value : '' }).then((r) => setTimeout(() => {
+    if (r.ok) { b.classList.replace('going', 'done'); b.firstElementChild.textContent = 'Sent'; $('#sent').textContent = r.already ? 'You are already on the list. We will write when pricing and availability are announced.' : 'Thank you. You are on the list, and we will write when pricing and availability are announced.'; }
+    else { b.classList.remove('going'); b.firstElementChild.textContent = 'Register'; $('#sent').textContent = r.error; if (r.field === 'email') { $('#email').parentElement.classList.add('bad'); $('#email').setAttribute('aria-invalid', 'true'); $('#email').focus(); } }
+  }, Math.max(0, 700 - (Date.now() - started))));
 });
 
 /* Reveal copy and count numbers up as they arrive */
