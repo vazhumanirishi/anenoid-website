@@ -48,10 +48,10 @@ const FINISHES = [
   { id: 'espresso', name: 'Espresso & Champagne', parts: 'Espresso brown blades, champagne body', body: CH, blade: ['#42291F', .15, .4], line: 'Rich brown blades with a champagne metallic housing.', pairs: 'taupe interiors, brass and dark wood.' },
   { id: 'olive', name: 'Deep Olive & Champagne', parts: 'Deep olive blades, champagne body', body: CH, blade: ['#474E2F', .05, .48], line: 'Deep green blades with a champagne metallic housing.', pairs: 'oak, cane, terracotta and cream interiors.' }];
 let finish = FINISHES[0], snap = null;
-const picks = new Set(); // the finishes a visitor is interested in: any number, sent with the email
+const picks = new Set(); // the one finish a visitor is interested in (or none), sent with the email
 const finishName = () => finish.name;
 $$('[data-finishes]').forEach((host) => FINISHES.forEach((f) => { const b = button(host, '', () => wear(f)); b.setAttribute('aria-label', f.name); b.title = f.name; b.style.background = f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`; }));
-/* The collection: a card picks its finish (or drops it) and previews it on the fan, without leaving the page */
+/* The collection: a card picks its finish (or drops it; one at a time) and previews it on the fan, without leaving the page */
 const swatch = (f) => f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`;
 FINISHES.forEach((f) => {
   const a = document.createElement('button'); a.type = 'button'; a.setAttribute('aria-pressed', 'false'); a.onclick = () => { togglePick(f.name); wear(f); };
@@ -59,12 +59,12 @@ FINISHES.forEach((f) => {
   a.children[1].textContent = f.name; a.children[2].textContent = f.line; $('#cards').append(a);
   const c = button($('#picks'), '', () => togglePick(f.name)); c.innerHTML = '<i aria-hidden="true"></i>'; c.append(f.name); c.firstChild.style.background = swatch(f);
 });
-function togglePick(name, on = !picks.has(name)) { if (on) picks.add(name); else picks.delete(name); showPicks(); }
+function togglePick(name, on = !picks.has(name)) { picks.clear(); if (on) picks.add(name); showPicks(); }
 function showPicks() {
   FINISHES.forEach((f, i) => { const on = picks.has(f.name); $('#cards').children[i].setAttribute('aria-pressed', on); $('#picks').children[i].setAttribute('aria-pressed', on); });
   const n = picks.size; $('#count').textContent = n; $('#basket').classList.toggle('has', n > 0);
-  $('#basket').setAttribute('aria-label', n ? `Basket: interested in ${n} ${n === 1 ? 'fan' : 'fans'}, ${[...picks].join(', ')}` : 'Basket, 0 items');
-  $('#picksNote').textContent = n ? `${n} selected: ${[...picks].join(', ')}` : 'None selected yet. Choose any, or none.';
+  $('#basket').setAttribute('aria-label', n ? `Basket, 1 item: HaloWing in ${[...picks][0]}` : 'Basket, 0 items');
+  $('#picksNote').textContent = n ? `Selected: HaloWing in ${[...picks][0]}` : 'None selected yet.';
   $('#add').textContent = picks.has(finish.name) ? 'In your basket' : 'Add to basket';
 }
 showPicks();
@@ -222,7 +222,7 @@ $('#form').addEventListener('submit', (e) => {
   const un = ticks.find((t) => !t.checked); if (un) { $('#sent').textContent = un.id === 'adult' ? 'Please confirm that you are 18 or older.' : 'Please tick the box so that we may email you.'; un.setAttribute('aria-invalid', 'true'); return un.focus(); }
   b.classList.add('going'); b.firstElementChild.textContent = 'Sending'; $('#sent').textContent = '';
   const started = Date.now(), trap = $('#form [name=website]');
-  window.anenoidSend('register', { email: $('#email').value.trim(), finish: [...picks], adult: $('#adult').checked, agree: $('#agree').checked, website: trap ? trap.value : '' }).then((r) => setTimeout(() => {
+  window.anenoidSend('register', { email: $('#email').value.trim(), finish: [...picks][0] || '', adult: $('#adult').checked, agree: $('#agree').checked, website: trap ? trap.value : '' }).then((r) => setTimeout(() => {
     if (r.ok) { b.classList.replace('going', 'done'); b.firstElementChild.textContent = 'Sent'; $('#sent').textContent = r.already ? 'You are already on the list. We will write when pricing and availability are announced.' : 'Thank you. You are on the list, and we will write when pricing and availability are announced.'; }
     else { b.classList.remove('going'); b.firstElementChild.textContent = 'Register'; $('#sent').textContent = r.error; if (r.field === 'email') { $('#email').parentElement.classList.add('bad'); $('#email').setAttribute('aria-invalid', 'true'); $('#email').focus(); } }
   }, Math.max(0, 700 - (Date.now() - started))));

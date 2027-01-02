@@ -22,7 +22,7 @@ export const POLICIES = [
     <h3>Data we collect and why</h3>
     ${rows(
       row('Your email address', 'When you register for early access: to send pricing, availability and launch information for HaloWing.'),
-      row('The finishes you choose', 'To record which fan finishes you are interested in.'),
+      row('The finish you choose', 'To record which fan finish you are interested in.'),
       row('Your age confirmation and consent', 'A record that you confirmed you are 18 or older and agreed to receive launch emails, with the time you did so.'),
       row('Messages you send us', 'When you use the contact form: your name, email address, optional phone number and message, to reply to you.'),
       row('Requests about your data', 'When you ask to access, correct or delete your data, or to unsubscribe: your email address and the request, to complete it.'),

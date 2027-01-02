@@ -85,9 +85,7 @@ export default async function handler(req, res) {
       const adult = b.adult === true || b.adult === 'on' || b.adult === 'true', agree = b.agree === true || b.agree === 'on' || b.agree === 'true';
       if (!adult) return reply(req, res, 400, { ok: false, error: 'Please confirm that you are 18 or older.', field: 'adult' });
       if (!agree) return reply(req, res, 400, { ok: false, error: 'Please tick the box so that we may email you.', field: 'agree' });
-      /* the finishes they are interested in: any number, sent as a list (or one name, or names joined by commas) */
-      const asked = Array.isArray(b.finish) ? b.finish : String(b.finish ?? '').split(/,\s*(?=[A-Z])/);
-      const finish = FINISHES.filter((f) => asked.includes(f)).join(', ') || null;
+      const finish = FINISHES.includes(b.finish) ? b.finish : null;
       const saved = await insert('subscribers', { email, page, finish, adult: true, consented_at: new Date().toISOString() });
       if (saved === 'saved') await notify(`New reservation: ${email}${finish ? ` (${finish})` : ''}`, ['Someone registered for HaloWing early access.', '', `Email: ${email}`, finish && `Interested in: ${finish}`, 'Confirmed 18 or older, and agreed to launch emails.', page && `Page: ${page}`, `Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`]).catch((e) => console.error('notify', e.message));
       return reply(req, res, 200, { ok: true, already: saved === 'already' });
