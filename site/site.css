@@ -149,8 +149,13 @@ form input,form select{width:100%;height:54px;padding:0 52px 0 16px;border:0;bor
 .field.ok svg{transform:none}.field.ok path{stroke-dashoffset:0}
 .field.bad input,.field.bad select{box-shadow:0 0 0 2px #B3122E}
 .finpick{border:0;padding:0;margin:0 0 10px;min-width:0}.finpick legend{font-weight:600;padding:0 0 10px}.finpick legend span{display:block;font-weight:400;font-size:15px}
-#picks{display:flex;flex-wrap:wrap;gap:8px}#picks button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:0;border-radius:99px;background:#fff;color:#0B0B0C;font:500 15px/1.2 Inter,sans-serif;cursor:pointer;transition:transform .3s var(--spring),box-shadow .2s}
-#picks button:active{transform:scale(.96)}#picks i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}#picks [aria-pressed=true]{box-shadow:0 0 0 2px #0B0B0C;font-weight:600}
+#picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#picks button{position:relative;display:grid;gap:8px;align-content:start;padding:6px 6px 10px;border:0;border-radius:16px;background:#fff;color:#0B0B0C;font:500 13px/1.25 Inter,sans-serif;text-align:center;cursor:pointer;transition:transform .3s var(--spring),box-shadow .2s}
+#picks button:active{transform:scale(.96)}@media(hover:hover){#picks button:hover{transform:translateY(-2px)}#picks button:hover img{transform:scale(1.03)}}
+#picks i{display:block;overflow:hidden;border-radius:11px;aspect-ratio:1}#picks img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s var(--spring)}
+#picks [aria-pressed=true]{box-shadow:0 0 0 2px #0B0B0C;font-weight:600}
+#picks button::after{content:"";position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;background:#0B0B0C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s var(--spring)}
+#picks [aria-pressed=true]::after{opacity:1;transform:none}
+@media(max-width:820px){#picks{gap:8px}#picks button{font-size:12px;padding:5px 5px 8px;border-radius:14px}#picks i{border-radius:10px}#picks button::after{width:18px;height:18px;right:8px;top:8px;background-size:13px}}
 #picksNote{margin:10px 0 0;font-size:15px}
 #send{position:relative;height:58px;border:0;border-radius:99px;background:#0B0B0C;color:#F2F4F8;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden}
 #send svg{width:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}

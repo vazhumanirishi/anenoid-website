@@ -52,12 +52,11 @@ const picks = new Set(); // the one finish a visitor is interested in (or none),
 const finishName = () => finish.name;
 $$('[data-finishes]').forEach((host) => FINISHES.forEach((f) => { const b = button(host, '', () => wear(f)); b.setAttribute('aria-label', f.name); b.title = f.name; b.style.background = f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`; }));
 /* The collection: a card picks its finish (or drops it; one at a time) and previews it on the fan, without leaving the page */
-const swatch = (f) => f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`;
 FINISHES.forEach((f) => {
   const a = document.createElement('button'); a.type = 'button'; a.setAttribute('aria-pressed', 'false'); a.onclick = () => { togglePick(f.name); wear(f); };
   a.innerHTML = `<i class="pic"><img src="${f.id}-close.webp" alt="" width="800" height="800" loading="lazy"><em aria-hidden="true">Interested</em></i><b></b><span></span>`;
   a.children[1].textContent = f.name; a.children[2].textContent = f.line; $('#cards').append(a);
-  const c = button($('#picks'), '', () => togglePick(f.name)); c.innerHTML = '<i aria-hidden="true"></i>'; c.append(f.name); c.firstChild.style.background = swatch(f);
+  const c = button($('#picks'), '', () => togglePick(f.name)); c.innerHTML = `<i><img src="${f.id}-close.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></i><span></span>`; c.lastChild.textContent = f.name; // a small picture card of the fan in this finish
 });
 function togglePick(name, on = !picks.has(name)) { picks.clear(); if (on) picks.add(name); showPicks(); }
 function showPicks() {
@@ -351,9 +350,14 @@ function frame(now) {
   if (name === 'ac') { // the air follows the chosen fan speed, and glows warmer on hotter days
     acNow += (acSpeed - acNow) * (1 - Math.exp(-dt * 2.5)); const heat = clamp((acNow - 2) / 3); s.spin = mix(.05 + acNow * .2, s.spin, t); s.air = mix(.35 + acNow * .16, s.air, t); s.airColor = [mix(.35, 1, heat), mix(.8, .72, heat), mix(1, .5, heat)].map((v, i) => mix(v, s.airColor[i], t)); }
   if (name === 'pet' || (name === 'app' && t > 0)) { // the breeze arrives as you scroll, and the dog feels it
-    const here = name === 'pet' ? 1 - t : t, breeze = name === 'pet' ? ease(clamp((q - .08) / .3)) : 0, warm = [.032, .025, .019];
-    s.bg = s.bg.map((x, i) => mix(x, warm[i], name === 'pet' ? here : 0));
-    if (name === 'pet') { s.spin = mix(.08 + breeze * .45, s.spin, t); s.air = mix(breeze * .8, s.air, t); }
+    // One continuous story from the app scene into Pet Mode and out again: the warm room, the fan speed and the air
+    // all blend with the same easing as the camera, so nothing jumps where one scene hands over to the next.
+    // The fan never stops here: it turns gently (Pet Mode) and the breeze builds as you scroll.
+    const e = ease(calm.matches ? Math.round(t) : t), here = name === 'pet' ? 1 - e : e, breeze = name === 'pet' ? ease(clamp((q - .08) / .3)) : 0, warm = [.032, .025, .019];
+    const spin = .22 + breeze * .31, air = .22 + breeze * .58;
+    s.bg = s.bg.map((x, i) => mix(x, warm[i], here));
+    if (name === 'pet') { s.spin = mix(spin, s.spin, e); s.air = mix(air, s.air, e); }
+    else { s.spin = mix(KEYS.app.spin, spin, e); s.air = mix(KEYS.app.air || 0, air, e); }
     if (dog) { if (!calm.matches) clockT += dt; dogOdd = !dogOdd; if (dogOdd && dogSeen(sy)) { dog(clockT, breeze, fan.U.top.value); once('dog', 1, () => $('#dog').classList.add('live')); } }
   }
   if (name === 'control') { s.spin = mix(far.on ? far.boost ? 1.3 : .12 + far.speed * .15 : 0, s.spin, t); 
