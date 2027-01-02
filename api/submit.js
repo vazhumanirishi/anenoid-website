@@ -16,7 +16,7 @@ const ALLOWED = [/^https:\/\/(www\.)?anenoid\.com$/, /^https:\/\/[a-z0-9-]+\.ver
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const FINISHES = ['Midnight Black', 'Walnut & Black', 'Graphite & Black', 'Chalk White', 'Ink Blue & White', 'Champagne', 'Espresso & Champagne', 'Deep Olive & Champagne'];
 const WANTS = { delete: 'Delete my data', stop: 'Unsubscribe from emails', see: 'Access my data', correct: 'Correct my data' };
-const TOPICS = ['HaloWing 1200', 'My reservation', 'A complaint', 'Business or press', 'Something else'];
+const TOPICS = ['HaloWing', 'My reservation', 'A complaint', 'Business or press', 'Something else'];
 
 /* a few sends a minute from one address is plenty for a person; this is per server instance, a first line only */
 const seen = new Map();
@@ -85,9 +85,11 @@ export default async function handler(req, res) {
       const adult = b.adult === true || b.adult === 'on' || b.adult === 'true', agree = b.agree === true || b.agree === 'on' || b.agree === 'true';
       if (!adult) return reply(req, res, 400, { ok: false, error: 'Please confirm that you are 18 or older.', field: 'adult' });
       if (!agree) return reply(req, res, 400, { ok: false, error: 'Please tick the box so that we may email you.', field: 'agree' });
-      const finish = FINISHES.includes(b.finish) ? b.finish : null;
+      /* the finishes they are interested in: any number, sent as a list (or one name, or names joined by commas) */
+      const asked = Array.isArray(b.finish) ? b.finish : String(b.finish ?? '').split(/,\s*(?=[A-Z])/);
+      const finish = FINISHES.filter((f) => asked.includes(f)).join(', ') || null;
       const saved = await insert('subscribers', { email, page, finish, adult: true, consented_at: new Date().toISOString() });
-      if (saved === 'saved') await notify(`New reservation: ${email}${finish ? ` (${finish})` : ''}`, ['Someone registered for HaloWing 1200 early access.', '', `Email: ${email}`, finish && `Finish in basket: ${finish}`, 'Confirmed 18 or older, and agreed to launch emails.', page && `Page: ${page}`, `Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`]).catch((e) => console.error('notify', e.message));
+      if (saved === 'saved') await notify(`New reservation: ${email}${finish ? ` (${finish})` : ''}`, ['Someone registered for HaloWing early access.', '', `Email: ${email}`, finish && `Interested in: ${finish}`, 'Confirmed 18 or older, and agreed to launch emails.', page && `Page: ${page}`, `Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`]).catch((e) => console.error('notify', e.message));
       return reply(req, res, 200, { ok: true, already: saved === 'already' });
     }
 

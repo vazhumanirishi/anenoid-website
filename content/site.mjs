@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Anenoid',
-  product: 'HaloWing 1200',
+  product: 'HaloWing',
   url: 'https://www.anenoid.com', // no trailing slash
   locale: 'en_IN',
   language: 'en',
@@ -32,12 +32,12 @@ export const BUSINESS = [
   ['Grievance officer', ''], // name and designation
   ['Grievance officer contact', ''],
   ['GSTIN', ''],
-  ['Country of origin of HaloWing 1200', 'India'],
+  ['Country of origin of HaloWing', 'India'],
 ];
 
 /* The main navigation and the footer columns. Paths are site paths with a trailing slash. */
 export const NAV = [
-  ['/halowing-1200/', 'HaloWing 1200'],
+  ['/halowing/', 'HaloWing'],
   ['/finishes/', 'Finishes'],
   ['/light/', 'Light'],
   ['/app/', 'The app'],
@@ -46,8 +46,8 @@ export const NAV = [
 ];
 
 export const FOOTER = [
-  ['Shop', [['/halowing-1200/', 'HaloWing 1200'], ['/finishes/', 'Finishes'], ['/#join', 'Reserve'], ['/halowing-1200/#specifications', 'Specifications']]],
-  ['Discover', [['/light/', 'Light'], ['/remote/', 'Remote'], ['/app/', 'The app'], ['/miro/', 'Miro AI'], ['/energy/', 'Energy'], ['/about/', 'Vision and mission'], ['/journal/', 'Journal']]],
+  ['Shop', [['/halowing/', 'HaloWing'], ['/finishes/', 'Finishes'], ['/#join', 'Reserve'], ['/halowing/#specifications', 'Specifications']]],
+  ['Discover', [['/light/', 'Light'], ['/remote/', 'Remote'], ['/app/', 'The app'], ['/noid/', 'Noid AI'], ['/energy/', 'Energy'], ['/about/', 'Vision and mission'], ['/journal/', 'Journal']]],
   ['Support', [['/support/', 'Help centre'], ['/faq/', 'Questions'], ['/warranty/', 'Warranty'], ['/contact/', 'Contact']]],
   ['Legal', [['/privacy/', 'Privacy policy'], ['/terms/', 'Terms and conditions'], ['/refunds/', 'Refund policy'], ['/cookies/', 'Cookie policy'], ['/your-data/', 'Delete my data'], ['/business-details/', 'Business details']]],
 ];

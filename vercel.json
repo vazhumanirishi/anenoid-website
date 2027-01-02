@@ -17,7 +17,7 @@
   "redirects": [
     {
       "source": "/design/",
-      "destination": "/halowing-1200/#design",
+      "destination": "/halowing/#design",
       "permanent": true
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "source": "/compare/",
-      "destination": "/halowing-1200/#specifications",
+      "destination": "/halowing/#specifications",
       "permanent": true
     },
     {
@@ -88,6 +88,16 @@
     {
       "source": "/legal/grievance/",
       "destination": "/business-details/",
+      "permanent": true
+    },
+    {
+      "source": "/halowing-1200/",
+      "destination": "/halowing/",
+      "permanent": true
+    },
+    {
+      "source": "/miro/",
+      "destination": "/noid/",
       "permanent": true
     },
     {

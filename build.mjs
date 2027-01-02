@@ -68,7 +68,7 @@ function markdown(md) {
 const MARK = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)[0];
 const ORG = { '@type': 'Organization', '@id': abs('/#org'), name: SITE.name, url: abs('/'), logo: abs('/icon-512.png'), email: SITE.email, description: SITE.tagline, ...(SITE.social.length ? { sameAs: SITE.social } : {}) };
 const legalName = BUSINESS.find(([k]) => k === 'Legal name')?.[1]; if (legalName) ORG.legalName = legalName;
-const PRODUCT = { '@type': 'Product', '@id': abs('/halowing-1200/#product'), name: 'HaloWing 1200', brand: { '@type': 'Brand', name: SITE.name }, manufacturer: { '@id': abs('/#org') }, category: 'Ceiling fan', image: [abs('/og.jpg'), abs('/still-hero.webp')], description: 'A smart ceiling fan with an intelligent BLDC motor, ARGB ceiling and ring lighting, a five-key remote and one intelligent app, in eight finishes.', url: abs('/halowing-1200/'), color: finishes.map((f) => f.name).join(', '), additionalProperty: [{ '@type': 'PropertyValue', name: 'Blade sweep', value: '1200', unitCode: 'MMT' }, { '@type': 'PropertyValue', name: 'Motor', value: 'BLDC' }, { '@type': 'PropertyValue', name: 'Warranty', value: '2 years, plus 1 year on registration' }] };
+const PRODUCT = { '@type': 'Product', '@id': abs('/halowing/#product'), name: 'HaloWing', brand: { '@type': 'Brand', name: SITE.name }, manufacturer: { '@id': abs('/#org') }, category: 'Ceiling fan', image: [abs('/og.jpg'), abs('/still-hero.webp')], description: 'A smart ceiling fan with an intelligent BLDC motor, ARGB ceiling and ring lighting, a five-key remote and one intelligent app, in eight finishes.', url: abs('/halowing/'), color: finishes.map((f) => f.name).join(', '), additionalProperty: [{ '@type': 'PropertyValue', name: 'Blade sweep', value: '1200', unitCode: 'MMT' }, { '@type': 'PropertyValue', name: 'Motor', value: 'BLDC' }, { '@type': 'PropertyValue', name: 'Warranty', value: '2 years, plus 1 year on registration' }] };
 
 function head({ title, description, path: p, image = '/og.jpg', type = 'website', noindex = false, schema = [] }) {
   return `<meta charset="utf-8">
@@ -106,7 +106,7 @@ const cookie = `<section id="cookie" aria-label="Cookie choice" hidden>
   <div><button type="button" data-consent="essential">Essential only</button><button type="button" data-consent="counts">Allow analytics</button></div>
 </section>`;
 const footer = (policyWindow) => `<footer data-bar="dark">
-  <div class="photo"><img decoding="async" src="/fan-side-lit.jpg" alt="HaloWing 1200 glowing in a dark room" loading="lazy" width="2560" height="1440"></div>
+  <div class="photo"><img decoding="async" src="/fan-side-lit.jpg" alt="HaloWing glowing in a dark room" loading="lazy" width="2560" height="1440"></div>
   <div class="wrap"><div class="sign"><svg class="big" role="img" aria-label="Anenoid"><use href="#mark"/></svg><p>${SITE.tagline}<br>Launching in ${SITE.market}, ${SITE.launch}.</p></div>${footerNav(policyWindow)}<small>© 2027 Anenoid. Product images are computer-generated renders. Final products may vary.</small></div>
 </footer>`;
 
@@ -158,8 +158,8 @@ function write(p, html, { sitemap = true, priority = 0.7 } = {}) {
 /* ---- home: the owner's page, untouched in look; search tags, real links and working forms added */
 {
   let h = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-  const title = 'HaloWing 1200 smart ceiling fan with light | Anenoid';
-  const description = 'HaloWing 1200 by Anenoid: a smart ceiling fan with an intelligent BLDC motor, ARGB ceiling and ring lights, a five-key remote and one app, in eight finishes.';
+  const title = 'HaloWing smart ceiling fan with light | Anenoid';
+  const description = 'HaloWing by Anenoid: a smart ceiling fan with an intelligent BLDC motor, ARGB ceiling and ring lights, a five-key remote and one app, in eight finishes.';
   const top = h.indexOf('<head>') + 6, end = h.indexOf('</head>');
   h = h.slice(0, top) + '\n' + head({ title, description, path: '/', schema: [ORG, { '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, url: abs('/'), publisher: { '@id': abs('/#org') }, inLanguage: 'en-IN' }, PRODUCT] })
     + `\n<link rel="preload" href="/sora.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${v('site.css')}">\n<link rel="stylesheet" href="${v('pages.css')}">\n` + h.slice(end);
@@ -211,13 +211,13 @@ if (posts.length) {
 }
 
 /* ---- thank-you (for visitors without JavaScript) and not found */
-write('/thanks/', page({ path: '/thanks/', title: 'Thank you | Anenoid', description: 'Your details were received.', noindex: true, body: `<section class="center"><h1>Thank you</h1><p>Your details were received. We will write when pricing and availability are announced.</p><div class="row"><a class="cta" href="/">Back to HaloWing 1200</a></div></section>` }), { sitemap: false });
+write('/thanks/', page({ path: '/thanks/', title: 'Thank you | Anenoid', description: 'Your details were received.', noindex: true, body: `<section class="center"><h1>Thank you</h1><p>Your details were received. We will write when pricing and availability are announced.</p><div class="row"><a class="cta" href="/">Back to HaloWing</a></div></section>` }), { sitemap: false });
 write('/404.html', page({ path: '/404.html', title: 'Page not found | Anenoid', description: 'This page does not exist.', noindex: true, body: `<section class="center"><h1>Page not found</h1><p>This page does not exist, or it has moved.</p><div class="row"><a class="cta" href="/">Go to the home page</a><a class="cta" href="/faq/" style="background:none;color:var(--ink);border:1px solid #8E8C88">Questions and answers</a></div></section>` }), { sitemap: false });
 
 /* ---- sitemap, robots, llms.txt, manifest */
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${written.map(({ p, priority }) => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod><priority>${priority.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `# Search engines and AI assistants are welcome to read this site.\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /thanks/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
-fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Anenoid\n\n> ${SITE.tagline} Anenoid's first product is HaloWing 1200, a smart ceiling fan with an intelligent BLDC motor, an ARGB ceiling light and ring light, a five-key remote and the Anenoid app, in eight finishes. It launches in ${SITE.market} in ${SITE.launch}.\n\n## Product\n${PAGES.filter((x) => !['/contact/', '/support/'].includes(x.path)).map((x) => `- [${x.nav}](${abs(x.path)}): ${x.description}`).join('\n')}\n\n## Key facts\n${FAQ.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n## Policies\n${POLICIES.map((x) => `- [${x.title}](${abs(`/${PATHS[x.id]}/`)})`).join('\n')}\n\n## Contact\n- Email: ${SITE.email}\n- [Contact page](${abs('/contact/')})\n`);
+fs.writeFileSync(path.join(OUT, 'llms.txt'), `# Anenoid\n\n> ${SITE.tagline} Anenoid's first product is HaloWing, a smart ceiling fan with an intelligent BLDC motor, an ARGB ceiling light and ring light, a five-key remote and the Anenoid app, in eight finishes. It launches in ${SITE.market} in ${SITE.launch}.\n\n## Product\n${PAGES.filter((x) => !['/contact/', '/support/'].includes(x.path)).map((x) => `- [${x.nav}](${abs(x.path)}): ${x.description}`).join('\n')}\n\n## Key facts\n${FAQ.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n## Policies\n${POLICIES.map((x) => `- [${x.title}](${abs(`/${PATHS[x.id]}/`)})`).join('\n')}\n\n## Contact\n- Email: ${SITE.email}\n- [Contact page](${abs('/contact/')})\n`);
 fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: 'Anenoid', short_name: 'Anenoid', start_url: '/', display: 'browser', background_color: '#0B0B0C', theme_color: '#0B0B0C', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 
 /* ---- vercel.json: redirects from the old site, security headers, caching */

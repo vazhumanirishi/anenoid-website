@@ -1,6 +1,6 @@
 # anenoid.com: the website
 
-The Anenoid website: the HaloWing 1200 home page (the owner's design), product and help pages, policies, and the forms that save to Supabase and email a notice.
+The Anenoid website: the HaloWing home page (the owner's design), product and help pages, policies, and the forms that save to Supabase and email a notice.
 
 **For the marketing team:** every word that search engines and AI assistants read lives in the `content/` folder, as plain text. You never need to touch the design files.
 
@@ -25,7 +25,7 @@ Push a change to the `main` branch and Vercel publishes it in about a minute. Ev
 - Title: up to 60 characters, the product or topic first, ending `| Anenoid`.
 - Description: 120–160 characters, a real sentence, no keyword lists.
 - One `h1` per page. `npm run check` fails the build if a page has more, a title or description is too long, or a link is broken.
-- Say only what is true of HaloWing 1200. Do not add prices, ratings, reviews, awards, certifications or compatibility claims unless the company confirms them in writing.
+- Say only what is true of HaloWing. Do not add prices, ratings, reviews, awards, certifications or compatibility claims unless the company confirms them in writing.
 
 ## Adding a page
 
@@ -47,7 +47,7 @@ Opening paragraph.
 
 ## A heading
 
-Text with a [link](/halowing-1200/) and **bold** words.
+Text with a [link](/halowing/) and **bold** words.
 
 - a list item
 - another

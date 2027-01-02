@@ -47,14 +47,27 @@ const FINISHES = [
   { id: 'champagne', name: 'Champagne', parts: 'Champagne metallic throughout', body: CH, blade: CH, line: 'A warm metallic finish across blades and housing.', pairs: 'mocha and mushroom tones, bronze and ambient lighting.' },
   { id: 'espresso', name: 'Espresso & Champagne', parts: 'Espresso brown blades, champagne body', body: CH, blade: ['#42291F', .15, .4], line: 'Rich brown blades with a champagne metallic housing.', pairs: 'taupe interiors, brass and dark wood.' },
   { id: 'olive', name: 'Deep Olive & Champagne', parts: 'Deep olive blades, champagne body', body: CH, blade: ['#474E2F', .05, .48], line: 'Deep green blades with a champagne metallic housing.', pairs: 'oak, cane, terracotta and cream interiors.' }];
-let finish = FINISHES[0], inBasket = '', snap = null;
+let finish = FINISHES[0], snap = null;
+const picks = new Set(); // the finishes a visitor is interested in: any number, sent with the email
 const finishName = () => finish.name;
 $$('[data-finishes]').forEach((host) => FINISHES.forEach((f) => { const b = button(host, '', () => wear(f)); b.setAttribute('aria-label', f.name); b.title = f.name; b.style.background = f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`; }));
+/* The collection: a card picks its finish (or drops it) and previews it on the fan, without leaving the page */
+const swatch = (f) => f.blade === f.body ? f.blade[0] : `linear-gradient(135deg,${f.blade[0]} 62%,${f.body[0]} 62.5%)`;
 FINISHES.forEach((f) => {
-  const a = document.createElement('a'); a.href = '#finish'; a.onclick = () => wear(f);
-  a.innerHTML = `<img src="${f.id}-close.webp" alt="Close view of the fan in ${f.name}: ${f.parts.toLowerCase()}" width="800" height="800" loading="lazy"><b></b><span></span>`;
+  const a = document.createElement('button'); a.type = 'button'; a.setAttribute('aria-pressed', 'false'); a.onclick = () => { togglePick(f.name); wear(f); };
+  a.innerHTML = `<i class="pic"><img src="${f.id}-close.webp" alt="" width="800" height="800" loading="lazy"><em aria-hidden="true">Interested</em></i><b></b><span></span>`;
   a.children[1].textContent = f.name; a.children[2].textContent = f.line; $('#cards').append(a);
+  const c = button($('#picks'), '', () => togglePick(f.name)); c.innerHTML = '<i aria-hidden="true"></i>'; c.append(f.name); c.firstChild.style.background = swatch(f);
 });
+function togglePick(name, on = !picks.has(name)) { if (on) picks.add(name); else picks.delete(name); showPicks(); }
+function showPicks() {
+  FINISHES.forEach((f, i) => { const on = picks.has(f.name); $('#cards').children[i].setAttribute('aria-pressed', on); $('#picks').children[i].setAttribute('aria-pressed', on); });
+  const n = picks.size; $('#count').textContent = n; $('#basket').classList.toggle('has', n > 0);
+  $('#basket').setAttribute('aria-label', n ? `Basket: interested in ${n} ${n === 1 ? 'fan' : 'fans'}, ${[...picks].join(', ')}` : 'Basket, 0 items');
+  $('#picksNote').textContent = n ? `${n} selected: ${[...picks].join(', ')}` : 'None selected yet. Choose any, or none.';
+  $('#add').textContent = picks.has(finish.name) ? 'In your basket' : 'Add to basket';
+}
+showPicks();
 function swap(img, src) { // keep the old photo until the new one is ready
   if (img.getAttribute('src') === src) return;
   const n = new Image(); img.dataset.next = src; const host = img.closest('.room'); host?.classList.add('shimmer');
@@ -63,21 +76,15 @@ function swap(img, src) { // keep the old photo until the new one is ready
 function wear(f) {
   finish = f;
   $$('[data-finishes]').forEach((h) => [...h.children].forEach((b, i) => b.setAttribute('aria-pressed', FINISHES[i] === f)));
-  [...$('#cards').children].forEach((a, i) => { if (FINISHES[i] === f) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   $$('[data-finish]').forEach((e) => { e.textContent = f.name; }); $('[data-parts]').textContent = f.parts;
   $('#finishLine').textContent = f.line; $('#finishPairs').textContent = f.pairs;
   swap($('#roomDay'), f.id + '-day.webp'); swap($('#roomEve'), f.id + '-eve.webp'); swap($('#boxPic'), f.id + '-close.webp');
-  if (inBasket) setBasket();
+  showPicks();
 }
 const heart = $('#heart'), like = (on) => heart.setAttribute('aria-pressed', on);
 try { like(localStorage.getItem('halowing-heart') === '1'); } catch {}
 heart.onclick = () => { const on = heart.getAttribute('aria-pressed') !== 'true'; like(on); try { localStorage.setItem('halowing-heart', on ? '1' : '0'); } catch {} };
-function setBasket() {
-  inBasket = finishName(); $('#count').textContent = '1'; $('#basket').classList.add('has');
-  $('#basket').setAttribute('aria-label', `Basket, 1 item: HaloWing 1200 in ${inBasket}`);
-  $('#chosen').hidden = false; $('#chosen span').textContent = `In your basket: HaloWing 1200 in ${inBasket}`; $('#add').textContent = 'In your basket';
-}
-$('#remove').onclick = () => { inBasket = ''; $('#count').textContent = '0'; $('#basket').classList.remove('has'); $('#basket').setAttribute('aria-label', 'Basket, 0 items'); $('#chosen').hidden = true; $('#add').textContent = 'Add to basket'; $('#email').focus(); };
+const setBasket = () => togglePick(finishName(), true);
 function flyToBasket(img) {
   const land = () => { setBasket(); const k = $('#basket').classList; k.remove('bump'); void $('#basket').offsetWidth; k.add('bump'); };
   if (calm.matches || !img) return land();
@@ -109,7 +116,7 @@ want.addEventListener('input', setWant); press($('#events'), $('#events button')
 const hours = $('#hours'), setHours = () => { const h = +hours.value; $('#hoursOut').textContent = h + ' hours'; for (const [id, days] of [['saved', 30], ['savedYear', 365]]) countTo($('#' + id), .04 * h * days, (v) => { $('#' + id).textContent = Math.round(v) + ' units'; }); };
 hours.addEventListener('input', setHours); setHours();
 
-/* Miro: a sentence becomes light and air. ring and top are brightness from 0 to 1 */
+/* Noid: a sentence becomes light and air. ring and top are brightness from 0 to 1 */
 const MOMENTS = [
   { say: 'It is movie night.', chip: 'Movie night', hear: /movie|film|cinema|match|cricket/, reply: 'Lights down. Enjoy the film.', did: ['Ceiling light off', 'Ring light deep blue', 'Speed 2'], speed: 2, c: ['#3E5BFF', '#2B3FD0', '#5A3FE0'], top: 0, ring: .7 },
   { say: 'I just came in from the heat.', hear: /heat|hot|sweat|summer|sun\b|outside/, reply: 'Welcome home. Air first, everything else after.', did: ['Boost for 10 minutes', 'Cool white', 'Then speed 3'], speed: 6, c: ['#CFE4FF', '#9FD0FF', '#BFE0FF'], top: 1, ring: 1 },
@@ -131,7 +138,7 @@ function understand(text) { // direct requests first, then moments
   return [...MORE, ...MOMENTS].find((m) => new RegExp('\\b(?:' + m.hear.source + ')').test(t)) || { reply: 'This preview knows only a few moments.', did: ['Try \u201cspeed 2, blue light\u201d', 'Try \u201clong day\u201d'], speed: 3, c: LIGHTS[0].c, top: 1, ring: 1 };
 }
 let mood = null, thinking = 0; const air = { spin: .55, top: 1, ring: 1 };
-const miro = { on: !calm.matches, i: 0, timers: [],
+const noid = { on: !calm.matches, i: 0, timers: [],
   clear() { this.timers.forEach(clearTimeout); this.timers = []; thinking = 0; },
   wait(fn, ms) { this.timers.push(setTimeout(fn, ms)); },
   seen() { const r = $('#mind').getBoundingClientRect(); return !document.hidden && r.top < innerHeight * .3 && r.bottom > innerHeight * .9; },
@@ -144,10 +151,10 @@ const miro = { on: !calm.matches, i: 0, timers: [],
   mine() { this.on = false; this.clear(); $('#reply').setAttribute('aria-live', 'polite'); },
   tick() { if (!this.on) return; if (!this.seen()) { this.timers = [setTimeout(() => this.tick(), 500)]; return; }
     const m = MOMENTS[this.i++ % MOMENTS.length]; this.tell(m.say, m, true); this.wait(() => this.tick(), 6200 + m.say.length * 42); } };
-MOMENTS.filter((m) => m.chip).forEach((m) => button($('#moods'), m.chip, (b) => { miro.mine(); press($('#moods'), b); miro.tell(m.say, m, true); }));
-$('#ask').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#askText').value.trim(); if (!v) return $('#askText').focus(); miro.mine(); press($('#moods'), null); miro.tell(v, understand(v)); $('#askText').value = ''; });
-$('#askText').addEventListener('focus', () => { if (miro.on) { const live = thinking || !mood; miro.on = false; if (!live) miro.clear(); } });
-if (calm.matches) miro.tell(MOMENTS[0].say, MOMENTS[0]); else { $('#said').textContent = '\u201c' + MOMENTS[0].say + '\u201d'; miro.tick(); }
+MOMENTS.filter((m) => m.chip).forEach((m) => button($('#moods'), m.chip, (b) => { noid.mine(); press($('#moods'), b); noid.tell(m.say, m, true); }));
+$('#ask').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#askText').value.trim(); if (!v) return $('#askText').focus(); noid.mine(); press($('#moods'), null); noid.tell(v, understand(v)); $('#askText').value = ''; });
+$('#askText').addEventListener('focus', () => { if (noid.on) { const live = thinking || !mood; noid.on = false; if (!live) noid.clear(); } });
+if (calm.matches) noid.tell(MOMENTS[0].say, MOMENTS[0]); else { $('#said').textContent = '\u201c' + MOMENTS[0].say + '\u201d'; noid.tick(); }
 
 /* The remote: its five keys work the fan in this scene */
 const far = { on: true, speed: 3, boost: false, timer: 0, zone: 0, white: -1, flow: false, was: -1, blink: -1, lit: [1, 1] }, farKeys = [];
@@ -215,7 +222,7 @@ $('#form').addEventListener('submit', (e) => {
   const un = ticks.find((t) => !t.checked); if (un) { $('#sent').textContent = un.id === 'adult' ? 'Please confirm that you are 18 or older.' : 'Please tick the box so that we may email you.'; un.setAttribute('aria-invalid', 'true'); return un.focus(); }
   b.classList.add('going'); b.firstElementChild.textContent = 'Sending'; $('#sent').textContent = '';
   const started = Date.now(), trap = $('#form [name=website]');
-  window.anenoidSend('register', { email: $('#email').value.trim(), finish: inBasket || finish.name, adult: $('#adult').checked, agree: $('#agree').checked, website: trap ? trap.value : '' }).then((r) => setTimeout(() => {
+  window.anenoidSend('register', { email: $('#email').value.trim(), finish: [...picks], adult: $('#adult').checked, agree: $('#agree').checked, website: trap ? trap.value : '' }).then((r) => setTimeout(() => {
     if (r.ok) { b.classList.replace('going', 'done'); b.firstElementChild.textContent = 'Sent'; $('#sent').textContent = r.already ? 'You are already on the list. We will write when pricing and availability are announced.' : 'Thank you. You are on the list, and we will write when pricing and availability are announced.'; }
     else { b.classList.remove('going'); b.firstElementChild.textContent = 'Register'; $('#sent').textContent = r.error; if (r.field === 'email') { $('#email').parentElement.classList.add('bad'); $('#email').setAttribute('aria-invalid', 'true'); $('#email').focus(); } }
   }, Math.max(0, 700 - (Date.now() - started))));
@@ -357,7 +364,7 @@ function frame(now) {
     }
   }
   if (name === 'eco') once('eco', calm.matches ? 4 : Math.floor(clamp((q - .12) / .5) * 4.99), (v) => { chips.forEach((c, i) => c.classList.toggle('gone', i < v)); ecoEl.classList.toggle('done', v === 4); });
-  if (name === 'mind') { // the ring breathes while Miro thinks, then light and air settle into the moment
+  if (name === 'mind') { // the ring breathes while Noid thinks, then light and air settle into the moment
     const e = 1 - Math.exp(-dt * 2.6), m = mood || { speed: 3, top: 1, ring: 1 }; air.spin += ((m.speed ? .1 + m.speed * .15 : 0) - air.spin) * e; air.top += (m.top - air.top) * e; air.ring += (m.ring - air.ring) * e; if (thinking) thinking += dt;
     s.spin = mix(air.spin, s.spin, t); s.topOn = mix(air.top, 1, t); s.ringOn = mix(thinking ? .35 + .65 * Math.abs(Math.cos((thinking - 1) * 5)) : air.ring, 1, t); }
   if (name === 'app' && tab.speed) s.spin = mix(tab.speed, s.spin, t);

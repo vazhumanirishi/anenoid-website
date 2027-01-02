@@ -10,7 +10,7 @@ const rows = (...r) => `<dl>${r.join('')}</dl>`;
 const link = (id, text) => `<a href="/${PATHS[id]}/" data-policy="${id}">${text}</a>`;
 const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 const filled = BUSINESS.filter(([, v]) => v);
-const COMPANY = ['Legal name', 'Registered address', 'GSTIN', 'Country of origin of HaloWing 1200'];
+const COMPANY = ['Legal name', 'Registered address', 'GSTIN', 'Country of origin of HaloWing'];
 const company = filled.filter(([t]) => COMPANY.includes(t)).map(([t, v]) => row(t, v));
 const contact = rows(...filled.filter(([t]) => !COMPANY.includes(t)).map(([t, v]) => row(t, v)));
 
@@ -21,22 +21,22 @@ export const POLICIES = [
     <p>We collect only the data we need, do not sell personal data, and delete it on request. This policy has been prepared with reference to the Digital Personal Data Protection Act, 2023.</p>
     <h3>Data we collect and why</h3>
     ${rows(
-      row('Your email address', 'When you register for early access: to send pricing, availability and launch information for HaloWing 1200.'),
-      row('The finish in your basket', 'To record the product configuration you are interested in.'),
+      row('Your email address', 'When you register for early access: to send pricing, availability and launch information for HaloWing.'),
+      row('The finishes you choose', 'To record which fan finishes you are interested in.'),
       row('Your age confirmation and consent', 'A record that you confirmed you are 18 or older and agreed to receive launch emails, with the time you did so.'),
       row('Messages you send us', 'When you use the contact form: your name, email address, optional phone number and message, to reply to you.'),
       row('Requests about your data', 'When you ask to access, correct or delete your data, or to unsubscribe: your email address and the request, to complete it.'),
       row('Technical records', 'Our hosting provider logs your IP address and browser type for security and to prevent abuse.'))}
     <p>We do not request your address, location or payment details on this website.</p>
     <h3>Where your data is stored, and who processes it</h3>
-    <p>Personal data is accessible only to Anenoid and to these service providers, which process it on our behalf and for no other purpose:</p>
+    <p>Personal data is accessible only to Anenoid and to the service providers we engage to run this website, which process it on our behalf, under our instructions and for no other purpose:</p>
     ${rows(
-      row('Supabase', 'Stores registrations, messages and requests in a database hosted in Mumbai, India.'),
-      row('Vercel', 'Hosts this website and receives the forms you send. Forms are processed in Mumbai, India.'),
-      row('Zoho Mail', 'Delivers our emails, including the notice we receive when you write to us.'))}
+      row('Data storage', 'Registrations, messages and requests are stored in a secure database hosted in Mumbai, India.'),
+      row('Website hosting', 'This website and the forms you send are hosted and processed in Mumbai, India.'),
+      row('Email delivery', 'A business email provider delivers our emails, including the notice we receive when you write to us.'))}
     <p>We do not share personal data with advertisers.</p>
     <h3>Location in the Anenoid app</h3>
-    <p>Sharing your home’s location in the app is optional. AC Partner uses it only to look up the outdoor temperature in your area and suggest an AC setting and a fan speed. HaloWing 1200 does not measure the temperature of your room.</p>
+    <p>Sharing your home’s location in the app is optional. AC Partner uses it only to look up the outdoor temperature in your area and suggest an AC setting and a fan speed. HaloWing does not measure the temperature of your room.</p>
     <ul><li><b>What we store:</b> only the approximate area of your home, never an exact address. You can choose it on a map, type your city or use your phone’s location. The app does not track your movements.</li><li><b>Who receives it:</b> a weather service receives approximate coordinates, without your name or contact details.</li><li><b>Your control:</b> you can update the location when you move, or remove it, at any time in the app’s settings. Without it, you choose the kind of day yourself.</li><li><b>Retention:</b> we keep the location until you remove it or delete your account.</li></ul>
     <h3>Your consent</h3>
     <p>We use your email address for launch emails only with your explicit consent. You may withdraw consent at any time through ${link('data', 'Your data')}, and every marketing email includes an unsubscribe link.</p>
@@ -51,7 +51,7 @@ export const POLICIES = [
     <h3>Data breaches</h3>
     <p>In the event of a personal data breach, we will notify affected individuals and the Data Protection Board as required by law.</p>
     <h3>Contact</h3><p>Anenoid is responsible for the personal data described in this policy. Write to ${mail} for any question or grievance about your data. See ${link('business', 'Business details')}.</p>` },
-  { id: 'terms', name: 'Terms', title: 'Terms and conditions', description: 'Terms for early access registration, pricing, the HaloWing 1200 product, energy figures, the Anenoid app, Miro and the warranty.', body: `
+  { id: 'terms', name: 'Terms', title: 'Terms and conditions', description: 'Terms for early access registration, pricing, the HaloWing product, energy figures, the Anenoid app, Noid and the warranty.', body: `
     <h3>Early access</h3>
     <p>Registration for early access is free of charge. It does not constitute an order, requires no payment and may be withdrawn at any time. Applicants must be 18 or older.</p>
     <h3>Price and charges</h3>
@@ -60,15 +60,15 @@ export const POLICIES = [
     <p>Product images are computer-generated renders, and final colours and details may vary. Specifications are subject to change before launch. Final specifications will be displayed before an order is placed.</p>
     <h3>Energy figures</h3>
     <p>Energy savings are estimates. Actual savings depend on the appliances replaced, room conditions, climate and usage. Estimates exclude lighting.</p>
-    <h3>The app and Miro</h3>
-    <p>The Anenoid app will be available for Android and iPhone. Miro is an AI assistant and may produce inaccurate responses. It does not provide medical advice. Pet Mode is not a substitute for supervision of your pet.</p>
+    <h3>The app and Noid</h3>
+    <p>The Anenoid app will be available for Android and iPhone. Noid is an AI assistant and may produce inaccurate responses. It does not provide medical advice. Pet Mode is not a substitute for supervision of your pet.</p>
     <h3>Warranty</h3>
-    <p>HaloWing 1200 includes a standard warranty of 2 years from delivery. An additional 1 year is available <b>only to customers who register the product within ${TERMS.register} of delivery</b>. Registration is free. Unregistered products are covered by the 2-year standard warranty. The warranty covers defects in materials and workmanship and is in addition to your statutory rights.</p>
+    <p>HaloWing includes a standard warranty of 2 years from delivery. An additional 1 year is available <b>only to customers who register the product within ${TERMS.register} of delivery</b>. Registration is free. Unregistered products are covered by the 2-year standard warranty. The warranty covers defects in materials and workmanship and is in addition to your statutory rights.</p>
     <h3>Intellectual property</h3>
     <p>The Anenoid name, images and text may not be used commercially without prior written permission.</p>
     <h3>Governing law</h3>
     <p>These terms are governed by the laws of India. They do not limit your rights under the Consumer Protection Act, 2019, including your right to approach the consumer commission where you reside.</p>` },
-  { id: 'refunds', name: 'Refunds', title: 'Cancellation, returns and refund policy', description: 'Cancellation, returns, damaged or defective products, late delivery and refund timelines for HaloWing 1200 bought from Anenoid.', body: `
+  { id: 'refunds', name: 'Refunds', title: 'Cancellation, returns and refund policy', description: 'Cancellation, returns, damaged or defective products, late delivery and refund timelines for HaloWing bought from Anenoid.', body: `
     <p>No products are currently sold or charged for on this website. This policy applies to purchases made directly from Anenoid once sales open.</p>
     <h3>Cancellation</h3>
     <p>An order may be cancelled free of charge, for a full refund, at any time before dispatch. Orders cannot be cancelled after dispatch.</p>
@@ -93,7 +93,7 @@ export const POLICIES = [
     <p>This website does not use advertising or tracking cookies. It stores two items locally in your browser, which are not transmitted to us.</p>
     ${rows(row('halowing-heart', 'Stores your favourite selection. Retained until removed or cleared.'), row('anenoid-consent', 'Stores your consent preference. Retained until changed or cleared.'))}
     <h3>Analytics</h3>
-    <p>We use Vercel Web Analytics and Vercel Speed Insights, only for visitors who select “Allow analytics”. They count page views, the country, device type and the page that sent you, and measure how fast pages load. They set no cookies and do not identify you. Google Analytics is not in use.</p>
+    <p>We count visits only for visitors who select “Allow analytics”. This counts page views, the country, device type and the page that sent you, and measures how fast pages load. It sets no cookies, does not identify you and is not used for advertising.</p>
     <h3>Forms</h3>
     <p>When you send a form, its contents are sent to us to be stored and answered, as described in the ${link('privacy', 'privacy policy')}. Sending a form sets no cookie.</p>
     <h3>Third-party services</h3>
@@ -118,7 +118,7 @@ export const POLICIES = [
     </form>
     <p>Deletion requests are completed within ${TERMS.deletion}, unless retention is required by law. You can also write to ${mail}.</p>` },
   { id: 'business', name: 'Business details', title: 'Business details and grievances', description: 'Anenoid business details, customer care and grievance redressal, with the National Consumer Helpline.', body: `
-    ${rows(row('Business name', '<b>Anenoid</b>'), row('Industry', 'Connected home appliances'), row('First product', 'HaloWing 1200 ceiling fan'), row('Market', `${SITE.market}, from ${SITE.launch}`), ...company)}
+    ${rows(row('Business name', '<b>Anenoid</b>'), row('Industry', 'Connected home appliances'), row('First product', 'HaloWing ceiling fan'), row('Market', `${SITE.market}, from ${SITE.launch}`), ...company)}
     <h3>Contact</h3>${contact}
     <h3>Grievance redressal</h3>
     <p>Write to ${mail} with your complaint. Complaints are acknowledged within ${TERMS.grievanceAck} and resolved within ${TERMS.grievanceFix}. You may also contact the National Consumer Helpline on <a href="tel:1915">1915</a> or at <a href="https://consumerhelpline.gov.in">consumerhelpline.gov.in</a>.</p>
