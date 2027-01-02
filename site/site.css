@@ -15,6 +15,21 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 /* button squeeze */
 button,#book,.basket{transition:transform .38s var(--spring),background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
 button:active,.basket:active{transform:scale(.92,.88);transition-duration:.08s}
+/* start-up splash: animated only with transform and opacity, so it keeps moving while the page prepares the 3D */
+#splash{position:fixed;inset:0;z-index:100;animation:bail 0s 12s forwards;display:grid;place-content:center;justify-items:center;gap:28px;background:#0B0B0C;transition:opacity .55s cubic-bezier(.4,0,.2,1),visibility 0s .55s}
+#splash .mk{width:min(220px,52vw);height:auto;fill:#F2F4F8;opacity:0;animation:mk-in .8s .1s cubic-bezier(.16,1,.3,1) forwards;will-change:opacity,transform}
+#splash .bar{position:relative;display:block;width:min(140px,34vw);height:2px;border-radius:2px;overflow:hidden;background:rgba(242,244,248,.14);opacity:0;animation:fade-in .4s .35s forwards}
+#splash .bar i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#7FE3D4,#9A8CFF,#FF8FC7,#FFC26B);transform:translateX(-100%);animation:sweep 1.1s cubic-bezier(.65,0,.35,1) infinite;will-change:transform}
+#splash.out{opacity:0;visibility:hidden}#splash.out .mk{transform:scale(1.04);transition:transform .55s cubic-bezier(.4,0,.2,1)}
+@keyframes mk-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade-in{to{opacity:1}}
+@keyframes bail{to{opacity:0;visibility:hidden}} /* a last resort if the page script never runs */
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+html.booting body{overflow:hidden}
+/* until the splash is on screen the page is not laid out at all, so the splash paints at once; boot.js then shows the page underneath */
+html.boot-hide body>:not(#splash):not(svg){content-visibility:hidden;animation:unhide 0s 12s forwards}
+@keyframes unhide{to{content-visibility:visible}}
+@media(prefers-reduced-motion:reduce){#splash .mk,#splash .bar{animation:none;opacity:1}#splash .bar i{animation:none;transform:none}}
 /* loading shimmer */
 .shimmer{position:relative;overflow:hidden}
 .shimmer::after,#stage.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(242,244,248,.13) 50%,transparent 70%) 0 0/220% 100%;animation:shimmer 1.3s linear infinite}

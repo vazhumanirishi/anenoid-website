@@ -162,7 +162,7 @@ function write(p, html, { sitemap = true, priority = 0.7 } = {}) {
   const description = 'HaloWing by Anenoid: a smart ceiling fan with an intelligent BLDC motor, ARGB ceiling and ring lights, a five-key remote and one app, in eight finishes.';
   const top = h.indexOf('<head>') + 6, end = h.indexOf('</head>');
   h = h.slice(0, top) + '\n' + head({ title, description, path: '/', schema: [ORG, { '@type': 'WebSite', '@id': abs('/#site'), name: SITE.name, url: abs('/'), publisher: { '@id': abs('/#org') }, inLanguage: 'en-IN' }, PRODUCT] })
-    + `\n<link rel="preload" href="/sora.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${v('site.css')}">\n<link rel="stylesheet" href="${v('pages.css')}">\n` + h.slice(end);
+    + `\n<link rel="preload" href="/sora.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${v('site.css')}">\n<noscript><style>#splash{display:none}html.booting body{overflow:auto}html.boot-hide body>*{content-visibility:visible!important}</style></noscript>\n<link rel="stylesheet" href="${v('pages.css')}">\n` + h.slice(end);
   // links to the policies open the policy window here, and are real pages for everyone else
   h = h.replace(/href="#(privacy|terms|refunds|cookies|data|business)" data-policy="(\w+)"/g, (_, a, id) => `href="/${PATHS[id]}/" data-policy="${id}"`);
   h = h.replace(/<nav aria-label="Shop">[\s\S]*?<\/nav><small>/, footerNav(true) + '<small>');
@@ -175,6 +175,10 @@ function write(p, html, { sitemap = true, priority = 0.7 } = {}) {
     .replace('<button type="submit" id="send">', '<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>\n      <button type="submit" id="send">');
   h = h.replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, f) => `<script src="${v(f)}"></script>`)
     .replace(`<script src="${v('policies.js')}"></script>`, `<script src="${v('common.js')}"></script>\n<script src="${v('policies-data.js')}"></script>\n<script src="${v('policies.js')}"></script>`);
+  // the page's scripts run after the splash is on screen (site/boot.js); the browser fetches them meanwhile
+  const scripts = [...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1].replace(/^(?!\/)/, '/'));
+  h = h.replace(/(?:<script src="[^"]+"><\/script>\n?)+/, `<script src="${v('boot.js')}" data-load="${scripts.join(' ')}"></script>\n`);
+  h = h.replace('</head>', scripts.map((f) => `<link rel="preload" href="${f}" as="script">`).join('\n') + '\n</head>');
   h = h.replace(/src="([\w-]+\.(?:webp|jpg|png))"/g, 'src="/$1"');
   write('/', h, { priority: 1 });
 }

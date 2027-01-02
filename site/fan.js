@@ -1,4 +1,6 @@
 // The 3D fan. 1 unit = 100 mm, the ceiling is at y = 0. The shapes come from fan-model.js.
+// base64 to bytes with a plain loop: several times faster than Uint8Array.from with a callback on a large model
+function unpack(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
 function makeFan(canvas) {
   const T = THREE, V = (x, y) => new T.Vector2(x, y);
   const gl = new T.WebGLRenderer({ canvas, antialias: !canvas.plain, powerPreference: canvas.plain ? 'default' : 'high-performance' });
@@ -51,7 +53,7 @@ function makeFan(canvas) {
       }` });
 
   const fan = new T.Group(); scene.add(fan);
-  const bytes = Uint8Array.from(atob(FAN_MODEL.data), (c) => c.charCodeAt(0)).buffer;
+  const bytes = unpack(FAN_MODEL.data);
   const mesh = (name, mat) => {
     const m = FAN_MODEL.parts[name], g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(Float32Array.from(new Int16Array(bytes, ...m.pos), (v) => v * m.scale / 32767), 3));
@@ -113,12 +115,16 @@ function makeFan(canvas) {
   const dim = new T.LineSegments(new T.BufferGeometry().setFromPoints([[-6, -5], [6, -5], [-6, -4.8], [-6, -5.2], [6, -4.8], [6, -5.2]].map(([x, y]) => new T.Vector3(x, y, 0))), dimMat);
   scene.add(dim);
 
-  ghosts[0].visible = true; cam.position.set(0, -3, 30); gl.setViewport(0, 0, 2, 2); gl.render(scene, cam); // warm up every material now, not during a scroll
+  // Warm up every material before the first frame, not during a scroll. The shaders are built in the background
+  // (the browser links them in parallel), so the page and the splash keep moving while the GPU works.
+  for (const g of ghosts) g.visible = true; cam.position.set(0, -3, 30);
+  const warm = () => { const v = gl.getViewport(new T.Vector4()); gl.setViewport(0, 0, 2, 2); gl.render(scene, cam); gl.setViewport(v); for (const g of ghosts) g.visible = false; }; // put the drawing area back: by now the page may have sized it
+  const ready = (gl.compileAsync ? gl.compileAsync(scene, cam) : Promise.resolve()).catch(() => {}).then(warm);
   let W = 1, H = 1, angle = 0.62, first = true;
   const c1 = new T.Color(), v = new T.Vector3();
   const lum = (c, k) => { const m = Math.max(c.r, c.g, c.b) || 1; return c1.copy(c).multiplyScalar(k / m); };
   return {
-    U, gl, spinAngle: () => angle,
+    U, gl, ready, spinAngle: () => angle,
     size(w, h, dpr) { W = w; H = h; gl.setPixelRatio(dpr); gl.setSize(w, h, false); cam.aspect = w / h; },
     // s: the blended scene state worked out from the scroll position
     draw(s, dt) {

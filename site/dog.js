@@ -1,6 +1,6 @@
 // The dog in the breeze: a 3D character with a skeleton and layered fur, lit by the colours of the fan above it.
 function makeDog(canvas, opt = {}) {
-  const T = THREE, M = DOG_MODEL, raw = Uint8Array.from(atob(M.data), (c) => c.charCodeAt(0)).buffer, lite = opt.lite ?? innerWidth <= 820;
+  const T = THREE, M = DOG_MODEL, raw = unpack(M.data), lite = opt.lite ?? innerWidth <= 820;
   const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }); gl.setClearColor(0, 0);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 4 / 3, 1, 60), A = (n, C, s, norm) => new T.BufferAttribute(new C(raw, ...M.parts[n]), s, norm);
   const N = M.bones.length, B = Array.from({ length: N * 3 }, () => new T.Vector4()), id = Object.fromEntries(M.bones.map((b, i) => [b[0], i]));
@@ -92,5 +92,7 @@ function makeDog(canvas, opt = {}) {
   };
   // for a device that can't keep up: fewer layers of fur, fewer pixels
   draw.lighter = () => { scale = Math.min(scale, 1.35); coats.forEach((m, i) => { m.visible = i === 0 || i % 2 === 1; }); };
+  // its shaders are built in the background, like the fan's, so the first draw does not stall the page
+  draw.ready = (gl.compileAsync ? gl.compileAsync(scene, cam) : Promise.resolve()).catch(() => {});
   return draw;
 }

@@ -407,8 +407,18 @@ try { fan = make3D(); } catch (e) { console.warn(e); no3D(); }
 wear(FINISHES[0]); $('.room').classList.remove('shimmer'); showLights(); measure();
 let pw = innerWidth; addEventListener('resize', () => { if (phone && innerWidth === pw && Math.abs(innerHeight - H) < 130) return; pw = innerWidth; measure(); });
 new ResizeObserver(measure).observe($('main')); addEventListener('strip', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
-// Paint the words first, then prepare the dog once, so its scene opens without a pause
-requestAnimationFrame(() => setTimeout(() => { try { if (fan) dog?.(0, 0, fan.U.top.value); } catch {} requestAnimationFrame(frame); }));
+/* Start-up: the splash covers the page while the fan's shaders are built in the background. Then the dog is prepared once
+   (so its scene opens without a pause), the first frames are drawn, and the splash lifts onto a page that is already moving. */
+const splashUp = performance.now(), next = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+const lift = () => { const sp = $('#splash'); root.classList.remove('booting'); if (!sp) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 700); };
+setTimeout(lift, 9000); // never keep anyone waiting on a slow device: the page works without the 3D ready
+(async () => {
+  await Promise.race([Promise.all([fan?.ready, dog?.ready]), new Promise((r) => setTimeout(r, 6000))]);
+  await next(); try { if (fan) dog?.(0, 0, fan.U.top.value); } catch {}
+  await next(); requestAnimationFrame(frame);
+  await next(); await next(); await document.fonts?.ready;
+  setTimeout(lift, Math.max(0, 650 - (performance.now() - splashUp)));
+})();
 
 /* Keyboard: stop all motion, and bring a pinned section fully into view when a control in it gets focus */
 const still = $('#still'); still.onclick = () => { calm.paused = !calm.paused; still.setAttribute('aria-pressed', calm.paused); still.textContent = calm.paused ? 'Play motion' : 'Pause all motion'; root.classList.toggle('calm', calm.paused); };
