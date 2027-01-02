@@ -2,7 +2,7 @@
    Change a term here and every policy updates. Links use real page paths; on the home page they open in the window. */
 import { SITE, BUSINESS } from './site.mjs';
 
-export const UPDATED = '1 January 2027';
+export const UPDATED = '2 January 2027';
 export const TERMS = { damage: '10 days', process: '15 days', refund: '7–10 working days', keep: '12 months', register: '30 days', grievanceAck: '48 hours', grievanceFix: 'one month', deletion: '30 days' };
 
 const row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
@@ -93,7 +93,7 @@ export const POLICIES = [
     <p>This website does not use advertising or tracking cookies. It stores two items locally in your browser, which are not transmitted to us.</p>
     ${rows(row('halowing-heart', 'Stores your favourite selection. Retained until removed or cleared.'), row('anenoid-consent', 'Stores your consent preference. Retained until changed or cleared.'))}
     <h3>Analytics</h3>
-    <p>Analytics are not currently in use. If introduced, they will be enabled only for visitors who select “Allow analytics”, and this policy will name the service.</p>
+    <p>We use Vercel Web Analytics and Vercel Speed Insights, only for visitors who select “Allow analytics”. They count page views, the country, device type and the page that sent you, and measure how fast pages load. They set no cookies and do not identify you. Google Analytics is not in use.</p>
     <h3>Forms</h3>
     <p>When you send a form, its contents are sent to us to be stored and answered, as described in the ${link('privacy', 'privacy policy')}. Sending a form sets no cookie.</p>
     <h3>Third-party services</h3>

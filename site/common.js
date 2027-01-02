@@ -58,6 +58,15 @@ function analytics() {
   window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date()); gtag('config', ga, { anonymize_ip: true });
 }
-analytics();
-document.addEventListener('click', (e) => { if (e.target.closest('[data-consent="counts"]')) setTimeout(analytics, 0); });
+/* Vercel Web Analytics and Speed Insights: cookieless page counts and load speed, served from this site (/_vercel/...),
+   loaded only for visitors who chose "Allow analytics", as the privacy policy says */
+function vercelAnalytics() {
+  let c = null; try { c = localStorage.getItem('anenoid-consent'); } catch {}
+  if (c !== 'counts' || window.va || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = function () { (window.siq = window.siq || []).push(arguments); };
+  for (const src of ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js']) { const s = document.createElement('script'); s.defer = true; s.src = src; document.head.append(s); }
+}
+analytics(); vercelAnalytics();
+document.addEventListener('click', (e) => { if (e.target.closest('[data-consent="counts"]')) setTimeout(() => { analytics(); vercelAnalytics(); }, 0); });
 }
